@@ -1,0 +1,961 @@
+{
+  "fase": "1B",
+  "titulo": "Ajuste de umbrales con OOF (Tulio y BETO)",
+  "version": "v01",
+  "semilla": 42,
+  "criterios": {
+    "rejilla": [
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5
+    ],
+    "ganancia_min_por_etiqueta": 0.02,
+    "ratio_predichos_max": 1.5,
+    "tol_micro_f1": 0.01,
+    "tol_hamming": 0.01,
+    "mejora_macro_min": 0.005,
+    "estabilidad": "mediana de los óptimos por fold",
+    "orden": "subcategorías y luego categorías; jerarquía tras binarizar"
+  },
+  "folds": {
+    "k": 3,
+    "sha256": "3b969af66de3edd90ef1ea9f8640ce3613e8dd2348f5051cc60ab0f4c7e686a5",
+    "registros": {
+      "0": 887,
+      "1": 888,
+      "2": 850
+    },
+    "grupos": 2319
+  },
+  "entrenamientos": [
+    {
+      "modelo": "Tulio",
+      "fold": 0,
+      "n_entreno": 1738,
+      "n_oof": 887,
+      "perdida_por_epoca": [
+        0.4152,
+        0.2713,
+        0.211,
+        0.1827
+      ],
+      "pasos_optimizador": 436,
+      "duracion_min": 2.43,
+      "vram_pico_gib": 2.07
+    },
+    {
+      "modelo": "Tulio",
+      "fold": 1,
+      "n_entreno": 1737,
+      "n_oof": 888,
+      "perdida_por_epoca": [
+        0.4123,
+        0.2692,
+        0.2094,
+        0.1817
+      ],
+      "pasos_optimizador": 436,
+      "duracion_min": 2.26,
+      "vram_pico_gib": 2.07
+    },
+    {
+      "modelo": "Tulio",
+      "fold": 2,
+      "n_entreno": 1775,
+      "n_oof": 850,
+      "perdida_por_epoca": [
+        0.4103,
+        0.2644,
+        0.2031,
+        0.1762
+      ],
+      "pasos_optimizador": 444,
+      "duracion_min": 2.31,
+      "vram_pico_gib": 2.07
+    },
+    {
+      "modelo": "BETO",
+      "fold": 0,
+      "n_entreno": 1738,
+      "n_oof": 887,
+      "perdida_por_epoca": [
+        0.4131,
+        0.2628,
+        0.2069,
+        0.1801
+      ],
+      "pasos_optimizador": 436,
+      "duracion_min": 2.22,
+      "vram_pico_gib": 2.07
+    },
+    {
+      "modelo": "BETO",
+      "fold": 1,
+      "n_entreno": 1737,
+      "n_oof": 888,
+      "perdida_por_epoca": [
+        0.4117,
+        0.2627,
+        0.2061,
+        0.1788
+      ],
+      "pasos_optimizador": 436,
+      "duracion_min": 2.22,
+      "vram_pico_gib": 2.07
+    },
+    {
+      "modelo": "BETO",
+      "fold": 2,
+      "n_entreno": 1775,
+      "n_oof": 850,
+      "perdida_por_epoca": [
+        0.4084,
+        0.2588,
+        0.201,
+        0.1755
+      ],
+      "pasos_optimizador": 444,
+      "duracion_min": 2.29,
+      "vram_pico_gib": 2.07
+    }
+  ],
+  "vram_prueba_gib": {
+    "Tulio": 0.84,
+    "BETO": 0.84
+  },
+  "sha256_oof": "90ad23aae8bd5e52476a58630dae365df156c68b34e42afe3073b85e36d15a76",
+  "config": {
+    "learning_rate": 2e-05,
+    "epocas": 4,
+    "batch_fisico": 4,
+    "acumulacion_gradiente": 4,
+    "batch_efectivo": 16,
+    "weight_decay": 0.01,
+    "proporcion_warmup": 0.1,
+    "max_grad_norm": 1.0,
+    "batch_inferencia": 32,
+    "optimizador": "AdamW",
+    "planificador": "lineal con warmup",
+    "precision": "bf16 autocast",
+    "pos_weight": null,
+    "seleccion_epoca": "ninguna (época final)"
+  },
+  "max_len": {
+    "Tulio": 56,
+    "BETO": 56
+  },
+  "control_datos": {
+    "sha256_base_fuente": "59b5852b0ce9f06735587bb364a96637ea1081dd4d677ee2abfe7480afc6566e",
+    "sha256_asignaciones": "b826527854390ba64a082d9dd65eea603269df37de132c79124ff0aaeb013a6a",
+    "archivo_asignaciones": "particiones_v01.csv",
+    "tamanos": {
+      "train": 2625,
+      "val": 510
+    },
+    "particiones_cargadas": [
+      "train",
+      "val"
+    ]
+  },
+  "versiones": {
+    "python": "3.12.15",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "torch": "2.13.0+cu126",
+    "transformers": "4.57.6",
+    "iterative-stratification": "0.1.9",
+    "gpu": "NVIDIA GeForce RTX 4060 Ti"
+  },
+  "control_oof_umbral_original": {
+    "Tulio OOF train": {
+      "micro_f1": 0.6952,
+      "macro_f1": 0.3291,
+      "micro_precision": 0.8773,
+      "micro_recall": 0.5757,
+      "hamming_loss": 0.062
+    },
+    "Tulio val oficial": {
+      "micro_f1": 0.7506,
+      "macro_f1": 0.5508,
+      "micro_precision": 0.8694,
+      "micro_recall": 0.6604,
+      "hamming_loss": 0.0566
+    },
+    "BETO OOF train": {
+      "micro_f1": 0.6779,
+      "macro_f1": 0.3307,
+      "micro_precision": 0.8762,
+      "micro_recall": 0.5528,
+      "hamming_loss": 0.0645
+    },
+    "BETO val oficial": {
+      "micro_f1": 0.7409,
+      "macro_f1": 0.5301,
+      "micro_precision": 0.8699,
+      "micro_recall": 0.6452,
+      "hamming_loss": 0.0582
+    }
+  },
+  "macro_f1_oof_por_umbral_global": {
+    "Tulio": {
+      "0.1": 0.427,
+      "0.15": 0.5564,
+      "0.2": 0.6173,
+      "0.25": 0.6194,
+      "0.3": 0.5731,
+      "0.35": 0.5389,
+      "0.4": 0.4711,
+      "0.45": 0.3901,
+      "0.5": 0.3291
+    },
+    "BETO": {
+      "0.1": 0.425,
+      "0.15": 0.5459,
+      "0.2": 0.5914,
+      "0.25": 0.5754,
+      "0.3": 0.5396,
+      "0.35": 0.5022,
+      "0.4": 0.4576,
+      "0.45": 0.3965,
+      "0.5": 0.3307
+    }
+  },
+  "metricas_oof": {
+    "Tulio": {
+      "original": {
+        "micro_f1": 0.6952,
+        "macro_f1": 0.3291,
+        "micro_precision": 0.8773,
+        "macro_precision": 0.727,
+        "micro_recall": 0.5757,
+        "macro_recall": 0.2793,
+        "samples_f1": 0.6031,
+        "hamming_loss": 0.062,
+        "exact_match": 0.3749
+      },
+      "global": {
+        "micro_f1": 0.7369,
+        "macro_f1": 0.6194,
+        "micro_precision": 0.6718,
+        "macro_precision": 0.6254,
+        "micro_recall": 0.816,
+        "macro_recall": 0.6645,
+        "samples_f1": 0.7125,
+        "hamming_loss": 0.0715,
+        "exact_match": 0.3813
+      },
+      "por_etiqueta": {
+        "micro_f1": 0.7646,
+        "macro_f1": 0.6519,
+        "micro_precision": 0.7437,
+        "macro_precision": 0.6544,
+        "micro_recall": 0.7868,
+        "macro_recall": 0.6633,
+        "samples_f1": 0.7339,
+        "hamming_loss": 0.0595,
+        "exact_match": 0.4491
+      }
+    },
+    "BETO": {
+      "original": {
+        "micro_f1": 0.6779,
+        "macro_f1": 0.3307,
+        "micro_precision": 0.8762,
+        "macro_precision": 0.7193,
+        "micro_recall": 0.5528,
+        "macro_recall": 0.2721,
+        "samples_f1": 0.5881,
+        "hamming_loss": 0.0645,
+        "exact_match": 0.3749
+      },
+      "global": {
+        "micro_f1": 0.6943,
+        "macro_f1": 0.5914,
+        "micro_precision": 0.5925,
+        "macro_precision": 0.514,
+        "micro_recall": 0.8383,
+        "macro_recall": 0.7143,
+        "samples_f1": 0.6841,
+        "hamming_loss": 0.0906,
+        "exact_match": 0.3036
+      },
+      "por_etiqueta": {
+        "micro_f1": 0.7411,
+        "macro_f1": 0.6229,
+        "micro_precision": 0.7082,
+        "macro_precision": 0.5965,
+        "micro_recall": 0.7773,
+        "macro_recall": 0.6601,
+        "samples_f1": 0.7215,
+        "hamming_loss": 0.0667,
+        "exact_match": 0.4259
+      }
+    }
+  },
+  "seleccion": {
+    "Tulio": {
+      "estrategia": "por_etiqueta",
+      "elegibles": {
+        "original": true,
+        "global": true,
+        "por_etiqueta": true
+      },
+      "umbrales": {
+        "cat_tiempos_general": 0.5,
+        "sub_tiempos_general_recepcion_tiempos_pago": 0.45,
+        "sub_tiempos_general_tiempos_atencion": 0.25,
+        "cat_monto_calculo_pago": 0.25,
+        "cat_periodicidad_fraccionamiento_pago": 0.2,
+        "cat_informacion_comunicacion": 0.4,
+        "sub_informacion_comunicacion_avisos_estado": 0.25,
+        "sub_informacion_comunicacion_requisitos": 0.2,
+        "sub_informacion_comunicacion_detalle_pago": 0.35,
+        "cat_gestion_tramites_documentos": 0.25,
+        "cat_calidad_de_atencion": 0.25,
+        "sub_calidad_de_atencion_amabilidad_trato": 0.35,
+        "sub_calidad_de_atencion_consultas_resolucion": 0.35,
+        "sub_calidad_de_atencion_medica_reposo": 0.25,
+        "cat_canales_digitales": 0.2,
+        "cat_medio_pago_cuenta_destino": 0.2,
+        "cat_valoracion_general_servicio": 0.25
+      }
+    },
+    "BETO": {
+      "estrategia": "por_etiqueta",
+      "elegibles": {
+        "original": true,
+        "global": false,
+        "por_etiqueta": true
+      },
+      "umbrales": {
+        "cat_tiempos_general": 0.45,
+        "sub_tiempos_general_recepcion_tiempos_pago": 0.45,
+        "sub_tiempos_general_tiempos_atencion": 0.2,
+        "cat_monto_calculo_pago": 0.2,
+        "cat_periodicidad_fraccionamiento_pago": 0.25,
+        "cat_informacion_comunicacion": 0.35,
+        "sub_informacion_comunicacion_avisos_estado": 0.3,
+        "sub_informacion_comunicacion_requisitos": 0.2,
+        "sub_informacion_comunicacion_detalle_pago": 0.3,
+        "cat_gestion_tramites_documentos": 0.2,
+        "cat_calidad_de_atencion": 0.2,
+        "sub_calidad_de_atencion_amabilidad_trato": 0.3,
+        "sub_calidad_de_atencion_consultas_resolucion": 0.3,
+        "sub_calidad_de_atencion_medica_reposo": 0.25,
+        "cat_canales_digitales": 0.2,
+        "cat_medio_pago_cuenta_destino": 0.2,
+        "cat_valoracion_general_servicio": 0.2
+      }
+    }
+  },
+  "sha256_umbrales_congelados": "8cac30071fc33da7cf93426c3b0936eda202d9d4f31131116c5f7194dd7d4255",
+  "detalle_umbrales_por_etiqueta": {
+    "Tulio": {
+      "sub_tiempos_general_recepcion_tiempos_pago": {
+        "umbrales_por_fold": [
+          0.45,
+          0.4,
+          0.5
+        ],
+        "mediana": 0.45,
+        "ganancia_f1_oof": 0.0563,
+        "aceptado": true,
+        "umbral": 0.45
+      },
+      "sub_tiempos_general_tiempos_atencion": {
+        "umbrales_por_fold": [
+          0.25,
+          0.25,
+          0.2
+        ],
+        "mediana": 0.25,
+        "ganancia_f1_oof": 0.0,
+        "aceptado": false,
+        "umbral": 0.25
+      },
+      "sub_informacion_comunicacion_avisos_estado": {
+        "umbrales_por_fold": [
+          0.35,
+          0.35,
+          0.3
+        ],
+        "mediana": 0.35,
+        "ganancia_f1_oof": 0.0182,
+        "aceptado": false,
+        "umbral": 0.25
+      },
+      "sub_informacion_comunicacion_requisitos": {
+        "umbrales_por_fold": [
+          0.2,
+          0.2,
+          0.2
+        ],
+        "mediana": 0.2,
+        "ganancia_f1_oof": 0.026,
+        "aceptado": true,
+        "umbral": 0.2
+      },
+      "sub_informacion_comunicacion_detalle_pago": {
+        "umbrales_por_fold": [
+          0.35,
+          0.25,
+          0.35
+        ],
+        "mediana": 0.35,
+        "ganancia_f1_oof": 0.0236,
+        "aceptado": true,
+        "umbral": 0.35
+      },
+      "sub_calidad_de_atencion_amabilidad_trato": {
+        "umbrales_por_fold": [
+          0.35,
+          0.35,
+          0.35
+        ],
+        "mediana": 0.35,
+        "ganancia_f1_oof": 0.0691,
+        "aceptado": true,
+        "umbral": 0.35
+      },
+      "sub_calidad_de_atencion_consultas_resolucion": {
+        "umbrales_por_fold": [
+          0.3,
+          0.35,
+          0.35
+        ],
+        "mediana": 0.35,
+        "ganancia_f1_oof": 0.0255,
+        "aceptado": true,
+        "umbral": 0.35
+      },
+      "sub_calidad_de_atencion_medica_reposo": {
+        "umbrales_por_fold": [
+          0.2,
+          0.25,
+          0.2
+        ],
+        "mediana": 0.2,
+        "ganancia_f1_oof": -0.0001,
+        "aceptado": false,
+        "umbral": 0.25
+      },
+      "cat_tiempos_general": {
+        "umbrales_por_fold": [
+          0.45,
+          0.5,
+          0.5
+        ],
+        "mediana": 0.5,
+        "ganancia_f1_oof": 0.0574,
+        "aceptado": true,
+        "umbral": 0.5
+      },
+      "cat_monto_calculo_pago": {
+        "umbrales_por_fold": [
+          0.25,
+          0.25,
+          0.25
+        ],
+        "mediana": 0.25,
+        "ganancia_f1_oof": 0.0,
+        "aceptado": false,
+        "umbral": 0.25
+      },
+      "cat_periodicidad_fraccionamiento_pago": {
+        "umbrales_por_fold": [
+          0.2,
+          0.2,
+          0.25
+        ],
+        "mediana": 0.2,
+        "ganancia_f1_oof": 0.0224,
+        "aceptado": true,
+        "umbral": 0.2
+      },
+      "cat_informacion_comunicacion": {
+        "umbrales_por_fold": [
+          0.4,
+          0.4,
+          0.35
+        ],
+        "mediana": 0.4,
+        "ganancia_f1_oof": 0.0225,
+        "aceptado": true,
+        "umbral": 0.4
+      },
+      "cat_gestion_tramites_documentos": {
+        "umbrales_por_fold": [
+          0.25,
+          0.2,
+          0.2
+        ],
+        "mediana": 0.2,
+        "ganancia_f1_oof": 0.0,
+        "aceptado": false,
+        "umbral": 0.25
+      },
+      "cat_calidad_de_atencion": {
+        "umbrales_por_fold": [
+          0.3,
+          0.4,
+          0.3
+        ],
+        "mediana": 0.3,
+        "ganancia_f1_oof": 0.0076,
+        "aceptado": false,
+        "umbral": 0.25
+      },
+      "cat_canales_digitales": {
+        "umbrales_por_fold": [
+          0.2,
+          0.2,
+          0.2
+        ],
+        "mediana": 0.2,
+        "ganancia_f1_oof": 0.1671,
+        "aceptado": true,
+        "umbral": 0.2
+      },
+      "cat_medio_pago_cuenta_destino": {
+        "umbrales_por_fold": [
+          0.2,
+          0.2,
+          0.2
+        ],
+        "mediana": 0.2,
+        "ganancia_f1_oof": 0.0794,
+        "aceptado": true,
+        "umbral": 0.2
+      },
+      "cat_valoracion_general_servicio": {
+        "umbrales_por_fold": [
+          0.2,
+          0.25,
+          0.35
+        ],
+        "mediana": 0.25,
+        "ganancia_f1_oof": 0.0,
+        "aceptado": false,
+        "umbral": 0.25
+      }
+    },
+    "BETO": {
+      "sub_tiempos_general_recepcion_tiempos_pago": {
+        "umbrales_por_fold": [
+          0.5,
+          0.45,
+          0.4
+        ],
+        "mediana": 0.45,
+        "ganancia_f1_oof": 0.0863,
+        "aceptado": true,
+        "umbral": 0.45
+      },
+      "sub_tiempos_general_tiempos_atencion": {
+        "umbrales_por_fold": [
+          0.2,
+          0.2,
+          0.2
+        ],
+        "mediana": 0.2,
+        "ganancia_f1_oof": 0.0,
+        "aceptado": false,
+        "umbral": 0.2
+      },
+      "sub_informacion_comunicacion_avisos_estado": {
+        "umbrales_por_fold": [
+          0.35,
+          0.3,
+          0.3
+        ],
+        "mediana": 0.3,
+        "ganancia_f1_oof": 0.0546,
+        "aceptado": true,
+        "umbral": 0.3
+      },
+      "sub_informacion_comunicacion_requisitos": {
+        "umbrales_por_fold": [
+          0.2,
+          0.2,
+          0.2
+        ],
+        "mediana": 0.2,
+        "ganancia_f1_oof": 0.0,
+        "aceptado": false,
+        "umbral": 0.2
+      },
+      "sub_informacion_comunicacion_detalle_pago": {
+        "umbrales_por_fold": [
+          0.3,
+          0.3,
+          0.3
+        ],
+        "mediana": 0.3,
+        "ganancia_f1_oof": 0.0875,
+        "aceptado": true,
+        "umbral": 0.3
+      },
+      "sub_calidad_de_atencion_amabilidad_trato": {
+        "umbrales_por_fold": [
+          0.4,
+          0.3,
+          0.25
+        ],
+        "mediana": 0.3,
+        "ganancia_f1_oof": 0.0915,
+        "aceptado": true,
+        "umbral": 0.3
+      },
+      "sub_calidad_de_atencion_consultas_resolucion": {
+        "umbrales_por_fold": [
+          0.25,
+          0.3,
+          0.35
+        ],
+        "mediana": 0.3,
+        "ganancia_f1_oof": 0.037,
+        "aceptado": true,
+        "umbral": 0.3
+      },
+      "sub_calidad_de_atencion_medica_reposo": {
+        "umbrales_por_fold": [
+          0.25,
+          0.25,
+          0.25
+        ],
+        "mediana": 0.25,
+        "ganancia_f1_oof": 0.0334,
+        "aceptado": true,
+        "umbral": 0.25
+      },
+      "cat_tiempos_general": {
+        "umbrales_por_fold": [
+          0.45,
+          0.45,
+          0.5
+        ],
+        "mediana": 0.45,
+        "ganancia_f1_oof": 0.0791,
+        "aceptado": true,
+        "umbral": 0.45
+      },
+      "cat_monto_calculo_pago": {
+        "umbrales_por_fold": [
+          0.3,
+          0.25,
+          0.2
+        ],
+        "mediana": 0.25,
+        "ganancia_f1_oof": -0.0011,
+        "aceptado": false,
+        "umbral": 0.2
+      },
+      "cat_periodicidad_fraccionamiento_pago": {
+        "umbrales_por_fold": [
+          0.25,
+          0.25,
+          0.25
+        ],
+        "mediana": 0.25,
+        "ganancia_f1_oof": 0.024,
+        "aceptado": true,
+        "umbral": 0.25
+      },
+      "cat_informacion_comunicacion": {
+        "umbrales_por_fold": [
+          0.35,
+          0.4,
+          0.3
+        ],
+        "mediana": 0.35,
+        "ganancia_f1_oof": 0.037,
+        "aceptado": true,
+        "umbral": 0.35
+      },
+      "cat_gestion_tramites_documentos": {
+        "umbrales_por_fold": [
+          0.2,
+          0.2,
+          0.25
+        ],
+        "mediana": 0.2,
+        "ganancia_f1_oof": 0.0,
+        "aceptado": false,
+        "umbral": 0.2
+      },
+      "cat_calidad_de_atencion": {
+        "umbrales_por_fold": [
+          0.25,
+          0.25,
+          0.3
+        ],
+        "mediana": 0.25,
+        "ganancia_f1_oof": 0.014,
+        "aceptado": false,
+        "umbral": 0.2
+      },
+      "cat_canales_digitales": {
+        "umbrales_por_fold": [
+          0.2,
+          0.2,
+          0.2
+        ],
+        "mediana": 0.2,
+        "ganancia_f1_oof": 0.0,
+        "aceptado": false,
+        "umbral": 0.2
+      },
+      "cat_medio_pago_cuenta_destino": {
+        "umbrales_por_fold": [
+          0.2,
+          0.2,
+          0.2
+        ],
+        "mediana": 0.2,
+        "ganancia_f1_oof": 0.0,
+        "aceptado": false,
+        "umbral": 0.2
+      },
+      "cat_valoracion_general_servicio": {
+        "umbrales_por_fold": [
+          0.2,
+          0.25,
+          0.35
+        ],
+        "mediana": 0.25,
+        "ganancia_f1_oof": -0.0234,
+        "aceptado": false,
+        "umbral": 0.2
+      }
+    }
+  },
+  "metricas_val": {
+    "Tulio|original": {
+      "micro_f1": 0.7506,
+      "macro_f1": 0.5508,
+      "micro_precision": 0.8694,
+      "macro_precision": 0.8026,
+      "micro_recall": 0.6604,
+      "macro_recall": 0.4581,
+      "samples_f1": 0.6783,
+      "hamming_loss": 0.0566,
+      "exact_match": 0.4196
+    },
+    "Tulio|global": {
+      "micro_f1": 0.7746,
+      "macro_f1": 0.6983,
+      "micro_precision": 0.7048,
+      "macro_precision": 0.6654,
+      "micro_recall": 0.8597,
+      "macro_recall": 0.7658,
+      "samples_f1": 0.7509,
+      "hamming_loss": 0.0646,
+      "exact_match": 0.4176
+    },
+    "Tulio|por_etiqueta": {
+      "micro_f1": 0.7855,
+      "macro_f1": 0.7118,
+      "micro_precision": 0.7446,
+      "macro_precision": 0.6766,
+      "micro_recall": 0.8311,
+      "macro_recall": 0.7647,
+      "samples_f1": 0.7585,
+      "hamming_loss": 0.0586,
+      "exact_match": 0.4686
+    },
+    "BETO|original": {
+      "micro_f1": 0.7409,
+      "macro_f1": 0.5301,
+      "micro_precision": 0.8699,
+      "macro_precision": 0.8353,
+      "micro_recall": 0.6452,
+      "macro_recall": 0.4385,
+      "samples_f1": 0.6757,
+      "hamming_loss": 0.0582,
+      "exact_match": 0.4275
+    },
+    "BETO|global": {
+      "micro_f1": 0.7376,
+      "macro_f1": 0.6692,
+      "micro_precision": 0.6386,
+      "macro_precision": 0.582,
+      "micro_recall": 0.8731,
+      "macro_recall": 0.7992,
+      "samples_f1": 0.7336,
+      "hamming_loss": 0.0802,
+      "exact_match": 0.3706
+    },
+    "BETO|por_etiqueta": {
+      "micro_f1": 0.7706,
+      "macro_f1": 0.6951,
+      "micro_precision": 0.7224,
+      "macro_precision": 0.6448,
+      "micro_recall": 0.8257,
+      "macro_recall": 0.7617,
+      "samples_f1": 0.7556,
+      "hamming_loss": 0.0634,
+      "exact_match": 0.4549
+    }
+  },
+  "conteo_etiquetas_val": {
+    "Tulio": {
+      "mejoran": 14,
+      "empeoran": 3,
+      "se mantienen": 0
+    },
+    "BETO": {
+      "mejoran": 13,
+      "empeoran": 4,
+      "se mantienen": 0
+    }
+  },
+  "etiquetas_foco": [
+    {
+      "modelo": "Tulio",
+      "etiqueta": "c:canales_digitales",
+      "umbral": 0.5,
+      "predichos": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "cota_1a": 0.5405
+    },
+    {
+      "modelo": "Tulio",
+      "etiqueta": "c:canales_digitales",
+      "umbral": 0.2,
+      "predichos": 24,
+      "precision": 0.458,
+      "recall": 0.478,
+      "f1": 0.468,
+      "cota_1a": 0.5405
+    },
+    {
+      "modelo": "Tulio",
+      "etiqueta": "s:informacion_comunicacion_requisi",
+      "umbral": 0.5,
+      "predichos": 3,
+      "precision": 1.0,
+      "recall": 0.143,
+      "f1": 0.25,
+      "cota_1a": 0.72
+    },
+    {
+      "modelo": "Tulio",
+      "etiqueta": "s:informacion_comunicacion_requisi",
+      "umbral": 0.2,
+      "predichos": 34,
+      "precision": 0.559,
+      "recall": 0.905,
+      "f1": 0.691,
+      "cota_1a": 0.72
+    },
+    {
+      "modelo": "Tulio",
+      "etiqueta": "s:tiempos_general_tiempos_atencion",
+      "umbral": 0.5,
+      "predichos": 3,
+      "precision": 0.667,
+      "recall": 0.095,
+      "f1": 0.167,
+      "cota_1a": 0.5417
+    },
+    {
+      "modelo": "Tulio",
+      "etiqueta": "s:tiempos_general_tiempos_atencion",
+      "umbral": 0.25,
+      "predichos": 26,
+      "precision": 0.462,
+      "recall": 0.571,
+      "f1": 0.511,
+      "cota_1a": 0.5417
+    },
+    {
+      "modelo": "BETO",
+      "etiqueta": "c:canales_digitales",
+      "umbral": 0.5,
+      "predichos": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "cota_1a": 0.4103
+    },
+    {
+      "modelo": "BETO",
+      "etiqueta": "c:canales_digitales",
+      "umbral": 0.2,
+      "predichos": 30,
+      "precision": 0.333,
+      "recall": 0.435,
+      "f1": 0.377,
+      "cota_1a": 0.4103
+    },
+    {
+      "modelo": "BETO",
+      "etiqueta": "s:informacion_comunicacion_requisi",
+      "umbral": 0.5,
+      "predichos": 2,
+      "precision": 1.0,
+      "recall": 0.095,
+      "f1": 0.174,
+      "cota_1a": 0.7451
+    },
+    {
+      "modelo": "BETO",
+      "etiqueta": "s:informacion_comunicacion_requisi",
+      "umbral": 0.2,
+      "predichos": 31,
+      "precision": 0.613,
+      "recall": 0.905,
+      "f1": 0.731,
+      "cota_1a": 0.7451
+    },
+    {
+      "modelo": "BETO",
+      "etiqueta": "s:tiempos_general_tiempos_atencion",
+      "umbral": 0.5,
+      "predichos": 1,
+      "precision": 1.0,
+      "recall": 0.048,
+      "f1": 0.091,
+      "cota_1a": 0.5
+    },
+    {
+      "modelo": "BETO",
+      "etiqueta": "s:tiempos_general_tiempos_atencion",
+      "umbral": 0.2,
+      "predichos": 34,
+      "precision": 0.382,
+      "recall": 0.619,
+      "f1": 0.473,
+      "cota_1a": 0.5
+    }
+  ],
+  "efecto_jerarquia_val": {
+    "Tulio": {
+      "violaciones_crudas": 17,
+      "celdas_activadas": 17,
+      "micro_f1_cruda": 0.7895,
+      "micro_f1_jerarquica": 0.7855,
+      "macro_f1_cruda": 0.7139,
+      "macro_f1_jerarquica": 0.7118,
+      "violaciones_crudas_original": 3
+    },
+    "BETO": {
+      "violaciones_crudas": 9,
+      "celdas_activadas": 9,
+      "micro_f1_cruda": 0.7727,
+      "micro_f1_jerarquica": 0.7706,
+      "macro_f1_cruda": 0.696,
+      "macro_f1_jerarquica": 0.6951,
+      "violaciones_crudas_original": 2
+    }
+  }
+}

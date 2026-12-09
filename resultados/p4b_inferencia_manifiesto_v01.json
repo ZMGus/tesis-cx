@@ -1,0 +1,138 @@
+{
+ "fase": "P4B",
+ "id_ejecucion": "P4B_v01",
+ "commit_p4a": "7e9f3ebf9566aff0e4cc36acce0065f58f045ae7",
+ "base": {
+  "archivo": "CX_14167_BASE_COMPLETA_CATEGORIAS_SUBCATEGORIAS_POLARIDADES_v03.csv",
+  "sha256": "3fd5737f22588a67d3519700fd8f3da24c7f0df6f346ac2b87be48ddde742f3c",
+  "comentarios": 14167,
+  "columnas_leidas": [
+   "ResponseID",
+   "Comentario",
+   "BaseOrigen",
+   "OrigenComentario"
+  ]
+ },
+ "particiones_e2_sha256": "b826527854390ba64a082d9dd65eea603269df37de132c79124ff0aaeb013a6a",
+ "modelos": {
+  "tematico": {
+   "carpeta": "fase5a_tulio_finetuning_v01",
+   "sha256_archivos": {
+    "config.json": "35cb556b76c7fcaa091c0b329e764ff2a2c1745de66b44f88e91e1ffc6dff507",
+    "metadatos_fase5a.json": "beffefd2408abed28e6eb49b7a12b49e3241c3ab53b323cc0838c4499f48ffb6",
+    "model.safetensors": "305e47e326f2856063c89ac93801c310630b3f85554d30f2c4593663af2ad0b1",
+    "special_tokens_map.json": "5aa43c2f985a25296d5a5ce621c2f77376ca8091a47993c492fd5460b895b140",
+    "tokenizer.json": "e1091ebf4e6f16aeed02a6391b8b84648b8b81236dd49fecf019e41b5e36431e",
+    "tokenizer_config.json": "da90051f8523f328d02115345df697e4e56a2c23e9e25124d204d7fc705af4a3",
+    "vocab.txt": "b8f1c939e21273bd19cd885d0b6d7eb11244240ef81f62e30dcf84b4c970ce36"
+   },
+   "umbral": 0.5
+  },
+  "polaridad": {
+   "artefacto": "p2_tulio_polaridad_T1_s42_v01",
+   "sha256_archivos": {
+    "config.json": "6003fec7bbbc03faa7c94d81d6ffd5f201c24002f4043fff53e53886d4dd1fd0",
+    "model.safetensors": "46788b6040e2b788ee7beb074d18822d1b71ebc0758ddb60ce1b5a193b92b00b",
+    "special_tokens_map.json": "5aa43c2f985a25296d5a5ce621c2f77376ca8091a47993c492fd5460b895b140",
+    "tokenizer.json": "0a75e70d2d695f9492744b62cd62af1146bac4f235fdd5a92d6bbd74e2328932",
+    "tokenizer_config.json": "da90051f8523f328d02115345df697e4e56a2c23e9e25124d204d7fc705af4a3",
+    "vocab.txt": "b8f1c939e21273bd19cd885d0b6d7eb11244240ef81f62e30dcf84b4c970ce36"
+   }
+  }
+ },
+ "modulos_sha256": {
+  "src/cx_tesis/integracion.py": "b5c196bc7f876f44a326deb517a7ae6d64e894453f49f7aa8aafaac3c545d902",
+  "src/cx_tesis/polaridad.py": "ae1da1b473a73614f1e3ed292bf0c4dcb8557ebfd93e3551480094bbc1b55d5b",
+  "src/cx_tesis/modelado.py": "bc2442b23d1c719ee126cf087b503a0a25437da51e93fa526866bd1bf3ac8c51"
+ },
+ "procedimiento_canonico": {
+  "tematico": {
+   "modelo": "fase5a_tulio_finetuning_v01",
+   "orden": "orden de entrada de los comentarios",
+   "lote": 32,
+   "relleno": "dinámico por lote (tokenizer.pad)",
+   "truncamiento": "truncation=True, max_length=56",
+   "precision": "bf16 autocast; logits fp32; sigmoide",
+   "post": "redondeo a 6 decimales; > 0,5 estricto; aplicar_jerarquia",
+   "funcion": "integracion.puntuar_tematico + predecir_tematico",
+   "sha256_tokenizador": {
+    "tokenizer.json": "e1091ebf4e6f16aeed02a6391b8b84648b8b81236dd49fecf019e41b5e36431e",
+    "tokenizer_config.json": "da90051f8523f328d02115345df697e4e56a2c23e9e25124d204d7fc705af4a3",
+    "vocab.txt": "b8f1c939e21273bd19cd885d0b6d7eb11244240ef81f62e30dcf84b4c970ce36",
+    "special_tokens_map.json": "5aa43c2f985a25296d5a5ce621c2f77376ca8091a47993c492fd5460b895b140"
+   }
+  },
+  "polaridad": {
+   "modelo": "p2_tulio_polaridad_T1_s42_v01",
+   "orden": "comentarios en orden de entrada; dentro de cada uno, etiquetas en el orden oficial (orden_aspecto)",
+   "lote": 32,
+   "relleno": "dinámico por lote",
+   "truncamiento": "only_second, max_length=80",
+   "precision": "bf16 autocast; logits fp32; softmax; argmax",
+   "funcion": "polaridad.inferir_tulio (vía integracion.polaridad_de_pares)",
+   "sha256_tokenizador": {
+    "tokenizer.json": "0a75e70d2d695f9492744b62cd62af1146bac4f235fdd5a92d6bbd74e2328932",
+    "tokenizer_config.json": "da90051f8523f328d02115345df697e4e56a2c23e9e25124d204d7fc705af4a3",
+    "vocab.txt": "b8f1c939e21273bd19cd885d0b6d7eb11244240ef81f62e30dcf84b4c970ce36",
+    "special_tokens_map.json": "5aa43c2f985a25296d5a5ce621c2f77376ca8091a47993c492fd5460b895b140"
+   }
+  },
+  "reproducibilidad": "una ejecución completa con las mismas entradas, orden y lotes se reproduce (control A)",
+  "invariancia_individual": "no garantizada: la puntuación de una entrada depende de la composición del lote (control B y sección 4b)"
+ },
+ "lotes": {
+  "tematico": {
+   "n_lotes": 443,
+   "tamano": 32,
+   "ultimo_lote": 23,
+   "orden": "orden del archivo (columna orden)",
+   "sha256_orden_responseid": "994f68212bf1e773ac3c927f263626761d58dc15fb6f6c7011f33db1b4797360"
+  },
+  "polaridad": {
+   "n_lotes": 768,
+   "tamano": 32,
+   "ultimo_lote": 31,
+   "orden": "pares por comentario (orden) y etiqueta (orden_aspecto)"
+  }
+ },
+ "salidas_sha256": {
+  "largo": "7f709b02b0b8f99f278190967901585564b546c2275a89c2c191919fde7fe0ae",
+  "ancho": "38ff42091811a8eefca1a97f9fd576c4fc4418337a1e12cafabc30329860309a",
+  "cobertura": "d10ef3c1cdef7396404a2b8dbceceb92049931b079c293f28669cd7fce1e49ff",
+  "punt_pares": "c8856b549495230da46edf98446a472ad2ac310e7ca4e24c54f88d30fa9da5fa",
+  "punt_tema": "edcd4a24f63d8bd744ef3a9834bf04a76aeafd7c1b1c4f881e0978e5ccd86b73"
+ },
+ "salidas": {
+  "largo": "p4b_predicciones_largo_v01.csv",
+  "ancho": "p4b_predicciones_ancho_v01.csv",
+  "cobertura": "p4b_cobertura_v01.csv",
+  "punt_pares": "p4b_puntuaciones_pares_v01.csv",
+  "punt_tema": "p4b_puntuaciones_tematicas_v01.csv"
+ },
+ "entorno": {
+  "python": "3.12.15",
+  "sistema": "Windows",
+  "versiones": {
+   "numpy": "2.2.6",
+   "pandas": "2.3.3",
+   "scikit-learn": "1.7.2",
+   "joblib": "1.5.3",
+   "torch": "2.13.0+cu126",
+   "transformers": "4.57.6",
+   "tokenizers": "0.22.2",
+   "iterative-stratification": "0.1.9"
+  },
+  "gpu": {
+   "consultada": true,
+   "cuda": true,
+   "dispositivo": "NVIDIA GeForce RTX 4060 Ti",
+   "bf16": true
+  },
+  "semillas": {},
+  "git_commit": "7e9f3ebf9566aff0e4cc36acce0065f58f045ae7",
+  "git_cambios_sin_commit": false,
+  "fecha": "2026-10-29T23:29:09"
+ },
+ "inicio": "2026-10-29T23:28:34",
+ "duracion_s": 33.4
+}

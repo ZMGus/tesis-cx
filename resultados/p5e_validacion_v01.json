@@ -1,0 +1,735 @@
+{
+ "fase": "P5E",
+ "version": "v01",
+ "commit_p5d": "04d84aa513ace6b8f09f680331078a948646874e",
+ "bootstrap": {
+  "replicas": 1000,
+  "semilla": 2030,
+  "unidad": "grupo de textos duplicados (texto normalizado E2) dentro del estrato",
+  "estratificacion": [
+   "encuesta",
+   "intencion"
+  ],
+  "pareado_entre_escenarios": true,
+  "grupos": [
+   {
+    "encuesta": "Antigua",
+    "intencion": "destacados",
+    "comentarios": 5538,
+    "grupos": 4034,
+    "grupos_con_duplicados": 209
+   },
+   {
+    "encuesta": "Antigua",
+    "intencion": "mejora",
+    "comentarios": 2309,
+    "grupos": 2193,
+    "grupos_con_duplicados": 51
+   },
+   {
+    "encuesta": "Nueva",
+    "intencion": "destacados",
+    "comentarios": 3694,
+    "grupos": 2455,
+    "grupos_con_duplicados": 177
+   },
+   {
+    "encuesta": "Nueva",
+    "intencion": "mejora",
+    "comentarios": 2626,
+    "grupos": 2329,
+    "grupos_con_duplicados": 79
+   }
+  ],
+  "textos_vacios_individuales": 0
+ },
+ "escenarios": {
+  "S1": {
+   "n_min": 93,
+   "concentracion_sin_neutra": false
+  },
+  "S2": {
+   "n_min": 39,
+   "concentracion_sin_neutra": false
+  },
+  "S3": {
+   "n_min": 93,
+   "concentracion_sin_neutra": true
+  },
+  "S4": {
+   "n_min": 39,
+   "concentracion_sin_neutra": true
+  }
+ },
+ "reproduccion_p5d": "S1 y S2 con pesos unitarios reproducen exactamente conteos y frentes de P5D",
+ "frente1_p5d_estabilidad": {
+  "oportunidades_mejora": {
+   "1": [
+    {
+     "estrato": "Antigua · destacados",
+     "unidad": "Información y comunicación del proceso (C04)",
+     "f1_S1": 1.0,
+     "f1_S2": 1.0,
+     "f1_S3": 1.0,
+     "f1_S4": 1.0,
+     "sop93": 1.0,
+     "vol": ""
+    },
+    {
+     "estrato": "Antigua · destacados",
+     "unidad": "Monto y cálculo del pago (C02)",
+     "f1_S1": 0.977,
+     "f1_S2": 0.977,
+     "f1_S3": 0.949,
+     "f1_S4": 0.949,
+     "sop93": 1.0,
+     "vol": ""
+    },
+    {
+     "estrato": "Antigua · mejora",
+     "unidad": "Tiempos en general (C01)",
+     "f1_S1": 1.0,
+     "f1_S2": 1.0,
+     "f1_S3": 1.0,
+     "f1_S4": 1.0,
+     "sop93": 1.0,
+     "vol": "sí"
+    },
+    {
+     "estrato": "Antigua · mejora",
+     "unidad": "Información y comunicación del proceso (C04)",
+     "f1_S1": 1.0,
+     "f1_S2": 1.0,
+     "f1_S3": 1.0,
+     "f1_S4": 1.0,
+     "sop93": 1.0,
+     "vol": ""
+    },
+    {
+     "estrato": "Antigua · mejora",
+     "unidad": "Monto y cálculo del pago (C02)",
+     "f1_S1": 0.924,
+     "f1_S2": 0.924,
+     "f1_S3": 0.291,
+     "f1_S4": 0.291,
+     "sop93": 1.0,
+     "vol": ""
+    },
+    {
+     "estrato": "Nueva · destacados",
+     "unidad": "Información y comunicación del proceso (C04)",
+     "f1_S1": 1.0,
+     "f1_S2": 1.0,
+     "f1_S3": 1.0,
+     "f1_S4": 1.0,
+     "sop93": 1.0,
+     "vol": ""
+    },
+    {
+     "estrato": "Nueva · destacados",
+     "unidad": "Monto y cálculo del pago (C02)",
+     "f1_S1": 0.95,
+     "f1_S2": 0.934,
+     "f1_S3": 0.861,
+     "f1_S4": 0.856,
+     "sop93": 0.992,
+     "vol": ""
+    },
+    {
+     "estrato": "Nueva · mejora",
+     "unidad": "Información y comunicación del proceso (C04)",
+     "f1_S1": 0.932,
+     "f1_S2": 0.932,
+     "f1_S3": 0.932,
+     "f1_S4": 0.932,
+     "sop93": 1.0,
+     "vol": ""
+    },
+    {
+     "estrato": "Nueva · mejora",
+     "unidad": "Monto y cálculo del pago (C02)",
+     "f1_S1": 1.0,
+     "f1_S2": 1.0,
+     "f1_S3": 1.0,
+     "f1_S4": 1.0,
+     "sop93": 1.0,
+     "vol": ""
+    }
+   ],
+   "2": [
+    {
+     "estrato": "Antigua · destacados",
+     "unidad": "Detalle y explicación del pago (C04.3)",
+     "f1_S1": 0.999,
+     "f1_S2": 1.0,
+     "f1_S3": 0.999,
+     "f1_S4": 1.0,
+     "sop93": 0.999,
+     "vol": ""
+    },
+    {
+     "estrato": "Antigua · mejora",
+     "unidad": "Recepción y tiempos de pago (C01.1)",
+     "f1_S1": 1.0,
+     "f1_S2": 1.0,
+     "f1_S3": 1.0,
+     "f1_S4": 1.0,
+     "sop93": 1.0,
+     "vol": "sí"
+    },
+    {
+     "estrato": "Antigua · mejora",
+     "unidad": "Monto y cálculo del pago (C02)",
+     "f1_S1": 1.0,
+     "f1_S2": 1.0,
+     "f1_S3": 1.0,
+     "f1_S4": 1.0,
+     "sop93": 1.0,
+     "vol": ""
+    },
+    {
+     "estrato": "Antigua · mejora",
+     "unidad": "Detalle y explicación del pago (C04.3)",
+     "f1_S1": 0.886,
+     "f1_S2": 0.886,
+     "f1_S3": 0.976,
+     "f1_S4": 0.976,
+     "sop93": 1.0,
+     "vol": ""
+    },
+    {
+     "estrato": "Nueva · destacados",
+     "unidad": "Recepción y tiempos de pago (C01.1)",
+     "f1_S1": 0.582,
+     "f1_S2": 0.524,
+     "f1_S3": 0.582,
+     "f1_S4": 0.524,
+     "sop93": 1.0,
+     "vol": "sí"
+    },
+    {
+     "estrato": "Nueva · destacados",
+     "unidad": "Monto y cálculo del pago (C02)",
+     "f1_S1": 0.954,
+     "f1_S2": 0.425,
+     "f1_S3": 0.825,
+     "f1_S4": 0.408,
+     "sop93": 0.992,
+     "vol": ""
+    },
+    {
+     "estrato": "Nueva · destacados",
+     "unidad": "Avisos, fechas y seguimiento (C04.1)",
+     "f1_S1": 0.567,
+     "f1_S2": 0.378,
+     "f1_S3": 0.568,
+     "f1_S4": 0.378,
+     "sop93": 1.0,
+     "vol": ""
+    },
+    {
+     "estrato": "Nueva · mejora",
+     "unidad": "Monto y cálculo del pago (C02)",
+     "f1_S1": 1.0,
+     "f1_S2": 1.0,
+     "f1_S3": 1.0,
+     "f1_S4": 1.0,
+     "sop93": 1.0,
+     "vol": ""
+    },
+    {
+     "estrato": "Nueva · mejora",
+     "unidad": "Detalle y explicación del pago (C04.3)",
+     "f1_S1": 0.583,
+     "f1_S2": 0.583,
+     "f1_S3": 1.0,
+     "f1_S4": 1.0,
+     "sop93": 1.0,
+     "vol": ""
+    }
+   ]
+  },
+  "fortalezas": {
+   "1": [
+    {
+     "estrato": "Antigua · destacados",
+     "unidad": "Tiempos en general (C01)",
+     "f1_S1": 1.0,
+     "f1_S2": 1.0,
+     "f1_S3": 1.0,
+     "f1_S4": 1.0,
+     "sop93": 1.0,
+     "vol": ""
+    },
+    {
+     "estrato": "Antigua · destacados",
+     "unidad": "Valoración general del servicio (C10)",
+     "f1_S1": 1.0,
+     "f1_S2": 1.0,
+     "f1_S3": 0.992,
+     "f1_S4": 0.992,
+     "sop93": 1.0,
+     "vol": ""
+    },
+    {
+     "estrato": "Antigua · mejora",
+     "unidad": "Valoración general del servicio (C10)",
+     "f1_S1": 0.713,
+     "f1_S2": 1.0,
+     "f1_S3": 0.713,
+     "f1_S4": 1.0,
+     "sop93": 0.713,
+     "vol": ""
+    },
+    {
+     "estrato": "Nueva · destacados",
+     "unidad": "Tiempos en general (C01)",
+     "f1_S1": 1.0,
+     "f1_S2": 1.0,
+     "f1_S3": 1.0,
+     "f1_S4": 1.0,
+     "sop93": 1.0,
+     "vol": ""
+    },
+    {
+     "estrato": "Nueva · destacados",
+     "unidad": "Valoración general del servicio (C10)",
+     "f1_S1": 0.986,
+     "f1_S2": 0.986,
+     "f1_S3": 0.855,
+     "f1_S4": 0.855,
+     "sop93": 1.0,
+     "vol": ""
+    },
+    {
+     "estrato": "Nueva · mejora",
+     "unidad": "Tiempos en general (C01)",
+     "f1_S1": 1.0,
+     "f1_S2": 1.0,
+     "f1_S3": 1.0,
+     "f1_S4": 1.0,
+     "sop93": 1.0,
+     "vol": ""
+    },
+    {
+     "estrato": "Nueva · mejora",
+     "unidad": "Valoración general del servicio (C10)",
+     "f1_S1": 1.0,
+     "f1_S2": 1.0,
+     "f1_S3": 1.0,
+     "f1_S4": 1.0,
+     "sop93": 1.0,
+     "vol": ""
+    }
+   ],
+   "2": [
+    {
+     "estrato": "Antigua · destacados",
+     "unidad": "Tiempos en general (sin subcategoría) (C01.R)",
+     "f1_S1": 1.0,
+     "f1_S2": 1.0,
+     "f1_S3": 1.0,
+     "f1_S4": 1.0,
+     "sop93": 1.0,
+     "vol": ""
+    },
+    {
+     "estrato": "Antigua · destacados",
+     "unidad": "Valoración general del servicio (C10)",
+     "f1_S1": 0.633,
+     "f1_S2": 0.633,
+     "f1_S3": 0.352,
+     "f1_S4": 0.352,
+     "sop93": 1.0,
+     "vol": ""
+    },
+    {
+     "estrato": "Antigua · mejora",
+     "unidad": "Valoración general del servicio (C10)",
+     "f1_S1": 0.713,
+     "f1_S2": 1.0,
+     "f1_S3": 0.713,
+     "f1_S4": 1.0,
+     "sop93": 0.713,
+     "vol": ""
+    },
+    {
+     "estrato": "Nueva · destacados",
+     "unidad": "Tiempos en general (sin subcategoría) (C01.R)",
+     "f1_S1": 0.993,
+     "f1_S2": 0.993,
+     "f1_S3": 1.0,
+     "f1_S4": 1.0,
+     "sop93": 1.0,
+     "vol": ""
+    },
+    {
+     "estrato": "Nueva · destacados",
+     "unidad": "Valoración general del servicio (C10)",
+     "f1_S1": 0.716,
+     "f1_S2": 0.716,
+     "f1_S3": 0.269,
+     "f1_S4": 0.269,
+     "sop93": 1.0,
+     "vol": ""
+    },
+    {
+     "estrato": "Nueva · mejora",
+     "unidad": "Recepción y tiempos de pago (C01.1)",
+     "f1_S1": 0.538,
+     "f1_S2": 0.538,
+     "f1_S3": 0.538,
+     "f1_S4": 0.538,
+     "sop93": 1.0,
+     "vol": ""
+    },
+    {
+     "estrato": "Nueva · mejora",
+     "unidad": "Tiempos en general (sin subcategoría) (C01.R)",
+     "f1_S1": 1.0,
+     "f1_S2": 1.0,
+     "f1_S3": 1.0,
+     "f1_S4": 1.0,
+     "sop93": 1.0,
+     "vol": ""
+    },
+    {
+     "estrato": "Nueva · mejora",
+     "unidad": "Valoración general del servicio (C10)",
+     "f1_S1": 0.767,
+     "f1_S2": 0.767,
+     "f1_S3": 0.665,
+     "f1_S4": 0.665,
+     "sop93": 1.0,
+     "vol": ""
+    }
+   ]
+  }
+ },
+ "estratos_S1": [
+  {
+   "escenario": "S1",
+   "linea": "oportunidades_mejora",
+   "nivel": 1,
+   "encuesta": "Antigua",
+   "intencion": "destacados",
+   "n_frente1_puntual": 2,
+   "p_frente1_identico": 0.899,
+   "jaccard_medio": 0.9584166667
+  },
+  {
+   "escenario": "S1",
+   "linea": "oportunidades_mejora",
+   "nivel": 1,
+   "encuesta": "Antigua",
+   "intencion": "mejora",
+   "n_frente1_puntual": 3,
+   "p_frente1_identico": 0.727,
+   "jaccard_medio": 0.92075
+  },
+  {
+   "escenario": "S1",
+   "linea": "oportunidades_mejora",
+   "nivel": 1,
+   "encuesta": "Nueva",
+   "intencion": "destacados",
+   "n_frente1_puntual": 2,
+   "p_frente1_identico": 0.821,
+   "jaccard_medio": 0.92675
+  },
+  {
+   "escenario": "S1",
+   "linea": "oportunidades_mejora",
+   "nivel": 1,
+   "encuesta": "Nueva",
+   "intencion": "mejora",
+   "n_frente1_puntual": 2,
+   "p_frente1_identico": 0.783,
+   "jaccard_medio": 0.9120833333
+  },
+  {
+   "escenario": "S1",
+   "linea": "oportunidades_mejora",
+   "nivel": 2,
+   "encuesta": "Antigua",
+   "intencion": "destacados",
+   "n_frente1_puntual": 1,
+   "p_frente1_identico": 0.808,
+   "jaccard_medio": 0.901
+  },
+  {
+   "escenario": "S1",
+   "linea": "oportunidades_mejora",
+   "nivel": 2,
+   "encuesta": "Antigua",
+   "intencion": "mejora",
+   "n_frente1_puntual": 3,
+   "p_frente1_identico": 0.749,
+   "jaccard_medio": 0.92135
+  },
+  {
+   "escenario": "S1",
+   "linea": "oportunidades_mejora",
+   "nivel": 2,
+   "encuesta": "Nueva",
+   "intencion": "destacados",
+   "n_frente1_puntual": 3,
+   "p_frente1_identico": 0.266,
+   "jaccard_medio": 0.6928333333
+  },
+  {
+   "escenario": "S1",
+   "linea": "oportunidades_mejora",
+   "nivel": 2,
+   "encuesta": "Nueva",
+   "intencion": "mejora",
+   "n_frente1_puntual": 2,
+   "p_frente1_identico": 0.554,
+   "jaccard_medio": 0.7775
+  },
+  {
+   "escenario": "S1",
+   "linea": "fortalezas",
+   "nivel": 1,
+   "encuesta": "Antigua",
+   "intencion": "destacados",
+   "n_frente1_puntual": 2,
+   "p_frente1_identico": 0.988,
+   "jaccard_medio": 0.996
+  },
+  {
+   "escenario": "S1",
+   "linea": "fortalezas",
+   "nivel": 1,
+   "encuesta": "Antigua",
+   "intencion": "mejora",
+   "n_frente1_puntual": 1,
+   "p_frente1_identico": 0.691,
+   "jaccard_medio": 0.702
+  },
+  {
+   "escenario": "S1",
+   "linea": "fortalezas",
+   "nivel": 1,
+   "encuesta": "Nueva",
+   "intencion": "destacados",
+   "n_frente1_puntual": 2,
+   "p_frente1_identico": 0.985,
+   "jaccard_medio": 0.9926666667
+  },
+  {
+   "escenario": "S1",
+   "linea": "fortalezas",
+   "nivel": 1,
+   "encuesta": "Nueva",
+   "intencion": "mejora",
+   "n_frente1_puntual": 2,
+   "p_frente1_identico": 1.0,
+   "jaccard_medio": 1.0
+  },
+  {
+   "escenario": "S1",
+   "linea": "fortalezas",
+   "nivel": 2,
+   "encuesta": "Antigua",
+   "intencion": "destacados",
+   "n_frente1_puntual": 2,
+   "p_frente1_identico": 0.323,
+   "jaccard_medio": 0.6818666667
+  },
+  {
+   "escenario": "S1",
+   "linea": "fortalezas",
+   "nivel": 2,
+   "encuesta": "Antigua",
+   "intencion": "mejora",
+   "n_frente1_puntual": 1,
+   "p_frente1_identico": 0.713,
+   "jaccard_medio": 0.713
+  },
+  {
+   "escenario": "S1",
+   "linea": "fortalezas",
+   "nivel": 2,
+   "encuesta": "Nueva",
+   "intencion": "destacados",
+   "n_frente1_puntual": 2,
+   "p_frente1_identico": 0.502,
+   "jaccard_medio": 0.7703333333
+  },
+  {
+   "escenario": "S1",
+   "linea": "fortalezas",
+   "nivel": 2,
+   "encuesta": "Nueva",
+   "intencion": "mejora",
+   "n_frente1_puntual": 3,
+   "p_frente1_identico": 0.484,
+   "jaccard_medio": 0.7683333333
+  }
+ ],
+ "clasificacion": [
+  {
+   "linea": "fortalezas",
+   "categoria_S1": "entra al frente 1 en algunas réplicas",
+   "unidades": 15,
+   "depende_escenario": 0,
+   "poca_evidencia": 3,
+   "por_volumen": 0
+  },
+  {
+   "linea": "fortalezas",
+   "categoria_S1": "frente 1 en P5D, sensible al remuestreo",
+   "unidades": 8,
+   "depende_escenario": 2,
+   "poca_evidencia": 2,
+   "por_volumen": 0
+  },
+  {
+   "linea": "fortalezas",
+   "categoria_S1": "frente 1 en todas las réplicas",
+   "unidades": 7,
+   "depende_escenario": 0,
+   "poca_evidencia": 0,
+   "por_volumen": 0
+  },
+  {
+   "linea": "fortalezas",
+   "categoria_S1": "fuera del frente 1",
+   "unidades": 74,
+   "depende_escenario": 0,
+   "poca_evidencia": 44,
+   "por_volumen": 0
+  },
+  {
+   "linea": "oportunidades_mejora",
+   "categoria_S1": "entra al frente 1 en algunas réplicas",
+   "unidades": 21,
+   "depende_escenario": 1,
+   "poca_evidencia": 9,
+   "por_volumen": 0
+  },
+  {
+   "linea": "oportunidades_mejora",
+   "categoria_S1": "frente 1 en P5D, sensible al remuestreo",
+   "unidades": 10,
+   "depende_escenario": 2,
+   "poca_evidencia": 3,
+   "por_volumen": 1
+  },
+  {
+   "linea": "oportunidades_mejora",
+   "categoria_S1": "frente 1 en todas las réplicas",
+   "unidades": 8,
+   "depende_escenario": 0,
+   "poca_evidencia": 0,
+   "por_volumen": 2
+  },
+  {
+   "linea": "oportunidades_mejora",
+   "categoria_S1": "fuera del frente 1",
+   "unidades": 65,
+   "depende_escenario": 5,
+   "poca_evidencia": 37,
+   "por_volumen": 0
+  }
+ ],
+ "dependientes_de_escenario": [
+  {
+   "linea": "fortalezas",
+   "nivel": 2,
+   "encuesta": "Antigua",
+   "intencion": "destacados",
+   "codigo": "C10",
+   "nombre": "Valoración general del servicio",
+   "frente1_puntual_escenarios": "1100"
+  },
+  {
+   "linea": "fortalezas",
+   "nivel": 2,
+   "encuesta": "Nueva",
+   "intencion": "destacados",
+   "codigo": "C10",
+   "nombre": "Valoración general del servicio",
+   "frente1_puntual_escenarios": "1100"
+  },
+  {
+   "linea": "oportunidades_mejora",
+   "nivel": 1,
+   "encuesta": "Antigua",
+   "intencion": "mejora",
+   "codigo": "C02",
+   "nombre": "Monto y cálculo del pago",
+   "frente1_puntual_escenarios": "1100"
+  },
+  {
+   "linea": "oportunidades_mejora",
+   "nivel": 1,
+   "encuesta": "Antigua",
+   "intencion": "mejora",
+   "codigo": "C07",
+   "nombre": "Funcionamiento de canales digitales",
+   "frente1_puntual_escenarios": "0101"
+  },
+  {
+   "linea": "oportunidades_mejora",
+   "nivel": 1,
+   "encuesta": "Nueva",
+   "intencion": "destacados",
+   "codigo": "C07",
+   "nombre": "Funcionamiento de canales digitales",
+   "frente1_puntual_escenarios": "0101"
+  },
+  {
+   "linea": "oportunidades_mejora",
+   "nivel": 1,
+   "encuesta": "Nueva",
+   "intencion": "mejora",
+   "codigo": "C07",
+   "nombre": "Funcionamiento de canales digitales",
+   "frente1_puntual_escenarios": "0001"
+  },
+  {
+   "linea": "oportunidades_mejora",
+   "nivel": 2,
+   "encuesta": "Antigua",
+   "intencion": "mejora",
+   "codigo": "C07",
+   "nombre": "Funcionamiento de canales digitales",
+   "frente1_puntual_escenarios": "0100"
+  },
+  {
+   "linea": "oportunidades_mejora",
+   "nivel": 2,
+   "encuesta": "Nueva",
+   "intencion": "destacados",
+   "codigo": "C02",
+   "nombre": "Monto y cálculo del pago",
+   "frente1_puntual_escenarios": "1010"
+  },
+  {
+   "linea": "oportunidades_mejora",
+   "nivel": 2,
+   "encuesta": "Nueva",
+   "intencion": "destacados",
+   "codigo": "C04.3",
+   "nombre": "Detalle y explicación del pago",
+   "frente1_puntual_escenarios": "0101"
+  },
+  {
+   "linea": "oportunidades_mejora",
+   "nivel": 2,
+   "encuesta": "Nueva",
+   "intencion": "mejora",
+   "codigo": "C04.2",
+   "nombre": "Orientación sobre requisitos",
+   "frente1_puntual_escenarios": "0100"
+  }
+ ],
+ "advertencias": [
+  "la frecuencia bootstrap describe estabilidad de prioridades calculadas sobre predicciones; no es probabilidad de importancia para el negocio",
+  "no corrige errores de clasificación temática ni de polaridad",
+  "sin umbrales de estabilidad: se informan frecuencias",
+  "el orden dentro de un frente es de presentación"
+ ]
+}

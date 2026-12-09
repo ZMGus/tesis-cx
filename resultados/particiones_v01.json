@@ -1,0 +1,278 @@
+{
+  "meta": {
+    "version": "v01",
+    "semilla": 42,
+    "proporciones": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15
+    },
+    "base_fuente": "Base_CX_v08_5_consolidada_ronda6_3650_ajuste_historico.csv",
+    "sha256_base_fuente": "59b5852b0ce9f06735587bb364a96637ea1081dd4d677ee2abfe7480afc6566e",
+    "sha256_asignaciones": "b826527854390ba64a082d9dd65eea603269df37de132c79124ff0aaeb013a6a",
+    "etiquetas": [
+      "cat_tiempos_general",
+      "sub_tiempos_general_recepcion_tiempos_pago",
+      "sub_tiempos_general_tiempos_atencion",
+      "cat_monto_calculo_pago",
+      "cat_periodicidad_fraccionamiento_pago",
+      "cat_informacion_comunicacion",
+      "sub_informacion_comunicacion_avisos_estado",
+      "sub_informacion_comunicacion_requisitos",
+      "sub_informacion_comunicacion_detalle_pago",
+      "cat_gestion_tramites_documentos",
+      "cat_calidad_de_atencion",
+      "sub_calidad_de_atencion_amabilidad_trato",
+      "sub_calidad_de_atencion_consultas_resolucion",
+      "sub_calidad_de_atencion_medica_reposo",
+      "cat_canales_digitales",
+      "cat_medio_pago_cuenta_destino",
+      "cat_valoracion_general_servicio"
+    ],
+    "criterio_duplicado": "texto normalizado (NFKD, minúsculas, sin tildes ni signos)",
+    "biblioteca": "iterative-stratification==0.1.9"
+  },
+  "resumen": {
+    "n_registros": 3649,
+    "n_grupos": 3313,
+    "grupos_con_duplicados": 67,
+    "registros_en_grupos_duplicados": 403,
+    "tamanos": {
+      "train": 2625,
+      "val": 510,
+      "test": 514
+    },
+    "prevalencia_global": {
+      "cat_tiempos_general": 0.5267,
+      "sub_tiempos_general_recepcion_tiempos_pago": 0.3006,
+      "sub_tiempos_general_tiempos_atencion": 0.0381,
+      "cat_monto_calculo_pago": 0.0965,
+      "cat_periodicidad_fraccionamiento_pago": 0.0669,
+      "cat_informacion_comunicacion": 0.2373,
+      "sub_informacion_comunicacion_avisos_estado": 0.0959,
+      "sub_informacion_comunicacion_requisitos": 0.0384,
+      "sub_informacion_comunicacion_detalle_pago": 0.0696,
+      "cat_gestion_tramites_documentos": 0.0937,
+      "cat_calidad_de_atencion": 0.2047,
+      "sub_calidad_de_atencion_amabilidad_trato": 0.0611,
+      "sub_calidad_de_atencion_consultas_resolucion": 0.0767,
+      "sub_calidad_de_atencion_medica_reposo": 0.0523,
+      "cat_canales_digitales": 0.0414,
+      "cat_medio_pago_cuenta_destino": 0.0603,
+      "cat_valoracion_general_servicio": 0.0578
+    },
+    "etiquetas_por_particion": {
+      "train": {
+        "cat_tiempos_general": {
+          "positivos": 1409,
+          "prevalencia": 0.5368
+        },
+        "sub_tiempos_general_recepcion_tiempos_pago": {
+          "positivos": 773,
+          "prevalencia": 0.2945
+        },
+        "sub_tiempos_general_tiempos_atencion": {
+          "positivos": 97,
+          "prevalencia": 0.037
+        },
+        "cat_monto_calculo_pago": {
+          "positivos": 246,
+          "prevalencia": 0.0937
+        },
+        "cat_periodicidad_fraccionamiento_pago": {
+          "positivos": 170,
+          "prevalencia": 0.0648
+        },
+        "cat_informacion_comunicacion": {
+          "positivos": 606,
+          "prevalencia": 0.2309
+        },
+        "sub_informacion_comunicacion_avisos_estado": {
+          "positivos": 245,
+          "prevalencia": 0.0933
+        },
+        "sub_informacion_comunicacion_requisitos": {
+          "positivos": 98,
+          "prevalencia": 0.0373
+        },
+        "sub_informacion_comunicacion_detalle_pago": {
+          "positivos": 178,
+          "prevalencia": 0.0678
+        },
+        "cat_gestion_tramites_documentos": {
+          "positivos": 240,
+          "prevalencia": 0.0914
+        },
+        "cat_calidad_de_atencion": {
+          "positivos": 525,
+          "prevalencia": 0.2
+        },
+        "sub_calidad_de_atencion_amabilidad_trato": {
+          "positivos": 156,
+          "prevalencia": 0.0594
+        },
+        "sub_calidad_de_atencion_consultas_resolucion": {
+          "positivos": 196,
+          "prevalencia": 0.0747
+        },
+        "sub_calidad_de_atencion_medica_reposo": {
+          "positivos": 133,
+          "prevalencia": 0.0507
+        },
+        "cat_canales_digitales": {
+          "positivos": 105,
+          "prevalencia": 0.04
+        },
+        "cat_medio_pago_cuenta_destino": {
+          "positivos": 154,
+          "prevalencia": 0.0587
+        },
+        "cat_valoracion_general_servicio": {
+          "positivos": 148,
+          "prevalencia": 0.0564
+        }
+      },
+      "val": {
+        "cat_tiempos_general": {
+          "positivos": 250,
+          "prevalencia": 0.4902
+        },
+        "sub_tiempos_general_recepcion_tiempos_pago": {
+          "positivos": 159,
+          "prevalencia": 0.3118
+        },
+        "sub_tiempos_general_tiempos_atencion": {
+          "positivos": 21,
+          "prevalencia": 0.0412
+        },
+        "cat_monto_calculo_pago": {
+          "positivos": 53,
+          "prevalencia": 0.1039
+        },
+        "cat_periodicidad_fraccionamiento_pago": {
+          "positivos": 37,
+          "prevalencia": 0.0725
+        },
+        "cat_informacion_comunicacion": {
+          "positivos": 130,
+          "prevalencia": 0.2549
+        },
+        "sub_informacion_comunicacion_avisos_estado": {
+          "positivos": 52,
+          "prevalencia": 0.102
+        },
+        "sub_informacion_comunicacion_requisitos": {
+          "positivos": 21,
+          "prevalencia": 0.0412
+        },
+        "sub_informacion_comunicacion_detalle_pago": {
+          "positivos": 38,
+          "prevalencia": 0.0745
+        },
+        "cat_gestion_tramites_documentos": {
+          "positivos": 51,
+          "prevalencia": 0.1
+        },
+        "cat_calidad_de_atencion": {
+          "positivos": 111,
+          "prevalencia": 0.2176
+        },
+        "sub_calidad_de_atencion_amabilidad_trato": {
+          "positivos": 34,
+          "prevalencia": 0.0667
+        },
+        "sub_calidad_de_atencion_consultas_resolucion": {
+          "positivos": 42,
+          "prevalencia": 0.0824
+        },
+        "sub_calidad_de_atencion_medica_reposo": {
+          "positivos": 29,
+          "prevalencia": 0.0569
+        },
+        "cat_canales_digitales": {
+          "positivos": 23,
+          "prevalencia": 0.0451
+        },
+        "cat_medio_pago_cuenta_destino": {
+          "positivos": 33,
+          "prevalencia": 0.0647
+        },
+        "cat_valoracion_general_servicio": {
+          "positivos": 35,
+          "prevalencia": 0.0686
+        }
+      },
+      "test": {
+        "cat_tiempos_general": {
+          "positivos": 263,
+          "prevalencia": 0.5117
+        },
+        "sub_tiempos_general_recepcion_tiempos_pago": {
+          "positivos": 165,
+          "prevalencia": 0.321
+        },
+        "sub_tiempos_general_tiempos_atencion": {
+          "positivos": 21,
+          "prevalencia": 0.0409
+        },
+        "cat_monto_calculo_pago": {
+          "positivos": 53,
+          "prevalencia": 0.1031
+        },
+        "cat_periodicidad_fraccionamiento_pago": {
+          "positivos": 37,
+          "prevalencia": 0.072
+        },
+        "cat_informacion_comunicacion": {
+          "positivos": 130,
+          "prevalencia": 0.2529
+        },
+        "sub_informacion_comunicacion_avisos_estado": {
+          "positivos": 53,
+          "prevalencia": 0.1031
+        },
+        "sub_informacion_comunicacion_requisitos": {
+          "positivos": 21,
+          "prevalencia": 0.0409
+        },
+        "sub_informacion_comunicacion_detalle_pago": {
+          "positivos": 38,
+          "prevalencia": 0.0739
+        },
+        "cat_gestion_tramites_documentos": {
+          "positivos": 51,
+          "prevalencia": 0.0992
+        },
+        "cat_calidad_de_atencion": {
+          "positivos": 111,
+          "prevalencia": 0.216
+        },
+        "sub_calidad_de_atencion_amabilidad_trato": {
+          "positivos": 33,
+          "prevalencia": 0.0642
+        },
+        "sub_calidad_de_atencion_consultas_resolucion": {
+          "positivos": 42,
+          "prevalencia": 0.0817
+        },
+        "sub_calidad_de_atencion_medica_reposo": {
+          "positivos": 29,
+          "prevalencia": 0.0564
+        },
+        "cat_canales_digitales": {
+          "positivos": 23,
+          "prevalencia": 0.0447
+        },
+        "cat_medio_pago_cuenta_destino": {
+          "positivos": 33,
+          "prevalencia": 0.0642
+        },
+        "cat_valoracion_general_servicio": {
+          "positivos": 28,
+          "prevalencia": 0.0545
+        }
+      }
+    },
+    "advertencias": []
+  }
+}

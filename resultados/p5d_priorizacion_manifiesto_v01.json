@@ -1,0 +1,44 @@
+{
+ "fase": "P5D",
+ "version": "v01",
+ "commit_p5c": "1baff920fba8de6d1f80cb74942c32a4c5f6141d",
+ "entradas_sha256": {
+  "p5c_indicadores_v01.csv": "50ecb265a6b455737211c336c8e9ba0596207e337ad4e90911e53bcf69f18ebd",
+  "p5c_indicadores_temporales_v01.csv": "b20597ab0af2bc3a84dde6e249d1baede1536fb57bb06685caf498dc8f7b1c7e"
+ },
+ "codigo_sha256": {
+  "src/cx_tesis/priorizacion.py": "701e6a8fb0d2ce830e966bc7456ac8085c5de00391d9729db0d828786820810d",
+  "tests/test_priorizacion.py": "fa012bb8efc85bded3065c764de9a73a7d81df0c99f455424c7267ca8fe17a39",
+  "docs/especificacion_priorizacion_p5b.md": "80db858e1101533be3f4ab13913bd6d40ed4f668966e3f1b028068e478735c55"
+ },
+ "configuracion_p5b": "resultados/p5b_priorizacion_config_v01.json",
+ "salidas_sha256": {
+  "prioridades": "a99651c0d4a265d8d4ca9b5f2e448093ec58313f5d80f9e38c6f16d7f4962347",
+  "recurrencia": "52f1710ba4826c546f53839138635618bf4e726e3f7c165106dc72207ee9f1b4",
+  "p5d_frentes_oportunidades_mejora_nivel1_v01.png": "955c2f884884e708b3775979dd941c9f2e0b6058b0af75dd778cefaef5f500c7",
+  "p5d_frentes_oportunidades_mejora_nivel2_v01.png": "ebd12b9b8c8b30745cad9ca0a3dcff6f160108febe28a2f081166dfcd5aba7a4",
+  "p5d_frentes_fortalezas_nivel1_v01.png": "e5b9516e18bd185791daa53007d0c5dd73ca13cc3d7bcb0352249f998481f836",
+  "p5d_frentes_fortalezas_nivel2_v01.png": "e3aecdba3233b0cd00ddb2d844e2894d177253fb2b9fd37f5572bdf105d975e0"
+ },
+ "entorno": {
+  "python": "3.12.15",
+  "sistema": "Windows",
+  "versiones": {
+   "numpy": "2.2.6",
+   "pandas": "2.3.3",
+   "scikit-learn": "1.7.2",
+   "joblib": "1.5.3",
+   "torch": "2.13.0+cu126",
+   "transformers": "4.57.6",
+   "tokenizers": "0.22.2",
+   "iterative-stratification": "0.1.9"
+  },
+  "gpu": {
+   "consultada": false
+  },
+  "semillas": {},
+  "git_commit": "1baff920fba8de6d1f80cb74942c32a4c5f6141d",
+  "git_cambios_sin_commit": false,
+  "fecha": "2026-11-02T01:17:17"
+ }
+}

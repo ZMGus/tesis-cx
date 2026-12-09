@@ -1,0 +1,1551 @@
+{
+  "fase": "6",
+  "titulo": "Estabilidad y robustez de Tulio E4 y BETO E4",
+  "version": "v01",
+  "config_e4": {
+    "batch_fisico": 4,
+    "acumulacion_gradiente": 4,
+    "batch_efectivo": 16,
+    "weight_decay": 0.01,
+    "proporcion_warmup": 0.1,
+    "max_grad_norm": 1.0,
+    "batch_inferencia": 32,
+    "optimizador": "AdamW",
+    "planificador": "lineal con warmup",
+    "precision": "bf16 autocast",
+    "pos_weight": "clip(sqrt(N_neg/N_pos), 1, 5) por etiqueta, calculado en train",
+    "seleccion_epoca": "ninguna (época final)",
+    "epocas": 6,
+    "learning_rate": 3e-05
+  },
+  "modelos_base": {
+    "Tulio": [
+      "dccuchile/tulio-chilean-spanish-bert",
+      "f3d2aba7f1bd3b3c36db5b5e61166954b39603b9"
+    ],
+    "BETO": [
+      "dccuchile/bert-base-spanish-wwm-cased",
+      "c4d86612f51b4f46759c8390d1798c2febe71b93"
+    ]
+  },
+  "max_len": {
+    "Tulio": 56,
+    "BETO": 56
+  },
+  "umbral": 0.5,
+  "protocolo": {
+    "semillas_entrenamiento": [
+      42,
+      7,
+      123
+    ],
+    "semilla_folds": 42,
+    "bootstrap_replicas": 2000,
+    "bootstrap_semilla": 2026,
+    "bootstrap_unidad": "grupos de textos normalizados (asignar_grupos), remuestreo con reemplazo",
+    "bootstrap_emparejado": "misma réplica para ambos modelos y las 3 semillas",
+    "intervalo": "percentil 2,5-97,5",
+    "zero_division": 0,
+    "unidad_comparacion": "media de las 3 semillas por modelo",
+    "regla_evidencia": "IC 95 % de ΔMacro-F1 (Tulio − BETO) excluye 0 en OOF y en validation, con el mismo signo",
+    "umbral_etiqueta_inestable_rango_f1": 0.05,
+    "tolerancias_control": {
+      "identico": "máx. |Δp| = 0 con probabilidades redondeadas a 6 decimales",
+      "max_abs_prob": 0.001,
+      "max_frac_celdas_distintas_05": 0.001,
+      "max_abs_delta_macro_f1_fold": 0.002
+    }
+  },
+  "sha256_protocolo": "b6adb6e2bf5922f57186d6e3b5c63b475d92b8c3c3fd2fe17e8c44af705bce00",
+  "determinismo": {
+    "cudnn_deterministic": true,
+    "cudnn_benchmark": false,
+    "use_deterministic_algorithms": false,
+    "CUBLAS_WORKSPACE_CONFIG": null
+  },
+  "folds": {
+    "k": 3,
+    "sha256": "3b969af66de3edd90ef1ea9f8640ce3613e8dd2348f5051cc60ab0f4c7e686a5",
+    "semilla": 42
+  },
+  "reutilizado_semilla_42": {
+    "Tulio": {
+      "sha256_oof": "61646e63430b19f9efaea4cacceadcbebbf024a87c14775746bc6975b708ea13",
+      "sha256_puntuaciones_val": "e5656d81fdfe2dc7d8190f6132585063b85fe6c5ad16cfffbe870f622cde8e2b"
+    },
+    "BETO": {
+      "sha256_oof": "db4c0cfa6f367ac69eeeed5d161ad56b9a5882ce35a211bb750db38c58ca27b0",
+      "sha256_puntuaciones_val": "99b85fac88bb10a4ce5610583515cb0430c9d2a148312a8dd75b02000434544e"
+    }
+  },
+  "control_determinismo": {
+    "max_abs_prob": 2.9693603464941987e-08,
+    "media_abs_prob": 3.4466865872925664e-09,
+    "frac_celdas_distintas_05": 0.0,
+    "delta_macro_f1_fold0": 0.0,
+    "pasos": 654,
+    "perdida_final": 0.1412,
+    "estado": "equivalente dentro de tolerancia",
+    "sha256_predicciones": "8b66784fc5f77096551cd902f3272e7fdb05e0f774779306fedb975f900328dd"
+  },
+  "entrenamientos": {
+    "control": 1,
+    "oof": 12,
+    "train_completo": 4
+  },
+  "oof_nuevos": {
+    "Tulio|s7": {
+      "sha256_oof": "9c78a5260a54791563ff58060752970231e9c190b9b5b816c62f61f8e6b7d6c0",
+      "huellas_pesos": [
+        "9735897203e65cb3c7c5bb2e1353befbdf2f5d236312da2a3b34a3e2a926f913",
+        "b6577e6acebd6316b686541e1aca2d58147a6e0c00d8a7dc732744c4772560bc",
+        "4cd69c95f916eeddc114d99f84aeae805984d8adf7b0a4b6f5370ea62a645b3b"
+      ]
+    },
+    "Tulio|s123": {
+      "sha256_oof": "3fa8aa32cfd9c781f86747ce0bd714acd63b63ff785df0baff68f0d065ed4808",
+      "huellas_pesos": [
+        "6a3f31b3877b62aab85cde33bd2d6e72f25d987b0d698e4dd4122afabe2e372b",
+        "414ee36938579a72c5da86a97afc81e728c6b92c122a530265880e9f5cf28476",
+        "abb65ab14b27e442c3ba921daf55e2b444502d7107d285df5533d9842c681a73"
+      ]
+    },
+    "BETO|s7": {
+      "sha256_oof": "0292a2dd91a969d1e5eb96b23a6a56693eda6235867e3ea4cdfd6ed3b20f41ea",
+      "huellas_pesos": [
+        "cc6b0fe524b61197a359a08f9e7e870a37b02fa768f36281c7b1d6492dc93558",
+        "59fb237ce8bf823fc53c871da6dd6c278c5a8517aa9183085caa6c19445c6da9",
+        "555ef71cb0ca8f3bd6420cb1daf9b62ae399cd5ea130466552765c0d65b6ca79"
+      ]
+    },
+    "BETO|s123": {
+      "sha256_oof": "a1e7bd1585642e03e5fe79f4aff795561b3b1e28deac0f4773dced22d794cfff",
+      "huellas_pesos": [
+        "4b875bac3834dbdb1435d19ab833343d037eb2261c3d92a29420fcb391b6559e",
+        "0af0cd59e19b851087e646d3b98199fb59a4ef7f36ee1e63359f89af6a639465",
+        "152c783583af37d7fae4b1e7cc4efa7d8820e64d43246713b0c956fb05cbccb6"
+      ]
+    }
+  },
+  "val_nuevos": {
+    "Tulio|s7": {
+      "sha256_puntuaciones": "c02a2f4b823458c08112e4c743da657ad43c0b4295243259b49336a0560a4bd3",
+      "huella_pesos": "820f164d5ed8c5dd443121c1262581f924d276476bfe56bf65f3fbea155fdbb0",
+      "perdida_ponderada_por_epoca": [
+        0.5772,
+        0.3099,
+        0.2101,
+        0.1531,
+        0.1212,
+        0.1043
+      ]
+    },
+    "Tulio|s123": {
+      "sha256_puntuaciones": "443975e17978f0061b625f6e3454d8f69a9d9102b02ebce7d6c29cd80e049631",
+      "huella_pesos": "613609cb743067c0695984cc54cfc0ad24a957adb49966d3d5fe211afd0819a1",
+      "perdida_ponderada_por_epoca": [
+        0.5691,
+        0.3097,
+        0.2079,
+        0.1533,
+        0.1207,
+        0.104
+      ]
+    },
+    "BETO|s7": {
+      "sha256_puntuaciones": "dde5e42c1d51f685f3a93072d7fbc99b009dac57e2fe053b902671be1c1278be",
+      "huella_pesos": "3cc8066acd21da112c630ebe85f1641ef4ee5e9e44b7efdbe6edeb2a83b3e9cf",
+      "perdida_ponderada_por_epoca": [
+        0.5661,
+        0.3075,
+        0.202,
+        0.1464,
+        0.1154,
+        0.0985
+      ]
+    },
+    "BETO|s123": {
+      "sha256_puntuaciones": "4aae2cfdb84e54b0460c520345d502f2e6c9ad76853308ff0945774084444f18",
+      "huella_pesos": "7c9b8fb2bff1b8085feceba91b584813910dab8d33f3b15abf169c4186844809",
+      "perdida_ponderada_por_epoca": [
+        0.573,
+        0.3117,
+        0.2049,
+        0.1501,
+        0.1169,
+        0.0998
+      ]
+    }
+  },
+  "metricas_por_semilla": [
+    {
+      "conjunto": "OOF",
+      "modelo": "Tulio",
+      "semilla": 42,
+      "micro_f1": 0.8341,
+      "macro_f1": 0.786,
+      "micro_precision": 0.8131,
+      "micro_recall": 0.8562,
+      "hamming_loss": 0.0418,
+      "exact_match": 0.6232,
+      "ap_macro": 0.8472
+    },
+    {
+      "conjunto": "OOF",
+      "modelo": "Tulio",
+      "semilla": 7,
+      "micro_f1": 0.8295,
+      "macro_f1": 0.7869,
+      "micro_precision": 0.8093,
+      "micro_recall": 0.8507,
+      "hamming_loss": 0.0429,
+      "exact_match": 0.613,
+      "ap_macro": 0.8432
+    },
+    {
+      "conjunto": "OOF",
+      "modelo": "Tulio",
+      "semilla": 123,
+      "micro_f1": 0.8275,
+      "macro_f1": 0.7766,
+      "micro_precision": 0.8125,
+      "micro_recall": 0.843,
+      "hamming_loss": 0.0432,
+      "exact_match": 0.6076,
+      "ap_macro": 0.8376
+    },
+    {
+      "conjunto": "OOF",
+      "modelo": "BETO",
+      "semilla": 42,
+      "micro_f1": 0.8168,
+      "macro_f1": 0.7602,
+      "micro_precision": 0.8069,
+      "micro_recall": 0.827,
+      "hamming_loss": 0.0455,
+      "exact_match": 0.5901,
+      "ap_macro": 0.827
+    },
+    {
+      "conjunto": "OOF",
+      "modelo": "BETO",
+      "semilla": 7,
+      "micro_f1": 0.8188,
+      "macro_f1": 0.767,
+      "micro_precision": 0.8093,
+      "micro_recall": 0.8286,
+      "hamming_loss": 0.045,
+      "exact_match": 0.6,
+      "ap_macro": 0.8213
+    },
+    {
+      "conjunto": "OOF",
+      "modelo": "BETO",
+      "semilla": 123,
+      "micro_f1": 0.822,
+      "macro_f1": 0.7732,
+      "micro_precision": 0.8126,
+      "micro_recall": 0.8317,
+      "hamming_loss": 0.0442,
+      "exact_match": 0.6118,
+      "ap_macro": 0.8276
+    },
+    {
+      "conjunto": "val",
+      "modelo": "Tulio",
+      "semilla": 42,
+      "micro_f1": 0.8468,
+      "macro_f1": 0.8174,
+      "micro_precision": 0.8276,
+      "micro_recall": 0.8668,
+      "hamming_loss": 0.0405,
+      "exact_match": 0.6353,
+      "ap_macro": 0.8686
+    },
+    {
+      "conjunto": "val",
+      "modelo": "Tulio",
+      "semilla": 7,
+      "micro_f1": 0.848,
+      "macro_f1": 0.8149,
+      "micro_precision": 0.8292,
+      "micro_recall": 0.8677,
+      "hamming_loss": 0.0401,
+      "exact_match": 0.6275,
+      "ap_macro": 0.8686
+    },
+    {
+      "conjunto": "val",
+      "modelo": "Tulio",
+      "semilla": 123,
+      "micro_f1": 0.841,
+      "macro_f1": 0.8123,
+      "micro_precision": 0.8183,
+      "micro_recall": 0.8651,
+      "hamming_loss": 0.0422,
+      "exact_match": 0.6137,
+      "ap_macro": 0.8594
+    },
+    {
+      "conjunto": "val",
+      "modelo": "BETO",
+      "semilla": 42,
+      "micro_f1": 0.8259,
+      "macro_f1": 0.7782,
+      "micro_precision": 0.8208,
+      "micro_recall": 0.8311,
+      "hamming_loss": 0.0452,
+      "exact_match": 0.6098,
+      "ap_macro": 0.8477
+    },
+    {
+      "conjunto": "val",
+      "modelo": "BETO",
+      "semilla": 7,
+      "micro_f1": 0.8404,
+      "macro_f1": 0.8006,
+      "micro_precision": 0.8252,
+      "micro_recall": 0.8561,
+      "hamming_loss": 0.042,
+      "exact_match": 0.6078,
+      "ap_macro": 0.8709
+    },
+    {
+      "conjunto": "val",
+      "modelo": "BETO",
+      "semilla": 123,
+      "micro_f1": 0.8428,
+      "macro_f1": 0.8069,
+      "micro_precision": 0.8401,
+      "micro_recall": 0.8454,
+      "hamming_loss": 0.0407,
+      "exact_match": 0.6235,
+      "ap_macro": 0.8542
+    }
+  ],
+  "resumen_semillas": [
+    {
+      "conjunto": "OOF",
+      "modelo": "Tulio",
+      "métrica": "micro_f1",
+      "s42": 0.8341,
+      "s7": 0.8295,
+      "s123": 0.8275,
+      "media": 0.8304,
+      "DE": 0.0034,
+      "rango": 0.0066
+    },
+    {
+      "conjunto": "OOF",
+      "modelo": "Tulio",
+      "métrica": "macro_f1",
+      "s42": 0.786,
+      "s7": 0.7869,
+      "s123": 0.7766,
+      "media": 0.7832,
+      "DE": 0.0057,
+      "rango": 0.0103
+    },
+    {
+      "conjunto": "OOF",
+      "modelo": "Tulio",
+      "métrica": "hamming_loss",
+      "s42": 0.0418,
+      "s7": 0.0429,
+      "s123": 0.0432,
+      "media": 0.0426,
+      "DE": 0.0007,
+      "rango": 0.0014
+    },
+    {
+      "conjunto": "OOF",
+      "modelo": "Tulio",
+      "métrica": "ap_macro",
+      "s42": 0.8472,
+      "s7": 0.8432,
+      "s123": 0.8376,
+      "media": 0.8427,
+      "DE": 0.0048,
+      "rango": 0.0096
+    },
+    {
+      "conjunto": "OOF",
+      "modelo": "BETO",
+      "métrica": "micro_f1",
+      "s42": 0.8168,
+      "s7": 0.8188,
+      "s123": 0.822,
+      "media": 0.8192,
+      "DE": 0.0026,
+      "rango": 0.0052
+    },
+    {
+      "conjunto": "OOF",
+      "modelo": "BETO",
+      "métrica": "macro_f1",
+      "s42": 0.7602,
+      "s7": 0.767,
+      "s123": 0.7732,
+      "media": 0.7668,
+      "DE": 0.0065,
+      "rango": 0.013
+    },
+    {
+      "conjunto": "OOF",
+      "modelo": "BETO",
+      "métrica": "hamming_loss",
+      "s42": 0.0455,
+      "s7": 0.045,
+      "s123": 0.0442,
+      "media": 0.0449,
+      "DE": 0.0007,
+      "rango": 0.0013
+    },
+    {
+      "conjunto": "OOF",
+      "modelo": "BETO",
+      "métrica": "ap_macro",
+      "s42": 0.827,
+      "s7": 0.8213,
+      "s123": 0.8276,
+      "media": 0.8253,
+      "DE": 0.0035,
+      "rango": 0.0063
+    },
+    {
+      "conjunto": "val",
+      "modelo": "Tulio",
+      "métrica": "micro_f1",
+      "s42": 0.8468,
+      "s7": 0.848,
+      "s123": 0.841,
+      "media": 0.8453,
+      "DE": 0.0037,
+      "rango": 0.007
+    },
+    {
+      "conjunto": "val",
+      "modelo": "Tulio",
+      "métrica": "macro_f1",
+      "s42": 0.8174,
+      "s7": 0.8149,
+      "s123": 0.8123,
+      "media": 0.8149,
+      "DE": 0.0026,
+      "rango": 0.0051
+    },
+    {
+      "conjunto": "val",
+      "modelo": "Tulio",
+      "métrica": "hamming_loss",
+      "s42": 0.0405,
+      "s7": 0.0401,
+      "s123": 0.0422,
+      "media": 0.0409,
+      "DE": 0.0011,
+      "rango": 0.0021
+    },
+    {
+      "conjunto": "val",
+      "modelo": "Tulio",
+      "métrica": "ap_macro",
+      "s42": 0.8686,
+      "s7": 0.8686,
+      "s123": 0.8594,
+      "media": 0.8655,
+      "DE": 0.0053,
+      "rango": 0.0092
+    },
+    {
+      "conjunto": "val",
+      "modelo": "BETO",
+      "métrica": "micro_f1",
+      "s42": 0.8259,
+      "s7": 0.8404,
+      "s123": 0.8428,
+      "media": 0.8364,
+      "DE": 0.0091,
+      "rango": 0.0169
+    },
+    {
+      "conjunto": "val",
+      "modelo": "BETO",
+      "métrica": "macro_f1",
+      "s42": 0.7782,
+      "s7": 0.8006,
+      "s123": 0.8069,
+      "media": 0.7952,
+      "DE": 0.0151,
+      "rango": 0.0287
+    },
+    {
+      "conjunto": "val",
+      "modelo": "BETO",
+      "métrica": "hamming_loss",
+      "s42": 0.0452,
+      "s7": 0.042,
+      "s123": 0.0407,
+      "media": 0.0426,
+      "DE": 0.0023,
+      "rango": 0.0045
+    },
+    {
+      "conjunto": "val",
+      "modelo": "BETO",
+      "métrica": "ap_macro",
+      "s42": 0.8477,
+      "s7": 0.8709,
+      "s123": 0.8542,
+      "media": 0.8576,
+      "DE": 0.012,
+      "rango": 0.0232
+    }
+  ],
+  "f1_por_etiqueta": {
+    "OOF|Tulio|s42": {
+      "cat_tiempos_general": 0.9152,
+      "sub_tiempos_general_recepcion_tiempos_pago": 0.855,
+      "sub_tiempos_general_tiempos_atencion": 0.5431,
+      "cat_monto_calculo_pago": 0.7679,
+      "cat_periodicidad_fraccionamiento_pago": 0.809,
+      "cat_informacion_comunicacion": 0.8571,
+      "sub_informacion_comunicacion_avisos_estado": 0.7256,
+      "sub_informacion_comunicacion_requisitos": 0.7778,
+      "sub_informacion_comunicacion_detalle_pago": 0.8174,
+      "cat_gestion_tramites_documentos": 0.7216,
+      "cat_calidad_de_atencion": 0.874,
+      "sub_calidad_de_atencion_amabilidad_trato": 0.7781,
+      "sub_calidad_de_atencion_consultas_resolucion": 0.7482,
+      "sub_calidad_de_atencion_medica_reposo": 0.7795,
+      "cat_canales_digitales": 0.7981,
+      "cat_medio_pago_cuenta_destino": 0.8289,
+      "cat_valoracion_general_servicio": 0.7654
+    },
+    "OOF|Tulio|s7": {
+      "cat_tiempos_general": 0.8997,
+      "sub_tiempos_general_recepcion_tiempos_pago": 0.848,
+      "sub_tiempos_general_tiempos_atencion": 0.5783,
+      "cat_monto_calculo_pago": 0.7401,
+      "cat_periodicidad_fraccionamiento_pago": 0.8415,
+      "cat_informacion_comunicacion": 0.854,
+      "sub_informacion_comunicacion_avisos_estado": 0.7106,
+      "sub_informacion_comunicacion_requisitos": 0.7467,
+      "sub_informacion_comunicacion_detalle_pago": 0.8197,
+      "cat_gestion_tramites_documentos": 0.7227,
+      "cat_calidad_de_atencion": 0.8784,
+      "sub_calidad_de_atencion_amabilidad_trato": 0.7812,
+      "sub_calidad_de_atencion_consultas_resolucion": 0.7688,
+      "sub_calidad_de_atencion_medica_reposo": 0.768,
+      "cat_canales_digitales": 0.7925,
+      "cat_medio_pago_cuenta_destino": 0.8571,
+      "cat_valoracion_general_servicio": 0.7702
+    },
+    "OOF|Tulio|s123": {
+      "cat_tiempos_general": 0.9074,
+      "sub_tiempos_general_recepcion_tiempos_pago": 0.8552,
+      "sub_tiempos_general_tiempos_atencion": 0.5351,
+      "cat_monto_calculo_pago": 0.7426,
+      "cat_periodicidad_fraccionamiento_pago": 0.8068,
+      "cat_informacion_comunicacion": 0.8544,
+      "sub_informacion_comunicacion_avisos_estado": 0.7078,
+      "sub_informacion_comunicacion_requisitos": 0.7727,
+      "sub_informacion_comunicacion_detalle_pago": 0.8122,
+      "cat_gestion_tramites_documentos": 0.7033,
+      "cat_calidad_de_atencion": 0.8776,
+      "sub_calidad_de_atencion_amabilidad_trato": 0.7372,
+      "sub_calidad_de_atencion_consultas_resolucion": 0.7506,
+      "sub_calidad_de_atencion_medica_reposo": 0.7937,
+      "cat_canales_digitales": 0.7642,
+      "cat_medio_pago_cuenta_destino": 0.8197,
+      "cat_valoracion_general_servicio": 0.7613
+    },
+    "OOF|BETO|s42": {
+      "cat_tiempos_general": 0.9048,
+      "sub_tiempos_general_recepcion_tiempos_pago": 0.8449,
+      "sub_tiempos_general_tiempos_atencion": 0.5047,
+      "cat_monto_calculo_pago": 0.7319,
+      "cat_periodicidad_fraccionamiento_pago": 0.8166,
+      "cat_informacion_comunicacion": 0.8472,
+      "sub_informacion_comunicacion_avisos_estado": 0.7052,
+      "sub_informacion_comunicacion_requisitos": 0.7721,
+      "sub_informacion_comunicacion_detalle_pago": 0.7836,
+      "cat_gestion_tramites_documentos": 0.7164,
+      "cat_calidad_de_atencion": 0.8569,
+      "sub_calidad_de_atencion_amabilidad_trato": 0.7723,
+      "sub_calidad_de_atencion_consultas_resolucion": 0.6982,
+      "sub_calidad_de_atencion_medica_reposo": 0.7184,
+      "cat_canales_digitales": 0.7383,
+      "cat_medio_pago_cuenta_destino": 0.7987,
+      "cat_valoracion_general_servicio": 0.7134
+    },
+    "OOF|BETO|s7": {
+      "cat_tiempos_general": 0.8982,
+      "sub_tiempos_general_recepcion_tiempos_pago": 0.8428,
+      "sub_tiempos_general_tiempos_atencion": 0.5,
+      "cat_monto_calculo_pago": 0.7328,
+      "cat_periodicidad_fraccionamiento_pago": 0.8338,
+      "cat_informacion_comunicacion": 0.8459,
+      "sub_informacion_comunicacion_avisos_estado": 0.71,
+      "sub_informacion_comunicacion_requisitos": 0.7431,
+      "sub_informacion_comunicacion_detalle_pago": 0.784,
+      "cat_gestion_tramites_documentos": 0.7061,
+      "cat_calidad_de_atencion": 0.8646,
+      "sub_calidad_de_atencion_amabilidad_trato": 0.7815,
+      "sub_calidad_de_atencion_consultas_resolucion": 0.7306,
+      "sub_calidad_de_atencion_medica_reposo": 0.7402,
+      "cat_canales_digitales": 0.7793,
+      "cat_medio_pago_cuenta_destino": 0.8013,
+      "cat_valoracion_general_servicio": 0.7448
+    },
+    "OOF|BETO|s123": {
+      "cat_tiempos_general": 0.9028,
+      "sub_tiempos_general_recepcion_tiempos_pago": 0.8504,
+      "sub_tiempos_general_tiempos_atencion": 0.5487,
+      "cat_monto_calculo_pago": 0.7019,
+      "cat_periodicidad_fraccionamiento_pago": 0.8046,
+      "cat_informacion_comunicacion": 0.8473,
+      "sub_informacion_comunicacion_avisos_estado": 0.7151,
+      "sub_informacion_comunicacion_requisitos": 0.7727,
+      "sub_informacion_comunicacion_detalle_pago": 0.7772,
+      "cat_gestion_tramites_documentos": 0.72,
+      "cat_calidad_de_atencion": 0.8638,
+      "sub_calidad_de_atencion_amabilidad_trato": 0.796,
+      "sub_calidad_de_atencion_consultas_resolucion": 0.7277,
+      "sub_calidad_de_atencion_medica_reposo": 0.7258,
+      "cat_canales_digitales": 0.781,
+      "cat_medio_pago_cuenta_destino": 0.8081,
+      "cat_valoracion_general_servicio": 0.8014
+    },
+    "val|Tulio|s42": {
+      "cat_tiempos_general": 0.9105,
+      "sub_tiempos_general_recepcion_tiempos_pago": 0.8902,
+      "sub_tiempos_general_tiempos_atencion": 0.6047,
+      "cat_monto_calculo_pago": 0.8704,
+      "cat_periodicidad_fraccionamiento_pago": 0.8831,
+      "cat_informacion_comunicacion": 0.8321,
+      "sub_informacion_comunicacion_avisos_estado": 0.6777,
+      "sub_informacion_comunicacion_requisitos": 0.8936,
+      "sub_informacion_comunicacion_detalle_pago": 0.7692,
+      "cat_gestion_tramites_documentos": 0.7523,
+      "cat_calidad_de_atencion": 0.8879,
+      "sub_calidad_de_atencion_amabilidad_trato": 0.8169,
+      "sub_calidad_de_atencion_consultas_resolucion": 0.7,
+      "sub_calidad_de_atencion_medica_reposo": 0.807,
+      "cat_canales_digitales": 0.8085,
+      "cat_medio_pago_cuenta_destino": 0.9552,
+      "cat_valoracion_general_servicio": 0.8358
+    },
+    "val|Tulio|s7": {
+      "cat_tiempos_general": 0.9084,
+      "sub_tiempos_general_recepcion_tiempos_pago": 0.8855,
+      "sub_tiempos_general_tiempos_atencion": 0.5957,
+      "cat_monto_calculo_pago": 0.8654,
+      "cat_periodicidad_fraccionamiento_pago": 0.85,
+      "cat_informacion_comunicacion": 0.8498,
+      "sub_informacion_comunicacion_avisos_estado": 0.6726,
+      "sub_informacion_comunicacion_requisitos": 0.8372,
+      "sub_informacion_comunicacion_detalle_pago": 0.7711,
+      "cat_gestion_tramites_documentos": 0.7767,
+      "cat_calidad_de_atencion": 0.8959,
+      "sub_calidad_de_atencion_amabilidad_trato": 0.8286,
+      "sub_calidad_de_atencion_consultas_resolucion": 0.725,
+      "sub_calidad_de_atencion_medica_reposo": 0.8525,
+      "cat_canales_digitales": 0.7727,
+      "cat_medio_pago_cuenta_destino": 0.9375,
+      "cat_valoracion_general_servicio": 0.8286
+    },
+    "val|Tulio|s123": {
+      "cat_tiempos_general": 0.903,
+      "sub_tiempos_general_recepcion_tiempos_pago": 0.8754,
+      "sub_tiempos_general_tiempos_atencion": 0.5106,
+      "cat_monto_calculo_pago": 0.8257,
+      "cat_periodicidad_fraccionamiento_pago": 0.8684,
+      "cat_informacion_comunicacion": 0.8413,
+      "sub_informacion_comunicacion_avisos_estado": 0.7,
+      "sub_informacion_comunicacion_requisitos": 0.8696,
+      "sub_informacion_comunicacion_detalle_pago": 0.747,
+      "cat_gestion_tramites_documentos": 0.7593,
+      "cat_calidad_de_atencion": 0.8829,
+      "sub_calidad_de_atencion_amabilidad_trato": 0.8358,
+      "sub_calidad_de_atencion_consultas_resolucion": 0.7059,
+      "sub_calidad_de_atencion_medica_reposo": 0.8621,
+      "cat_canales_digitales": 0.8636,
+      "cat_medio_pago_cuenta_destino": 0.9231,
+      "cat_valoracion_general_servicio": 0.8358
+    },
+    "val|BETO|s42": {
+      "cat_tiempos_general": 0.9145,
+      "sub_tiempos_general_recepcion_tiempos_pago": 0.8731,
+      "sub_tiempos_general_tiempos_atencion": 0.4681,
+      "cat_monto_calculo_pago": 0.76,
+      "cat_periodicidad_fraccionamiento_pago": 0.8267,
+      "cat_informacion_comunicacion": 0.8421,
+      "sub_informacion_comunicacion_avisos_estado": 0.6667,
+      "sub_informacion_comunicacion_requisitos": 0.8372,
+      "sub_informacion_comunicacion_detalle_pago": 0.7368,
+      "cat_gestion_tramites_documentos": 0.7379,
+      "cat_calidad_de_atencion": 0.8744,
+      "sub_calidad_de_atencion_amabilidad_trato": 0.8333,
+      "sub_calidad_de_atencion_consultas_resolucion": 0.6582,
+      "sub_calidad_de_atencion_medica_reposo": 0.7636,
+      "cat_canales_digitales": 0.7391,
+      "cat_medio_pago_cuenta_destino": 0.9091,
+      "cat_valoracion_general_servicio": 0.7879
+    },
+    "val|BETO|s7": {
+      "cat_tiempos_general": 0.9112,
+      "sub_tiempos_general_recepcion_tiempos_pago": 0.8761,
+      "sub_tiempos_general_tiempos_atencion": 0.5532,
+      "cat_monto_calculo_pago": 0.7347,
+      "cat_periodicidad_fraccionamiento_pago": 0.8462,
+      "cat_informacion_comunicacion": 0.8657,
+      "sub_informacion_comunicacion_avisos_estado": 0.713,
+      "sub_informacion_comunicacion_requisitos": 0.8095,
+      "sub_informacion_comunicacion_detalle_pago": 0.7561,
+      "cat_gestion_tramites_documentos": 0.7308,
+      "cat_calidad_de_atencion": 0.893,
+      "sub_calidad_de_atencion_amabilidad_trato": 0.8169,
+      "sub_calidad_de_atencion_consultas_resolucion": 0.7561,
+      "sub_calidad_de_atencion_medica_reposo": 0.7857,
+      "cat_canales_digitales": 0.8,
+      "cat_medio_pago_cuenta_destino": 0.8923,
+      "cat_valoracion_general_servicio": 0.8696
+    },
+    "val|BETO|s123": {
+      "cat_tiempos_general": 0.9062,
+      "sub_tiempos_general_recepcion_tiempos_pago": 0.8793,
+      "sub_tiempos_general_tiempos_atencion": 0.5789,
+      "cat_monto_calculo_pago": 0.7629,
+      "cat_periodicidad_fraccionamiento_pago": 0.8421,
+      "cat_informacion_comunicacion": 0.8686,
+      "sub_informacion_comunicacion_avisos_estado": 0.7586,
+      "sub_informacion_comunicacion_requisitos": 0.8444,
+      "sub_informacion_comunicacion_detalle_pago": 0.7692,
+      "cat_gestion_tramites_documentos": 0.7525,
+      "cat_calidad_de_atencion": 0.8611,
+      "sub_calidad_de_atencion_amabilidad_trato": 0.8116,
+      "sub_calidad_de_atencion_consultas_resolucion": 0.725,
+      "sub_calidad_de_atencion_medica_reposo": 0.7778,
+      "cat_canales_digitales": 0.88,
+      "cat_medio_pago_cuenta_destino": 0.9375,
+      "cat_valoracion_general_servicio": 0.7619
+    }
+  },
+  "etiquetas_inestables": {
+    "OOF | Tulio": {},
+    "OOF | BETO": {
+      "c:valoracion_general_servicio": 0.088
+    },
+    "val | Tulio": {
+      "s:tiempos_general_tiempos_aten": 0.094,
+      "c:canales_digitales": 0.091,
+      "s:informacion_comunicacion_req": 0.056,
+      "s:calidad_de_atencion_medica_r": 0.055
+    },
+    "val | BETO": {
+      "c:canales_digitales": 0.141,
+      "s:tiempos_general_tiempos_aten": 0.111,
+      "c:valoracion_general_servicio": 0.108,
+      "s:calidad_de_atencion_consulta": 0.098,
+      "s:informacion_comunicacion_avi": 0.092
+    }
+  },
+  "bootstrap_replicas_sin_positivos": {
+    "OOF": {},
+    "val": {}
+  },
+  "ic_bootstrap": [
+    {
+      "conjunto": "OOF",
+      "modelo": "Tulio",
+      "semilla": 42,
+      "micro_f1": 0.8341,
+      "micro_f1 IC95": "(0.8232, 0.8447)",
+      "macro_f1": 0.786,
+      "macro_f1 IC95": "(0.7722, 0.7976)",
+      "hamming_loss": 0.0418,
+      "hamming_loss IC95": "(0.038, 0.0458)"
+    },
+    {
+      "conjunto": "OOF",
+      "modelo": "Tulio",
+      "semilla": 7,
+      "micro_f1": 0.8295,
+      "micro_f1 IC95": "(0.8184, 0.8405)",
+      "macro_f1": 0.7869,
+      "macro_f1 IC95": "(0.7728, 0.7989)",
+      "hamming_loss": 0.0429,
+      "hamming_loss IC95": "(0.0389, 0.0468)"
+    },
+    {
+      "conjunto": "OOF",
+      "modelo": "Tulio",
+      "semilla": 123,
+      "micro_f1": 0.8275,
+      "micro_f1 IC95": "(0.8163, 0.8381)",
+      "macro_f1": 0.7766,
+      "macro_f1 IC95": "(0.7622, 0.7885)",
+      "hamming_loss": 0.0432,
+      "hamming_loss IC95": "(0.0392, 0.0473)"
+    },
+    {
+      "conjunto": "OOF",
+      "modelo": "Tulio",
+      "semilla": "media",
+      "micro_f1": 0.8304,
+      "micro_f1 IC95": "(0.8198, 0.8407)",
+      "macro_f1": 0.7832,
+      "macro_f1 IC95": "(0.7701, 0.794)",
+      "hamming_loss": 0.0426,
+      "hamming_loss IC95": "(0.0389, 0.0465)"
+    },
+    {
+      "conjunto": "OOF",
+      "modelo": "BETO",
+      "semilla": 42,
+      "micro_f1": 0.8168,
+      "micro_f1 IC95": "(0.805, 0.8282)",
+      "macro_f1": 0.7602,
+      "macro_f1 IC95": "(0.7454, 0.7725)",
+      "hamming_loss": 0.0455,
+      "hamming_loss IC95": "(0.0414, 0.0497)"
+    },
+    {
+      "conjunto": "OOF",
+      "modelo": "BETO",
+      "semilla": 7,
+      "micro_f1": 0.8188,
+      "micro_f1 IC95": "(0.8071, 0.83)",
+      "macro_f1": 0.767,
+      "macro_f1 IC95": "(0.7528, 0.7795)",
+      "hamming_loss": 0.045,
+      "hamming_loss IC95": "(0.0408, 0.0492)"
+    },
+    {
+      "conjunto": "OOF",
+      "modelo": "BETO",
+      "semilla": 123,
+      "micro_f1": 0.822,
+      "micro_f1 IC95": "(0.8105, 0.8336)",
+      "macro_f1": 0.7732,
+      "macro_f1 IC95": "(0.7591, 0.7855)",
+      "hamming_loss": 0.0442,
+      "hamming_loss IC95": "(0.0401, 0.0484)"
+    },
+    {
+      "conjunto": "OOF",
+      "modelo": "BETO",
+      "semilla": "media",
+      "micro_f1": 0.8192,
+      "micro_f1 IC95": "(0.8078, 0.8298)",
+      "macro_f1": 0.7668,
+      "macro_f1 IC95": "(0.7536, 0.778)",
+      "hamming_loss": 0.0449,
+      "hamming_loss IC95": "(0.0409, 0.0489)"
+    },
+    {
+      "conjunto": "val",
+      "modelo": "Tulio",
+      "semilla": 42,
+      "micro_f1": 0.8468,
+      "micro_f1 IC95": "(0.8263, 0.8654)",
+      "macro_f1": 0.8174,
+      "macro_f1 IC95": "(0.7883, 0.8384)",
+      "hamming_loss": 0.0405,
+      "hamming_loss IC95": "(0.0349, 0.047)"
+    },
+    {
+      "conjunto": "val",
+      "modelo": "Tulio",
+      "semilla": 7,
+      "micro_f1": 0.848,
+      "micro_f1 IC95": "(0.828, 0.8667)",
+      "macro_f1": 0.8149,
+      "macro_f1 IC95": "(0.7859, 0.8375)",
+      "hamming_loss": 0.0401,
+      "hamming_loss IC95": "(0.0347, 0.0461)"
+    },
+    {
+      "conjunto": "val",
+      "modelo": "Tulio",
+      "semilla": 123,
+      "micro_f1": 0.841,
+      "micro_f1 IC95": "(0.8206, 0.8605)",
+      "macro_f1": 0.8123,
+      "macro_f1 IC95": "(0.7845, 0.8342)",
+      "hamming_loss": 0.0422,
+      "hamming_loss IC95": "(0.0364, 0.0485)"
+    },
+    {
+      "conjunto": "val",
+      "modelo": "Tulio",
+      "semilla": "media",
+      "micro_f1": 0.8453,
+      "micro_f1 IC95": "(0.8261, 0.8627)",
+      "macro_f1": 0.8149,
+      "macro_f1 IC95": "(0.7881, 0.835)",
+      "hamming_loss": 0.0409,
+      "hamming_loss IC95": "(0.0356, 0.0468)"
+    },
+    {
+      "conjunto": "val",
+      "modelo": "BETO",
+      "semilla": 42,
+      "micro_f1": 0.8259,
+      "micro_f1 IC95": "(0.8041, 0.8464)",
+      "macro_f1": 0.7782,
+      "macro_f1 IC95": "(0.7454, 0.8027)",
+      "hamming_loss": 0.0452,
+      "hamming_loss IC95": "(0.0393, 0.0519)"
+    },
+    {
+      "conjunto": "val",
+      "modelo": "BETO",
+      "semilla": 7,
+      "micro_f1": 0.8404,
+      "micro_f1 IC95": "(0.8209, 0.8585)",
+      "macro_f1": 0.8006,
+      "macro_f1 IC95": "(0.7721, 0.8224)",
+      "hamming_loss": 0.042,
+      "hamming_loss IC95": "(0.0364, 0.0479)"
+    },
+    {
+      "conjunto": "val",
+      "modelo": "BETO",
+      "semilla": 123,
+      "micro_f1": 0.8428,
+      "micro_f1 IC95": "(0.8219, 0.8631)",
+      "macro_f1": 0.8069,
+      "macro_f1 IC95": "(0.7733, 0.8318)",
+      "hamming_loss": 0.0407,
+      "hamming_loss IC95": "(0.035, 0.0467)"
+    },
+    {
+      "conjunto": "val",
+      "modelo": "BETO",
+      "semilla": "media",
+      "micro_f1": 0.8364,
+      "micro_f1 IC95": "(0.8168, 0.8542)",
+      "macro_f1": 0.7952,
+      "macro_f1 IC95": "(0.7655, 0.8171)",
+      "hamming_loss": 0.0426,
+      "hamming_loss IC95": "(0.0374, 0.0486)"
+    }
+  ],
+  "componentes_variabilidad": [
+    {
+      "conjunto": "OOF",
+      "modelo": "Tulio",
+      "métrica": "micro_f1",
+      "DE semillas": 0.0034,
+      "rango semillas": 0.0066,
+      "EE boot. 1 semilla": 0.0057,
+      "EE boot. media 3": 0.0054
+    },
+    {
+      "conjunto": "OOF",
+      "modelo": "Tulio",
+      "métrica": "macro_f1",
+      "DE semillas": 0.0057,
+      "rango semillas": 0.0103,
+      "EE boot. 1 semilla": 0.0067,
+      "EE boot. media 3": 0.0063
+    },
+    {
+      "conjunto": "OOF",
+      "modelo": "Tulio",
+      "métrica": "hamming_loss",
+      "DE semillas": 0.0007,
+      "rango semillas": 0.0014,
+      "EE boot. 1 semilla": 0.0021,
+      "EE boot. media 3": 0.002
+    },
+    {
+      "conjunto": "OOF",
+      "modelo": "BETO",
+      "métrica": "micro_f1",
+      "DE semillas": 0.0026,
+      "rango semillas": 0.0052,
+      "EE boot. 1 semilla": 0.0059,
+      "EE boot. media 3": 0.0056
+    },
+    {
+      "conjunto": "OOF",
+      "modelo": "BETO",
+      "métrica": "macro_f1",
+      "DE semillas": 0.0065,
+      "rango semillas": 0.013,
+      "EE boot. 1 semilla": 0.0069,
+      "EE boot. media 3": 0.0064
+    },
+    {
+      "conjunto": "OOF",
+      "modelo": "BETO",
+      "métrica": "hamming_loss",
+      "DE semillas": 0.0007,
+      "rango semillas": 0.0013,
+      "EE boot. 1 semilla": 0.0021,
+      "EE boot. media 3": 0.0021
+    },
+    {
+      "conjunto": "val",
+      "modelo": "Tulio",
+      "métrica": "micro_f1",
+      "DE semillas": 0.0037,
+      "rango semillas": 0.007,
+      "EE boot. 1 semilla": 0.0101,
+      "EE boot. media 3": 0.0094
+    },
+    {
+      "conjunto": "val",
+      "modelo": "Tulio",
+      "métrica": "macro_f1",
+      "DE semillas": 0.0026,
+      "rango semillas": 0.0051,
+      "EE boot. 1 semilla": 0.013,
+      "EE boot. media 3": 0.0119
+    },
+    {
+      "conjunto": "val",
+      "modelo": "Tulio",
+      "métrica": "hamming_loss",
+      "DE semillas": 0.0011,
+      "rango semillas": 0.0021,
+      "EE boot. 1 semilla": 0.003,
+      "EE boot. media 3": 0.0028
+    },
+    {
+      "conjunto": "val",
+      "modelo": "BETO",
+      "métrica": "micro_f1",
+      "DE semillas": 0.0091,
+      "rango semillas": 0.0169,
+      "EE boot. 1 semilla": 0.0105,
+      "EE boot. media 3": 0.0098
+    },
+    {
+      "conjunto": "val",
+      "modelo": "BETO",
+      "métrica": "macro_f1",
+      "DE semillas": 0.0151,
+      "rango semillas": 0.0287,
+      "EE boot. 1 semilla": 0.0143,
+      "EE boot. media 3": 0.0132
+    },
+    {
+      "conjunto": "val",
+      "modelo": "BETO",
+      "métrica": "hamming_loss",
+      "DE semillas": 0.0023,
+      "rango semillas": 0.0045,
+      "EE boot. 1 semilla": 0.003,
+      "EE boot. media 3": 0.0029
+    }
+  ],
+  "comparacion_emparejada": [
+    {
+      "conjunto": "OOF",
+      "métrica": "micro_f1",
+      "Δ medias T−B": 0.0112,
+      "IC95 inf": 0.006,
+      "IC95 sup": 0.0161,
+      "P(Δ>0)": 1.0,
+      "excluye 0": true,
+      "Δ s42": 0.0173,
+      "Δ s7": 0.0107,
+      "Δ s123": 0.0055
+    },
+    {
+      "conjunto": "OOF",
+      "métrica": "macro_f1",
+      "Δ medias T−B": 0.0164,
+      "IC95 inf": 0.0089,
+      "IC95 sup": 0.0237,
+      "P(Δ>0)": 1.0,
+      "excluye 0": true,
+      "Δ s42": 0.0258,
+      "Δ s7": 0.0199,
+      "Δ s123": 0.0034
+    },
+    {
+      "conjunto": "OOF",
+      "métrica": "hamming_loss",
+      "Δ medias T−B": -0.0023,
+      "IC95 inf": -0.0036,
+      "IC95 sup": -0.001,
+      "P(Δ>0)": 0.0,
+      "excluye 0": true,
+      "Δ s42": -0.0037,
+      "Δ s7": -0.0021,
+      "Δ s123": -0.001
+    },
+    {
+      "conjunto": "val",
+      "métrica": "micro_f1",
+      "Δ medias T−B": 0.0089,
+      "IC95 inf": -0.0014,
+      "IC95 sup": 0.0188,
+      "P(Δ>0)": 0.956,
+      "excluye 0": false,
+      "Δ s42": 0.0209,
+      "Δ s7": 0.0076,
+      "Δ s123": -0.0018
+    },
+    {
+      "conjunto": "val",
+      "métrica": "macro_f1",
+      "Δ medias T−B": 0.0196,
+      "IC95 inf": 0.0069,
+      "IC95 sup": 0.033,
+      "P(Δ>0)": 0.999,
+      "excluye 0": true,
+      "Δ s42": 0.0392,
+      "Δ s7": 0.0143,
+      "Δ s123": 0.0054
+    },
+    {
+      "conjunto": "val",
+      "métrica": "hamming_loss",
+      "Δ medias T−B": -0.0017,
+      "IC95 inf": -0.0044,
+      "IC95 sup": 0.0011,
+      "P(Δ>0)": 0.1075,
+      "excluye 0": false,
+      "Δ s42": -0.0047,
+      "Δ s7": -0.0019,
+      "Δ s123": 0.0015
+    }
+  ],
+  "veredicto": "evidencia consistente a favor de Tulio E4",
+  "incertidumbre_combinada_aproximada": {
+    "descripcion": "complementaria y descriptiva; no forma parte de la regla",
+    "tabla": [
+      {
+        "conjunto": "OOF",
+        "Δ macro_f1": 0.0164,
+        "EE bootstrap": 0.0038,
+        "DE semillas Tulio": 0.0057,
+        "DE semillas BETO": 0.0065,
+        "EE semillas": 0.005,
+        "EE combinado": 0.0063,
+        "IC95 aprox. inf": 0.0041,
+        "IC95 aprox. sup": 0.0287,
+        "excluye 0": true
+      },
+      {
+        "conjunto": "val",
+        "Δ macro_f1": 0.0196,
+        "EE bootstrap": 0.0067,
+        "DE semillas Tulio": 0.0026,
+        "DE semillas BETO": 0.0151,
+        "EE semillas": 0.0088,
+        "EE combinado": 0.0111,
+        "IC95 aprox. inf": -0.0021,
+        "IC95 aprox. sup": 0.0413,
+        "excluye 0": false
+      }
+    ]
+  },
+  "comparacion_por_etiqueta": [
+    {
+      "etiqueta": "c:tiempos_general",
+      "OOF Δ": 0.006,
+      "OOF IC95": "(-0.001, 0.012)",
+      "OOF excl. 0": "",
+      "val Δ": -0.003,
+      "val IC95": "(-0.018, 0.011)",
+      "val excl. 0": ""
+    },
+    {
+      "etiqueta": "s:tiempos_general_recepcion_ti",
+      "OOF Δ": 0.007,
+      "OOF IC95": "(-0.003, 0.017)",
+      "OOF excl. 0": "",
+      "val Δ": 0.008,
+      "val IC95": "(-0.013, 0.027)",
+      "val excl. 0": ""
+    },
+    {
+      "etiqueta": "s:tiempos_general_tiempos_aten",
+      "OOF Δ": 0.034,
+      "OOF IC95": "(-0.005, 0.08)",
+      "OOF excl. 0": "",
+      "val Δ": 0.037,
+      "val IC95": "(-0.052, 0.134)",
+      "val excl. 0": ""
+    },
+    {
+      "etiqueta": "c:monto_calculo_pago",
+      "OOF Δ": 0.028,
+      "OOF IC95": "(0.004, 0.052)",
+      "OOF excl. 0": "+",
+      "val Δ": 0.101,
+      "val IC95": "(0.045, 0.166)",
+      "val excl. 0": "+"
+    },
+    {
+      "etiqueta": "c:periodicidad_fraccionamiento",
+      "OOF Δ": 0.001,
+      "OOF IC95": "(-0.026, 0.028)",
+      "OOF excl. 0": "",
+      "val Δ": 0.029,
+      "val IC95": "(-0.011, 0.079)",
+      "val excl. 0": ""
+    },
+    {
+      "etiqueta": "c:informacion_comunicacion",
+      "OOF Δ": 0.008,
+      "OOF IC95": "(-0.003, 0.02)",
+      "OOF excl. 0": "",
+      "val Δ": -0.018,
+      "val IC95": "(-0.04, 0.003)",
+      "val excl. 0": ""
+    },
+    {
+      "etiqueta": "s:informacion_comunicacion_avi",
+      "OOF Δ": 0.005,
+      "OOF IC95": "(-0.019, 0.028)",
+      "OOF excl. 0": "",
+      "val Δ": -0.029,
+      "val IC95": "(-0.074, 0.011)",
+      "val excl. 0": ""
+    },
+    {
+      "etiqueta": "s:informacion_comunicacion_req",
+      "OOF Δ": 0.003,
+      "OOF IC95": "(-0.032, 0.039)",
+      "OOF excl. 0": "",
+      "val Δ": 0.036,
+      "val IC95": "(-0.031, 0.111)",
+      "val excl. 0": ""
+    },
+    {
+      "etiqueta": "s:informacion_comunicacion_det",
+      "OOF Δ": 0.035,
+      "OOF IC95": "(0.013, 0.06)",
+      "OOF excl. 0": "+",
+      "val Δ": 0.008,
+      "val IC95": "(-0.032, 0.055)",
+      "val excl. 0": ""
+    },
+    {
+      "etiqueta": "c:gestion_tramites_documentos",
+      "OOF Δ": 0.002,
+      "OOF IC95": "(-0.022, 0.026)",
+      "OOF excl. 0": "",
+      "val Δ": 0.022,
+      "val IC95": "(-0.015, 0.064)",
+      "val excl. 0": ""
+    },
+    {
+      "etiqueta": "c:calidad_de_atencion",
+      "OOF Δ": 0.015,
+      "OOF IC95": "(0.002, 0.028)",
+      "OOF excl. 0": "+",
+      "val Δ": 0.013,
+      "val IC95": "(-0.012, 0.038)",
+      "val excl. 0": ""
+    },
+    {
+      "etiqueta": "s:calidad_de_atencion_amabilid",
+      "OOF Δ": -0.018,
+      "OOF IC95": "(-0.044, 0.01)",
+      "OOF excl. 0": "",
+      "val Δ": 0.007,
+      "val IC95": "(-0.057, 0.07)",
+      "val excl. 0": ""
+    },
+    {
+      "etiqueta": "s:calidad_de_atencion_consulta",
+      "OOF Δ": 0.037,
+      "OOF IC95": "(0.007, 0.068)",
+      "OOF excl. 0": "+",
+      "val Δ": -0.003,
+      "val IC95": "(-0.055, 0.056)",
+      "val excl. 0": ""
+    },
+    {
+      "etiqueta": "s:calidad_de_atencion_medica_r",
+      "OOF Δ": 0.052,
+      "OOF IC95": "(0.018, 0.09)",
+      "OOF excl. 0": "+",
+      "val Δ": 0.065,
+      "val IC95": "(-0.009, 0.148)",
+      "val excl. 0": ""
+    },
+    {
+      "etiqueta": "c:canales_digitales",
+      "OOF Δ": 0.019,
+      "OOF IC95": "(-0.022, 0.062)",
+      "OOF excl. 0": "",
+      "val Δ": 0.009,
+      "val IC95": "(-0.065, 0.073)",
+      "val excl. 0": ""
+    },
+    {
+      "etiqueta": "c:medio_pago_cuenta_destino",
+      "OOF Δ": 0.033,
+      "OOF IC95": "(0.008, 0.058)",
+      "OOF excl. 0": "+",
+      "val Δ": 0.026,
+      "val IC95": "(-0.011, 0.071)",
+      "val excl. 0": ""
+    },
+    {
+      "etiqueta": "c:valoracion_general_servicio",
+      "OOF Δ": 0.012,
+      "OOF IC95": "(-0.03, 0.054)",
+      "OOF excl. 0": "",
+      "val Δ": 0.027,
+      "val IC95": "(-0.026, 0.1)",
+      "val excl. 0": ""
+    }
+  ],
+  "candidatos": {
+    "Tulio E4": {
+      "tipo": "transformer",
+      "checkpoint": "fase5a_tulio_finetuning_v01",
+      "sha256_model_safetensors": "305e47e326f2856063c89ac93801c310630b3f85554d30f2c4593663af2ad0b1",
+      "config": {
+        "batch_fisico": 4,
+        "acumulacion_gradiente": 4,
+        "batch_efectivo": 16,
+        "weight_decay": 0.01,
+        "proporcion_warmup": 0.1,
+        "max_grad_norm": 1.0,
+        "batch_inferencia": 32,
+        "optimizador": "AdamW",
+        "planificador": "lineal con warmup",
+        "precision": "bf16 autocast",
+        "pos_weight": "clip(sqrt(N_neg/N_pos), 1, 5) por etiqueta, calculado en train",
+        "seleccion_epoca": "ninguna (época final)",
+        "epocas": 6,
+        "learning_rate": 3e-05
+      },
+      "semilla": 42,
+      "umbral": 0.5,
+      "fuente": "Fase 5A",
+      "val": {
+        "micro_f1": 0.8468,
+        "macro_f1": 0.8174,
+        "hamming_loss": 0.0405
+      }
+    },
+    "BETO E4": {
+      "tipo": "transformer",
+      "checkpoint": "fase5b_beto_finetuning_v01",
+      "sha256_model_safetensors": "32ffd3188e22ffffd8a878761cd3ba1cf4eb165fdaf4cab5773d8069815f4ed8",
+      "config": {
+        "batch_fisico": 4,
+        "acumulacion_gradiente": 4,
+        "batch_efectivo": 16,
+        "weight_decay": 0.01,
+        "proporcion_warmup": 0.1,
+        "max_grad_norm": 1.0,
+        "batch_inferencia": 32,
+        "optimizador": "AdamW",
+        "planificador": "lineal con warmup",
+        "precision": "bf16 autocast",
+        "pos_weight": "clip(sqrt(N_neg/N_pos), 1, 5) por etiqueta, calculado en train",
+        "seleccion_epoca": "ninguna (época final)",
+        "epocas": 6,
+        "learning_rate": 3e-05
+      },
+      "semilla": 42,
+      "umbral": 0.5,
+      "fuente": "Fase 5B",
+      "val": {
+        "micro_f1": 0.8259,
+        "macro_f1": 0.7782,
+        "hamming_loss": 0.0452
+      }
+    },
+    "SVM 3B": {
+      "tipo": "clásico",
+      "tfidf_base": {
+        "lowercase": true,
+        "strip_accents": "unicode",
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_df": 0.95,
+        "sublinear_tf": true
+      },
+      "tfidf": "T2 (1,2) min_df=1",
+      "parametro": "C",
+      "valor": 3.0,
+      "estrategia": "por_etiqueta",
+      "etiquetas": [
+        "cat_tiempos_general",
+        "sub_tiempos_general_recepcion_tiempos_pago",
+        "sub_tiempos_general_tiempos_atencion",
+        "cat_monto_calculo_pago",
+        "cat_periodicidad_fraccionamiento_pago",
+        "cat_informacion_comunicacion",
+        "sub_informacion_comunicacion_avisos_estado",
+        "sub_informacion_comunicacion_requisitos",
+        "sub_informacion_comunicacion_detalle_pago",
+        "cat_gestion_tramites_documentos",
+        "cat_calidad_de_atencion",
+        "sub_calidad_de_atencion_amabilidad_trato",
+        "sub_calidad_de_atencion_consultas_resolucion",
+        "sub_calidad_de_atencion_medica_reposo",
+        "cat_canales_digitales",
+        "cat_medio_pago_cuenta_destino",
+        "cat_valoracion_general_servicio"
+      ],
+      "umbrales": [
+        -0.2,
+        -0.2,
+        -0.2,
+        -0.2,
+        -0.2,
+        0.1,
+        -0.2,
+        -0.2,
+        -0.2,
+        -0.2,
+        -0.2,
+        -0.2,
+        -0.2,
+        -0.4,
+        -0.3,
+        -0.2,
+        0.1
+      ],
+      "fuente": "Fase 3B (selección oficial OOF)",
+      "val": {
+        "micro_f1": 0.7082,
+        "macro_f1": 0.6744,
+        "hamming_loss": 0.0826
+      }
+    },
+    "RL 3A": {
+      "tipo": "clásico",
+      "tfidf_base": {
+        "lowercase": true,
+        "strip_accents": "unicode",
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_df": 0.95,
+        "sublinear_tf": true
+      },
+      "tfidf": "(1,2) min_df=2",
+      "parametro": "C",
+      "valor": 16.0,
+      "estrategia": "umbral 0,5",
+      "umbral": 0.5,
+      "fuente": "Fase 3A; elegida por el responsable en lugar de la selección 3B, según validation y menor complejidad",
+      "val": {
+        "micro_f1": 0.7003,
+        "macro_f1": 0.671,
+        "hamming_loss": 0.0794
+      }
+    },
+    "NB 3B": {
+      "tipo": "clásico",
+      "tfidf_base": {
+        "lowercase": true,
+        "strip_accents": "unicode",
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_df": 0.95,
+        "sublinear_tf": true
+      },
+      "tfidf": "T0 (1,2) min_df=2",
+      "parametro": "alpha",
+      "valor": 0.1,
+      "estrategia": "por_etiqueta",
+      "etiquetas": [
+        "cat_tiempos_general",
+        "sub_tiempos_general_recepcion_tiempos_pago",
+        "sub_tiempos_general_tiempos_atencion",
+        "cat_monto_calculo_pago",
+        "cat_periodicidad_fraccionamiento_pago",
+        "cat_informacion_comunicacion",
+        "sub_informacion_comunicacion_avisos_estado",
+        "sub_informacion_comunicacion_requisitos",
+        "sub_informacion_comunicacion_detalle_pago",
+        "cat_gestion_tramites_documentos",
+        "cat_calidad_de_atencion",
+        "sub_calidad_de_atencion_amabilidad_trato",
+        "sub_calidad_de_atencion_consultas_resolucion",
+        "sub_calidad_de_atencion_medica_reposo",
+        "cat_canales_digitales",
+        "cat_medio_pago_cuenta_destino",
+        "cat_valoracion_general_servicio"
+      ],
+      "umbrales": [
+        0.6,
+        0.35,
+        0.1,
+        0.25,
+        0.15,
+        0.35,
+        0.15,
+        0.15,
+        0.15,
+        0.25,
+        0.35,
+        0.15,
+        0.15,
+        0.15,
+        0.1,
+        0.25,
+        0.15
+      ],
+      "fuente": "Fase 3B (selección oficial OOF)",
+      "val": {
+        "micro_f1": 0.6621,
+        "macro_f1": 0.6165,
+        "hamming_loss": 0.091
+      }
+    }
+  },
+  "sha256_candidatos": "978e8d493fb9b37d287ae874efaaec200276291c07e6fcea476903aa2b94cee9",
+  "control_datos": {
+    "train": {
+      "sha256_base_fuente": "59b5852b0ce9f06735587bb364a96637ea1081dd4d677ee2abfe7480afc6566e",
+      "sha256_asignaciones": "b826527854390ba64a082d9dd65eea603269df37de132c79124ff0aaeb013a6a",
+      "archivo_asignaciones": "particiones_v01.csv",
+      "tamanos": {
+        "train": 2625
+      },
+      "particiones_cargadas": [
+        "train"
+      ]
+    },
+    "val": {
+      "sha256_base_fuente": "59b5852b0ce9f06735587bb364a96637ea1081dd4d677ee2abfe7480afc6566e",
+      "sha256_asignaciones": "b826527854390ba64a082d9dd65eea603269df37de132c79124ff0aaeb013a6a",
+      "archivo_asignaciones": "particiones_v01.csv",
+      "tamanos": {
+        "val": 510
+      },
+      "particiones_cargadas": [
+        "val"
+      ]
+    }
+  },
+  "versiones": {
+    "python": "3.12.15",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "torch": "2.13.0+cu126",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "iterative-stratification": "0.1.9",
+    "gpu": "NVIDIA GeForce RTX 4060 Ti",
+    "vram_total_gib": 8.0,
+    "bf16": true
+  }
+}

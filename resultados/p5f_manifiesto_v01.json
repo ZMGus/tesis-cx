@@ -1,0 +1,46 @@
+{
+ "fase": "P5F",
+ "version": "v01",
+ "commit_p5e": "b9e98cbd3f9bf3f6a4a4c24fbbfb9fc4907084ee",
+ "entradas_sha256": {
+  "largo": "7f709b02b0b8f99f278190967901585564b546c2275a89c2c191919fde7fe0ae",
+  "cobertura": "d10ef3c1cdef7396404a2b8dbceceb92049931b079c293f28669cd7fce1e49ff",
+  "base": "3fd5737f22588a67d3519700fd8f3da24c7f0df6f346ac2b87be48ddde742f3c",
+  "p5c": "50ecb265a6b455737211c336c8e9ba0596207e337ad4e90911e53bcf69f18ebd",
+  "p5d": "a99651c0d4a265d8d4ca9b5f2e448093ec58313f5d80f9e38c6f16d7f4962347",
+  "p5e": "a4ce4b4e0567ef2d65d0da25f4f1ae82ffb48bdb69c6bc54ad28eca0daba12d1"
+ },
+ "codigo_sha256": {
+  "src/cx_tesis/priorizacion.py": "701e6a8fb0d2ce830e966bc7456ac8085c5de00391d9729db0d828786820810d",
+  "tests/test_priorizacion.py": "fa012bb8efc85bded3065c764de9a73a7d81df0c99f455424c7267ca8fe17a39",
+  "docs/especificacion_priorizacion_p5b.md": "80db858e1101533be3f4ab13913bd6d40ed4f668966e3f1b028068e478735c55",
+  "src/cx_tesis/preparacion.py": "de963292a1a271da7674180e93f0dd96c4c80b55c788ff6c45d9411456819958"
+ },
+ "salidas_sha256": {
+  "fichas_csv": "85322054a79b17da04dafb5393ea7d5b3c5f83b1304689af37c31d982d395f15",
+  "evidencia_csv": "39635d6f321472cc7625ff5ad96b482d155041f9deb0cf7654ef851eed724d91",
+  "md": "4aaf4f4530e925fda21a9d5e0dc4903d2297975ab284f629d3789df16bfab5e0",
+  "evidencia_md": "a3cc064886e52c430706b665becbf85b41f8583e65bf0043d60fd28551b9e763"
+ },
+ "entorno": {
+  "python": "3.12.15",
+  "sistema": "Windows",
+  "versiones": {
+   "numpy": "2.2.6",
+   "pandas": "2.3.3",
+   "scikit-learn": "1.7.2",
+   "joblib": "1.5.3",
+   "torch": "2.13.0+cu126",
+   "transformers": "4.57.6",
+   "tokenizers": "0.22.2",
+   "iterative-stratification": "0.1.9"
+  },
+  "gpu": {
+   "consultada": false
+  },
+  "semillas": {},
+  "git_commit": "b9e98cbd3f9bf3f6a4a4c24fbbfb9fc4907084ee",
+  "git_cambios_sin_commit": false,
+  "fecha": "2026-11-02T01:53:24"
+ }
+}

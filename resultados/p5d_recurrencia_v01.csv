@@ -1,0 +1,73 @@
+nivel;encuesta;intencion;unidad;n_periodos;n_periodos_frente1;persistencia;pendiente_concentracion;linea;criterio;codigo;nombre;trimestres_totales
+1;Nueva;destacados;cat_informacion_comunicacion;1.0;1.0;1.0;;oportunidades_mejora;h010;C04;Información y comunicación del proceso;6
+1;Nueva;destacados;cat_tiempos_general;6.0;5.0;0.833333;-0.001402;oportunidades_mejora;h010;C01;Tiempos en general;6
+1;Nueva;mejora;cat_calidad_de_atencion;1.0;0.0;0.0;;oportunidades_mejora;h010;C06;Calidad de atención;6
+1;Nueva;mejora;cat_informacion_comunicacion;2.0;2.0;1.0;0.140548;oportunidades_mejora;h010;C04;Información y comunicación del proceso;6
+1;Nueva;mejora;cat_tiempos_general;4.0;2.0;0.5;0.219928;oportunidades_mejora;h010;C01;Tiempos en general;6
+1;Nueva;mejora;cat_valoracion_general_servicio;1.0;0.0;0.0;;oportunidades_mejora;h010;C10;Valoración general del servicio;6
+2;Nueva;destacados;cat_tiempos_general__sin_subcategoria;6.0;0.0;0.0;-0.000577;oportunidades_mejora;h010;C01.R;Tiempos en general (sin subcategoría);6
+2;Nueva;destacados;sub_tiempos_general_recepcion_tiempos_pago;6.0;6.0;1.0;0.000755;oportunidades_mejora;h010;C01.1;Recepción y tiempos de pago;6
+2;Nueva;mejora;cat_tiempos_general__sin_subcategoria;1.0;0.0;0.0;;oportunidades_mejora;h010;C01.R;Tiempos en general (sin subcategoría);6
+2;Nueva;mejora;cat_valoracion_general_servicio;1.0;0.0;0.0;;oportunidades_mejora;h010;C10;Valoración general del servicio;6
+2;Nueva;mejora;sub_informacion_comunicacion_avisos_estado;1.0;1.0;1.0;;oportunidades_mejora;h010;C04.1;Avisos, fechas y seguimiento;6
+2;Nueva;mejora;sub_tiempos_general_recepcion_tiempos_pago;1.0;1.0;1.0;;oportunidades_mejora;h010;C01.1;Recepción y tiempos de pago;6
+1;Nueva;destacados;cat_calidad_de_atencion;5.0;1.0;0.2;0.001013;oportunidades_mejora;h015;C06;Calidad de atención;6
+1;Nueva;destacados;cat_informacion_comunicacion;5.0;4.0;0.8;0.025287;oportunidades_mejora;h015;C04;Información y comunicación del proceso;6
+1;Nueva;destacados;cat_tiempos_general;6.0;2.0;0.333333;-0.001402;oportunidades_mejora;h015;C01;Tiempos en general;6
+1;Nueva;destacados;cat_valoracion_general_servicio;5.0;0.0;0.0;0.008592;oportunidades_mejora;h015;C10;Valoración general del servicio;6
+1;Nueva;mejora;cat_calidad_de_atencion;1.0;0.0;0.0;;oportunidades_mejora;h015;C06;Calidad de atención;6
+1;Nueva;mejora;cat_gestion_tramites_documentos;1.0;0.0;0.0;;oportunidades_mejora;h015;C05;Gestión de trámites y documentos;6
+1;Nueva;mejora;cat_informacion_comunicacion;6.0;3.0;0.5;0.063441;oportunidades_mejora;h015;C04;Información y comunicación del proceso;6
+1;Nueva;mejora;cat_monto_calculo_pago;6.0;6.0;1.0;0.04275;oportunidades_mejora;h015;C02;Monto y cálculo del pago;6
+1;Nueva;mejora;cat_periodicidad_fraccionamiento_pago;1.0;0.0;0.0;;oportunidades_mejora;h015;C03;Periodicidad y fraccionamiento del pago;6
+1;Nueva;mejora;cat_tiempos_general;6.0;1.0;0.166667;0.111908;oportunidades_mejora;h015;C01;Tiempos en general;6
+1;Nueva;mejora;cat_valoracion_general_servicio;1.0;0.0;0.0;;oportunidades_mejora;h015;C10;Valoración general del servicio;6
+2;Nueva;destacados;cat_calidad_de_atencion__sin_subcategoria;1.0;0.0;0.0;;oportunidades_mejora;h015;C06.R;Calidad de atención (sin subcategoría);6
+2;Nueva;destacados;cat_tiempos_general__sin_subcategoria;6.0;0.0;0.0;-0.000577;oportunidades_mejora;h015;C01.R;Tiempos en general (sin subcategoría);6
+2;Nueva;destacados;cat_valoracion_general_servicio;5.0;0.0;0.0;0.008592;oportunidades_mejora;h015;C10;Valoración general del servicio;6
+2;Nueva;destacados;sub_informacion_comunicacion_avisos_estado;2.0;2.0;1.0;0.112369;oportunidades_mejora;h015;C04.1;Avisos, fechas y seguimiento;6
+2;Nueva;destacados;sub_tiempos_general_recepcion_tiempos_pago;6.0;4.0;0.666667;0.000755;oportunidades_mejora;h015;C01.1;Recepción y tiempos de pago;6
+2;Nueva;mejora;cat_gestion_tramites_documentos;1.0;0.0;0.0;;oportunidades_mejora;h015;C05;Gestión de trámites y documentos;6
+2;Nueva;mejora;cat_monto_calculo_pago;6.0;6.0;1.0;0.04275;oportunidades_mejora;h015;C02;Monto y cálculo del pago;6
+2;Nueva;mejora;cat_periodicidad_fraccionamiento_pago;1.0;0.0;0.0;;oportunidades_mejora;h015;C03;Periodicidad y fraccionamiento del pago;6
+2;Nueva;mejora;cat_tiempos_general__sin_subcategoria;1.0;0.0;0.0;;oportunidades_mejora;h015;C01.R;Tiempos en general (sin subcategoría);6
+2;Nueva;mejora;cat_valoracion_general_servicio;1.0;0.0;0.0;;oportunidades_mejora;h015;C10;Valoración general del servicio;6
+2;Nueva;mejora;sub_informacion_comunicacion_avisos_estado;3.0;0.0;0.0;0.114286;oportunidades_mejora;h015;C04.1;Avisos, fechas y seguimiento;6
+2;Nueva;mejora;sub_informacion_comunicacion_detalle_pago;1.0;1.0;1.0;;oportunidades_mejora;h015;C04.3;Detalle y explicación del pago;6
+2;Nueva;mejora;sub_tiempos_general_recepcion_tiempos_pago;6.0;1.0;0.166667;0.112965;oportunidades_mejora;h015;C01.1;Recepción y tiempos de pago;6
+1;Nueva;destacados;cat_informacion_comunicacion;1.0;0.0;0.0;;fortalezas;h010;C04;Información y comunicación del proceso;6
+1;Nueva;destacados;cat_tiempos_general;6.0;6.0;1.0;0.000771;fortalezas;h010;C01;Tiempos en general;6
+1;Nueva;mejora;cat_calidad_de_atencion;1.0;0.0;0.0;;fortalezas;h010;C06;Calidad de atención;6
+1;Nueva;mejora;cat_informacion_comunicacion;2.0;0.0;0.0;-0.110171;fortalezas;h010;C04;Información y comunicación del proceso;6
+1;Nueva;mejora;cat_tiempos_general;4.0;4.0;1.0;-0.241045;fortalezas;h010;C01;Tiempos en general;6
+1;Nueva;mejora;cat_valoracion_general_servicio;1.0;1.0;1.0;;fortalezas;h010;C10;Valoración general del servicio;6
+2;Nueva;destacados;cat_tiempos_general__sin_subcategoria;6.0;6.0;1.0;-0.002654;fortalezas;h010;C01.R;Tiempos en general (sin subcategoría);6
+2;Nueva;destacados;sub_tiempos_general_recepcion_tiempos_pago;6.0;0.0;0.0;0.003723;fortalezas;h010;C01.1;Recepción y tiempos de pago;6
+2;Nueva;mejora;cat_tiempos_general__sin_subcategoria;1.0;1.0;1.0;;fortalezas;h010;C01.R;Tiempos en general (sin subcategoría);6
+2;Nueva;mejora;cat_valoracion_general_servicio;1.0;1.0;1.0;;fortalezas;h010;C10;Valoración general del servicio;6
+2;Nueva;mejora;sub_informacion_comunicacion_avisos_estado;1.0;0.0;0.0;;fortalezas;h010;C04.1;Avisos, fechas y seguimiento;6
+2;Nueva;mejora;sub_tiempos_general_recepcion_tiempos_pago;1.0;0.0;0.0;;fortalezas;h010;C01.1;Recepción y tiempos de pago;6
+1;Nueva;destacados;cat_calidad_de_atencion;5.0;1.0;0.2;-0.009346;fortalezas;h015;C06;Calidad de atención;6
+1;Nueva;destacados;cat_informacion_comunicacion;5.0;0.0;0.0;-0.046017;fortalezas;h015;C04;Información y comunicación del proceso;6
+1;Nueva;destacados;cat_tiempos_general;6.0;6.0;1.0;0.000771;fortalezas;h015;C01;Tiempos en general;6
+1;Nueva;destacados;cat_valoracion_general_servicio;5.0;5.0;1.0;-0.008592;fortalezas;h015;C10;Valoración general del servicio;6
+1;Nueva;mejora;cat_calidad_de_atencion;1.0;0.0;0.0;;fortalezas;h015;C06;Calidad de atención;6
+1;Nueva;mejora;cat_gestion_tramites_documentos;1.0;0.0;0.0;;fortalezas;h015;C05;Gestión de trámites y documentos;6
+1;Nueva;mejora;cat_informacion_comunicacion;6.0;0.0;0.0;-0.049626;fortalezas;h015;C04;Información y comunicación del proceso;6
+1;Nueva;mejora;cat_monto_calculo_pago;6.0;0.0;0.0;-0.04423;fortalezas;h015;C02;Monto y cálculo del pago;6
+1;Nueva;mejora;cat_periodicidad_fraccionamiento_pago;1.0;0.0;0.0;;fortalezas;h015;C03;Periodicidad y fraccionamiento del pago;6
+1;Nueva;mejora;cat_tiempos_general;6.0;6.0;1.0;-0.126864;fortalezas;h015;C01;Tiempos en general;6
+1;Nueva;mejora;cat_valoracion_general_servicio;1.0;1.0;1.0;;fortalezas;h015;C10;Valoración general del servicio;6
+2;Nueva;destacados;cat_calidad_de_atencion__sin_subcategoria;1.0;1.0;1.0;;fortalezas;h015;C06.R;Calidad de atención (sin subcategoría);6
+2;Nueva;destacados;cat_tiempos_general__sin_subcategoria;6.0;6.0;1.0;-0.002654;fortalezas;h015;C01.R;Tiempos en general (sin subcategoría);6
+2;Nueva;destacados;cat_valoracion_general_servicio;5.0;3.0;0.6;-0.008592;fortalezas;h015;C10;Valoración general del servicio;6
+2;Nueva;destacados;sub_informacion_comunicacion_avisos_estado;2.0;0.0;0.0;-0.044425;fortalezas;h015;C04.1;Avisos, fechas y seguimiento;6
+2;Nueva;destacados;sub_tiempos_general_recepcion_tiempos_pago;6.0;0.0;0.0;0.003723;fortalezas;h015;C01.1;Recepción y tiempos de pago;6
+2;Nueva;mejora;cat_gestion_tramites_documentos;1.0;0.0;0.0;;fortalezas;h015;C05;Gestión de trámites y documentos;6
+2;Nueva;mejora;cat_monto_calculo_pago;6.0;0.0;0.0;-0.04423;fortalezas;h015;C02;Monto y cálculo del pago;6
+2;Nueva;mejora;cat_periodicidad_fraccionamiento_pago;1.0;0.0;0.0;;fortalezas;h015;C03;Periodicidad y fraccionamiento del pago;6
+2;Nueva;mejora;cat_tiempos_general__sin_subcategoria;1.0;1.0;1.0;;fortalezas;h015;C01.R;Tiempos en general (sin subcategoría);6
+2;Nueva;mejora;cat_valoracion_general_servicio;1.0;1.0;1.0;;fortalezas;h015;C10;Valoración general del servicio;6
+2;Nueva;mejora;sub_informacion_comunicacion_avisos_estado;3.0;0.0;0.0;-0.081888;fortalezas;h015;C04.1;Avisos, fechas y seguimiento;6
+2;Nueva;mejora;sub_informacion_comunicacion_detalle_pago;1.0;0.0;0.0;;fortalezas;h015;C04.3;Detalle y explicación del pago;6
+2;Nueva;mejora;sub_tiempos_general_recepcion_tiempos_pago;6.0;5.0;0.833333;-0.119602;fortalezas;h015;C01.1;Recepción y tiempos de pago;6

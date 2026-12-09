@@ -1,0 +1,46 @@
+{
+ "fase": "P5E",
+ "version": "v01",
+ "commit_p5d": "04d84aa513ace6b8f09f680331078a948646874e",
+ "entradas_sha256": {
+  "largo": "7f709b02b0b8f99f278190967901585564b546c2275a89c2c191919fde7fe0ae",
+  "cobertura": "d10ef3c1cdef7396404a2b8dbceceb92049931b079c293f28669cd7fce1e49ff",
+  "base": "3fd5737f22588a67d3519700fd8f3da24c7f0df6f346ac2b87be48ddde742f3c",
+  "p5d": "a99651c0d4a265d8d4ca9b5f2e448093ec58313f5d80f9e38c6f16d7f4962347"
+ },
+ "codigo_sha256": {
+  "src/cx_tesis/priorizacion.py": "701e6a8fb0d2ce830e966bc7456ac8085c5de00391d9729db0d828786820810d",
+  "tests/test_priorizacion.py": "fa012bb8efc85bded3065c764de9a73a7d81df0c99f455424c7267ca8fe17a39",
+  "docs/especificacion_priorizacion_p5b.md": "80db858e1101533be3f4ab13913bd6d40ed4f668966e3f1b028068e478735c55",
+  "src/cx_tesis/particiones.py": "25c3b45beb69c9ec0083a46902239b61b61b6e84fb8988ae8e10f97d32f974f8"
+ },
+ "salidas_sha256": {
+  "unidades": "a4ce4b4e0567ef2d65d0da25f4f1ae82ffb48bdb69c6bc54ad28eca0daba12d1",
+  "estratos": "05fb23c98d8f1d7ef8796d4e792a2e4b4c5650d19ce022e8876acd61f9746c32",
+  "p5e_estabilidad_oportunidades_mejora_nivel1_v01.png": "d8adf0d4e76b4124892c746a3bd559d3e906f24623e68bfb5909524b347dd0c4",
+  "p5e_estabilidad_oportunidades_mejora_nivel2_v01.png": "47ca70122037f20c00ac7c8b1fe696eb7ccbc28509141b15da0ebb3fa65df845",
+  "p5e_estabilidad_fortalezas_nivel1_v01.png": "59a0022bf72b25398f18aec00a577cb007f18c334395e7c67d9082efc47c8528",
+  "p5e_estabilidad_fortalezas_nivel2_v01.png": "e2f2f2a47f13f93b69b8744077d6b40984b1d3c2d9c0bc4bd4d6ecf5aabf088a"
+ },
+ "entorno": {
+  "python": "3.12.15",
+  "sistema": "Windows",
+  "versiones": {
+   "numpy": "2.2.6",
+   "pandas": "2.3.3",
+   "scikit-learn": "1.7.2",
+   "joblib": "1.5.3",
+   "torch": "2.13.0+cu126",
+   "transformers": "4.57.6",
+   "tokenizers": "0.22.2",
+   "iterative-stratification": "0.1.9"
+  },
+  "gpu": {
+   "consultada": false
+  },
+  "semillas": {},
+  "git_commit": "04d84aa513ace6b8f09f680331078a948646874e",
+  "git_cambios_sin_commit": false,
+  "fecha": "2026-11-02T01:40:56"
+ }
+}

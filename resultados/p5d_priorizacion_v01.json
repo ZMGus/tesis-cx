@@ -1,0 +1,633 @@
+{
+ "fase": "P5D",
+ "version": "v01",
+ "commit_p5c": "1baff920fba8de6d1f80cb74942c32a4c5f6141d",
+ "naturaleza": "frentes de Pareto sobre indicadores de predicciones; sin pesos, suavizado ni bootstrap",
+ "criterios_pareto": [
+  "n_objetivo (volumen)",
+  "concentracion"
+ ],
+ "soporte": {
+  "principal_n_min": 93,
+  "sensibilidad_n_min": 39
+ },
+ "evidencia_por_linea_nivel": [
+  {
+   "linea": "fortalezas",
+   "nivel": 1,
+   "insuficiente": 0,
+   "solo sensibilidad (h=0,15)": 9,
+   "suficiente (h=0,10)": 27
+  },
+  {
+   "linea": "fortalezas",
+   "nivel": 2,
+   "insuficiente": 4,
+   "solo sensibilidad (h=0,15)": 26,
+   "suficiente (h=0,10)": 38
+  },
+  {
+   "linea": "oportunidades_mejora",
+   "nivel": 1,
+   "insuficiente": 0,
+   "solo sensibilidad (h=0,15)": 9,
+   "suficiente (h=0,10)": 27
+  },
+  {
+   "linea": "oportunidades_mejora",
+   "nivel": 2,
+   "insuficiente": 4,
+   "solo sensibilidad (h=0,15)": 26,
+   "suficiente (h=0,10)": 38
+  }
+ ],
+ "frente1_h010": {
+  "oportunidades_mejora": {
+   "1": [
+    {
+     "estrato": "Antigua · destacados",
+     "unidad": "Monto y cálculo del pago (C02)",
+     "n": 162,
+     "n_obj": 55,
+     "conc_%": 34.0,
+     "IC95_%": "27.1–41.5"
+    },
+    {
+     "estrato": "Antigua · destacados",
+     "unidad": "Información y comunicación del proceso (C04)",
+     "n": 745,
+     "n_obj": 180,
+     "conc_%": 24.2,
+     "IC95_%": "21.2–27.4"
+    },
+    {
+     "estrato": "Antigua · mejora",
+     "unidad": "Monto y cálculo del pago (C02)",
+     "n": 480,
+     "n_obj": 472,
+     "conc_%": 98.3,
+     "IC95_%": "96.7–99.2"
+    },
+    {
+     "estrato": "Antigua · mejora",
+     "unidad": "Información y comunicación del proceso (C04)",
+     "n": 650,
+     "n_obj": 631,
+     "conc_%": 97.1,
+     "IC95_%": "95.5–98.1"
+    },
+    {
+     "estrato": "Antigua · mejora",
+     "unidad": "Tiempos en general (C01)",
+     "n": 958,
+     "n_obj": 826,
+     "conc_%": 86.2,
+     "IC95_%": "83.9–88.3"
+    },
+    {
+     "estrato": "Nueva · destacados",
+     "unidad": "Información y comunicación del proceso (C04)",
+     "n": 382,
+     "n_obj": 65,
+     "conc_%": 17.0,
+     "IC95_%": "13.6–21.1"
+    },
+    {
+     "estrato": "Nueva · destacados",
+     "unidad": "Monto y cálculo del pago (C02)",
+     "n": 116,
+     "n_obj": 30,
+     "conc_%": 25.9,
+     "IC95_%": "18.8–34.5"
+    },
+    {
+     "estrato": "Nueva · mejora",
+     "unidad": "Monto y cálculo del pago (C02)",
+     "n": 461,
+     "n_obj": 423,
+     "conc_%": 91.8,
+     "IC95_%": "88.9–93.9"
+    },
+    {
+     "estrato": "Nueva · mejora",
+     "unidad": "Información y comunicación del proceso (C04)",
+     "n": 592,
+     "n_obj": 464,
+     "conc_%": 78.4,
+     "IC95_%": "74.9–81.5"
+    }
+   ],
+   "2": [
+    {
+     "estrato": "Antigua · destacados",
+     "unidad": "Detalle y explicación del pago (C04.3)",
+     "n": 129,
+     "n_obj": 96,
+     "conc_%": 74.4,
+     "IC95_%": "66.3–81.2"
+    },
+    {
+     "estrato": "Antigua · mejora",
+     "unidad": "Monto y cálculo del pago (C02)",
+     "n": 480,
+     "n_obj": 472,
+     "conc_%": 98.3,
+     "IC95_%": "96.7–99.2"
+    },
+    {
+     "estrato": "Antigua · mejora",
+     "unidad": "Detalle y explicación del pago (C04.3)",
+     "n": 272,
+     "n_obj": 270,
+     "conc_%": 99.3,
+     "IC95_%": "97.4–99.8"
+    },
+    {
+     "estrato": "Antigua · mejora",
+     "unidad": "Recepción y tiempos de pago (C01.1)",
+     "n": 800,
+     "n_obj": 704,
+     "conc_%": 88.0,
+     "IC95_%": "85.6–90.1"
+    },
+    {
+     "estrato": "Nueva · destacados",
+     "unidad": "Monto y cálculo del pago (C02)",
+     "n": 116,
+     "n_obj": 30,
+     "conc_%": 25.9,
+     "IC95_%": "18.8–34.5"
+    },
+    {
+     "estrato": "Nueva · destacados",
+     "unidad": "Avisos, fechas y seguimiento (C04.1)",
+     "n": 207,
+     "n_obj": 32,
+     "conc_%": 15.5,
+     "IC95_%": "11.2–21.0"
+    },
+    {
+     "estrato": "Nueva · destacados",
+     "unidad": "Recepción y tiempos de pago (C01.1)",
+     "n": 1152,
+     "n_obj": 36,
+     "conc_%": 3.1,
+     "IC95_%": "2.3–4.3"
+    },
+    {
+     "estrato": "Nueva · mejora",
+     "unidad": "Monto y cálculo del pago (C02)",
+     "n": 461,
+     "n_obj": 423,
+     "conc_%": 91.8,
+     "IC95_%": "88.9–93.9"
+    },
+    {
+     "estrato": "Nueva · mejora",
+     "unidad": "Detalle y explicación del pago (C04.3)",
+     "n": 191,
+     "n_obj": 176,
+     "conc_%": 92.1,
+     "IC95_%": "87.4–95.2"
+    }
+   ]
+  },
+  "fortalezas": {
+   "1": [
+    {
+     "estrato": "Antigua · destacados",
+     "unidad": "Tiempos en general (C01)",
+     "n": 3862,
+     "n_obj": 3716,
+     "conc_%": 96.2,
+     "IC95_%": "95.6–96.8"
+    },
+    {
+     "estrato": "Antigua · destacados",
+     "unidad": "Valoración general del servicio (C10)",
+     "n": 596,
+     "n_obj": 588,
+     "conc_%": 98.7,
+     "IC95_%": "97.4–99.3"
+    },
+    {
+     "estrato": "Antigua · mejora",
+     "unidad": "Valoración general del servicio (C10)",
+     "n": 102,
+     "n_obj": 76,
+     "conc_%": 74.5,
+     "IC95_%": "65.3–82.0"
+    },
+    {
+     "estrato": "Nueva · destacados",
+     "unidad": "Tiempos en general (C01)",
+     "n": 2681,
+     "n_obj": 2598,
+     "conc_%": 96.9,
+     "IC95_%": "96.2–97.5"
+    },
+    {
+     "estrato": "Nueva · destacados",
+     "unidad": "Valoración general del servicio (C10)",
+     "n": 321,
+     "n_obj": 317,
+     "conc_%": 98.8,
+     "IC95_%": "96.8–99.5"
+    },
+    {
+     "estrato": "Nueva · mejora",
+     "unidad": "Tiempos en general (C01)",
+     "n": 1294,
+     "n_obj": 787,
+     "conc_%": 60.8,
+     "IC95_%": "58.1–63.4"
+    },
+    {
+     "estrato": "Nueva · mejora",
+     "unidad": "Valoración general del servicio (C10)",
+     "n": 171,
+     "n_obj": 144,
+     "conc_%": 84.2,
+     "IC95_%": "78.0–88.9"
+    }
+   ],
+   "2": [
+    {
+     "estrato": "Antigua · destacados",
+     "unidad": "Tiempos en general (sin subcategoría) (C01.R)",
+     "n": 1916,
+     "n_obj": 1886,
+     "conc_%": 98.4,
+     "IC95_%": "97.8–98.9"
+    },
+    {
+     "estrato": "Antigua · destacados",
+     "unidad": "Valoración general del servicio (C10)",
+     "n": 596,
+     "n_obj": 588,
+     "conc_%": 98.7,
+     "IC95_%": "97.4–99.3"
+    },
+    {
+     "estrato": "Antigua · mejora",
+     "unidad": "Valoración general del servicio (C10)",
+     "n": 102,
+     "n_obj": 76,
+     "conc_%": 74.5,
+     "IC95_%": "65.3–82.0"
+    },
+    {
+     "estrato": "Nueva · destacados",
+     "unidad": "Tiempos en general (sin subcategoría) (C01.R)",
+     "n": 1476,
+     "n_obj": 1450,
+     "conc_%": 98.2,
+     "IC95_%": "97.4–98.8"
+    },
+    {
+     "estrato": "Nueva · destacados",
+     "unidad": "Valoración general del servicio (C10)",
+     "n": 321,
+     "n_obj": 317,
+     "conc_%": 98.8,
+     "IC95_%": "96.8–99.5"
+    },
+    {
+     "estrato": "Nueva · mejora",
+     "unidad": "Valoración general del servicio (C10)",
+     "n": 171,
+     "n_obj": 144,
+     "conc_%": 84.2,
+     "IC95_%": "78.0–88.9"
+    },
+    {
+     "estrato": "Nueva · mejora",
+     "unidad": "Recepción y tiempos de pago (C01.1)",
+     "n": 791,
+     "n_obj": 390,
+     "conc_%": 49.3,
+     "IC95_%": "45.8–52.8"
+    },
+    {
+     "estrato": "Nueva · mejora",
+     "unidad": "Tiempos en general (sin subcategoría) (C01.R)",
+     "n": 475,
+     "n_obj": 385,
+     "conc_%": 81.1,
+     "IC95_%": "77.3–84.3"
+    }
+   ]
+  }
+ },
+ "sensibilidad_soporte": [
+  {
+   "linea": "fortalezas",
+   "nivel": 1,
+   "encuesta": "Antigua",
+   "intencion": "destacados",
+   "eleg_h010": 8,
+   "eleg_h015": 9,
+   "f1_h010": 2,
+   "f1_h015": 2,
+   "entran": "—",
+   "salen": "—"
+  },
+  {
+   "linea": "fortalezas",
+   "nivel": 1,
+   "encuesta": "Antigua",
+   "intencion": "mejora",
+   "eleg_h010": 7,
+   "eleg_h015": 9,
+   "f1_h010": 1,
+   "f1_h015": 1,
+   "entran": "—",
+   "salen": "—"
+  },
+  {
+   "linea": "fortalezas",
+   "nivel": 1,
+   "encuesta": "Nueva",
+   "intencion": "destacados",
+   "eleg_h010": 5,
+   "eleg_h015": 9,
+   "f1_h010": 2,
+   "f1_h015": 2,
+   "entran": "—",
+   "salen": "—"
+  },
+  {
+   "linea": "fortalezas",
+   "nivel": 1,
+   "encuesta": "Nueva",
+   "intencion": "mejora",
+   "eleg_h010": 7,
+   "eleg_h015": 9,
+   "f1_h010": 2,
+   "f1_h015": 2,
+   "entran": "—",
+   "salen": "—"
+  },
+  {
+   "linea": "fortalezas",
+   "nivel": 2,
+   "encuesta": "Antigua",
+   "intencion": "destacados",
+   "eleg_h010": 13,
+   "eleg_h015": 16,
+   "f1_h010": 2,
+   "f1_h015": 2,
+   "entran": "—",
+   "salen": "—"
+  },
+  {
+   "linea": "fortalezas",
+   "nivel": 2,
+   "encuesta": "Antigua",
+   "intencion": "mejora",
+   "eleg_h010": 9,
+   "eleg_h015": 15,
+   "f1_h010": 1,
+   "f1_h015": 1,
+   "entran": "—",
+   "salen": "—"
+  },
+  {
+   "linea": "fortalezas",
+   "nivel": 2,
+   "encuesta": "Nueva",
+   "intencion": "destacados",
+   "eleg_h010": 7,
+   "eleg_h015": 16,
+   "f1_h010": 2,
+   "f1_h015": 2,
+   "entran": "—",
+   "salen": "—"
+  },
+  {
+   "linea": "fortalezas",
+   "nivel": 2,
+   "encuesta": "Nueva",
+   "intencion": "mejora",
+   "eleg_h010": 9,
+   "eleg_h015": 17,
+   "f1_h010": 3,
+   "f1_h015": 3,
+   "entran": "—",
+   "salen": "—"
+  },
+  {
+   "linea": "oportunidades_mejora",
+   "nivel": 1,
+   "encuesta": "Antigua",
+   "intencion": "destacados",
+   "eleg_h010": 8,
+   "eleg_h015": 9,
+   "f1_h010": 2,
+   "f1_h015": 2,
+   "entran": "—",
+   "salen": "—"
+  },
+  {
+   "linea": "oportunidades_mejora",
+   "nivel": 1,
+   "encuesta": "Antigua",
+   "intencion": "mejora",
+   "eleg_h010": 7,
+   "eleg_h015": 9,
+   "f1_h010": 3,
+   "f1_h015": 4,
+   "entran": "C07",
+   "salen": "—"
+  },
+  {
+   "linea": "oportunidades_mejora",
+   "nivel": 1,
+   "encuesta": "Nueva",
+   "intencion": "destacados",
+   "eleg_h010": 5,
+   "eleg_h015": 9,
+   "f1_h010": 2,
+   "f1_h015": 3,
+   "entran": "C07",
+   "salen": "—"
+  },
+  {
+   "linea": "oportunidades_mejora",
+   "nivel": 1,
+   "encuesta": "Nueva",
+   "intencion": "mejora",
+   "eleg_h010": 7,
+   "eleg_h015": 9,
+   "f1_h010": 2,
+   "f1_h015": 2,
+   "entran": "—",
+   "salen": "—"
+  },
+  {
+   "linea": "oportunidades_mejora",
+   "nivel": 2,
+   "encuesta": "Antigua",
+   "intencion": "destacados",
+   "eleg_h010": 13,
+   "eleg_h015": 16,
+   "f1_h010": 1,
+   "f1_h015": 1,
+   "entran": "—",
+   "salen": "—"
+  },
+  {
+   "linea": "oportunidades_mejora",
+   "nivel": 2,
+   "encuesta": "Antigua",
+   "intencion": "mejora",
+   "eleg_h010": 9,
+   "eleg_h015": 15,
+   "f1_h010": 3,
+   "f1_h015": 4,
+   "entran": "C07",
+   "salen": "—"
+  },
+  {
+   "linea": "oportunidades_mejora",
+   "nivel": 2,
+   "encuesta": "Nueva",
+   "intencion": "destacados",
+   "eleg_h010": 7,
+   "eleg_h015": 16,
+   "f1_h010": 3,
+   "f1_h015": 3,
+   "entran": "C04.3",
+   "salen": "C02"
+  },
+  {
+   "linea": "oportunidades_mejora",
+   "nivel": 2,
+   "encuesta": "Nueva",
+   "intencion": "mejora",
+   "eleg_h010": 9,
+   "eleg_h015": 17,
+   "f1_h010": 2,
+   "f1_h015": 3,
+   "entran": "C04.2",
+   "salen": "—"
+  }
+ ],
+ "recurrencia": {
+  "encuesta": "Nueva",
+  "trimestres_completos": 6,
+  "frente1_al_menos_un_trimestre_h010": [
+   {
+    "linea": "fortalezas",
+    "nivel": 1,
+    "intencion": "destacados",
+    "unidad": "Tiempos en general (C01)",
+    "soporte": "6/6",
+    "en_frente1": 6
+   },
+   {
+    "linea": "fortalezas",
+    "nivel": 1,
+    "intencion": "mejora",
+    "unidad": "Tiempos en general (C01)",
+    "soporte": "4/6",
+    "en_frente1": 4
+   },
+   {
+    "linea": "fortalezas",
+    "nivel": 1,
+    "intencion": "mejora",
+    "unidad": "Valoración general del servicio (C10)",
+    "soporte": "1/6",
+    "en_frente1": 1
+   },
+   {
+    "linea": "fortalezas",
+    "nivel": 2,
+    "intencion": "destacados",
+    "unidad": "Tiempos en general (sin subcategoría) (C01.R)",
+    "soporte": "6/6",
+    "en_frente1": 6
+   },
+   {
+    "linea": "fortalezas",
+    "nivel": 2,
+    "intencion": "mejora",
+    "unidad": "Tiempos en general (sin subcategoría) (C01.R)",
+    "soporte": "1/6",
+    "en_frente1": 1
+   },
+   {
+    "linea": "fortalezas",
+    "nivel": 2,
+    "intencion": "mejora",
+    "unidad": "Valoración general del servicio (C10)",
+    "soporte": "1/6",
+    "en_frente1": 1
+   },
+   {
+    "linea": "oportunidades_mejora",
+    "nivel": 1,
+    "intencion": "destacados",
+    "unidad": "Tiempos en general (C01)",
+    "soporte": "6/6",
+    "en_frente1": 5
+   },
+   {
+    "linea": "oportunidades_mejora",
+    "nivel": 1,
+    "intencion": "destacados",
+    "unidad": "Información y comunicación del proceso (C04)",
+    "soporte": "1/6",
+    "en_frente1": 1
+   },
+   {
+    "linea": "oportunidades_mejora",
+    "nivel": 1,
+    "intencion": "mejora",
+    "unidad": "Información y comunicación del proceso (C04)",
+    "soporte": "2/6",
+    "en_frente1": 2
+   },
+   {
+    "linea": "oportunidades_mejora",
+    "nivel": 1,
+    "intencion": "mejora",
+    "unidad": "Tiempos en general (C01)",
+    "soporte": "4/6",
+    "en_frente1": 2
+   },
+   {
+    "linea": "oportunidades_mejora",
+    "nivel": 2,
+    "intencion": "destacados",
+    "unidad": "Recepción y tiempos de pago (C01.1)",
+    "soporte": "6/6",
+    "en_frente1": 6
+   },
+   {
+    "linea": "oportunidades_mejora",
+    "nivel": 2,
+    "intencion": "mejora",
+    "unidad": "Avisos, fechas y seguimiento (C04.1)",
+    "soporte": "1/6",
+    "en_frente1": 1
+   },
+   {
+    "linea": "oportunidades_mejora",
+    "nivel": 2,
+    "intencion": "mejora",
+    "unidad": "Recepción y tiempos de pago (C01.1)",
+    "soporte": "1/6",
+    "en_frente1": 1
+   }
+  ]
+ },
+ "advertencias": [
+  "el orden dentro de un frente es de presentación; no demuestra mayor prioridad",
+  "predicciones, no métricas; heredan errores de clasificación temática y de polaridad",
+  "una respuesta a preguntas de mejora no es necesariamente negativa",
+  "pendientes temporales descriptivas; no se afirman tendencias",
+  "estabilidad bootstrap pendiente (P5E)"
+ ]
+}

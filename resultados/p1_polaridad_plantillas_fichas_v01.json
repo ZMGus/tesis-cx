@@ -1,0 +1,349 @@
+{
+ "nota": "Plantillas: completar en P2 solo con valores efectivos (get_params, configuración real del Trainer, entorno).",
+ "campos_requeridos": {
+  "preprocesamiento": [
+   "texto_entrada",
+   "campos",
+   "faltantes",
+   "normalizacion",
+   "tokenizacion",
+   "categoria_y_contexto",
+   "codificacion_clases",
+   "transformaciones"
+  ],
+  "parametros_modelo_rl": [
+   "tfidf (get_params completo)",
+   "clasificador (get_params completo)",
+   "semilla"
+  ],
+  "parametros_modelo_tulio": [
+   "checkpoint y revision",
+   "tokenizer y configuracion",
+   "max_len",
+   "batch train/eval",
+   "learning_rate",
+   "epocas",
+   "weight_decay",
+   "warmup",
+   "optimizador",
+   "scheduler",
+   "clip",
+   "semilla",
+   "precision",
+   "estrategia_evaluacion",
+   "early_stopping",
+   "checkpoints",
+   "cabeza"
+  ],
+  "entorno": [
+   "cx_tesis.registro_experimentos.entorno(usar_torch=True)"
+  ],
+  "resultados": [
+   "macro_f1",
+   "weighted_f1",
+   "accuracy",
+   "por_clase P/R/F1",
+   "matriz_confusion",
+   "por_etiqueta (si soporte)",
+   "tiempo_entrenamiento_s",
+   "mejor_epoca",
+   "criterio_seleccion",
+   "validation",
+   "test (solo evaluación final autorizada)"
+  ]
+ },
+ "fichas": {
+  "rl_tfidf": {
+   "id_experimento": "P2_rl_tfidf_plantilla",
+   "fase": "P2",
+   "modelo": "rl_tfidf",
+   "descripcion": "Regresión logística multiclase + TF-IDF (comentario + etiqueta)",
+   "procedencia_datos": {
+    "archivo_fuente": "CX_14167_BASE_COMPLETA_CATEGORIAS_SUBCATEGORIAS_POLARIDADES_v03.csv",
+    "sha256_fuente": "3fd5737f22588a67d3519700fd8f3da24c7f0df6f346ac2b87be48ddde742f3c",
+    "version_dataset": "polaridad_pares_p1_v01",
+    "archivo_pares": "polaridad_pares_p1_v01.csv",
+    "sha256_pares": "1dba06078060dc11a46fbdd5c887e91006509d3b8a1302282acefbb39ef93f75",
+    "comentarios_totales": 14167,
+    "comentarios_supervisados": 3649,
+    "comentarios_con_pares": 3520,
+    "pares": 7728,
+    "clases": [
+     "negativa",
+     "neutra",
+     "positiva"
+    ],
+    "distribucion_clases": {
+     "negativa": 3430,
+     "neutra": 385,
+     "positiva": 3913
+    },
+    "distribucion_por_particion": {
+     "train": {
+      "negativa": 2406,
+      "neutra": 275,
+      "positiva": 2797
+     },
+     "val": {
+      "negativa": 499,
+      "neutra": 49,
+      "positiva": 571
+     },
+     "test": {
+      "negativa": 525,
+      "neutra": 61,
+      "positiva": 545
+     }
+    },
+    "distribucion_por_etiqueta": {
+     "cat_tiempos_general": {
+      "negativa": 462,
+      "neutra": 90,
+      "positiva": 1370
+     },
+     "sub_tiempos_general_recepcion_tiempos_pago": {
+      "negativa": 367,
+      "neutra": 54,
+      "positiva": 676
+     },
+     "sub_tiempos_general_tiempos_atencion": {
+      "negativa": 56,
+      "neutra": 1,
+      "positiva": 82
+     },
+     "cat_monto_calculo_pago": {
+      "negativa": 294,
+      "neutra": 4,
+      "positiva": 54
+     },
+     "cat_periodicidad_fraccionamiento_pago": {
+      "negativa": 151,
+      "neutra": 33,
+      "positiva": 60
+     },
+     "cat_informacion_comunicacion": {
+      "negativa": 572,
+      "neutra": 61,
+      "positiva": 233
+     },
+     "sub_informacion_comunicacion_avisos_estado": {
+      "negativa": 204,
+      "neutra": 45,
+      "positiva": 101
+     },
+     "sub_informacion_comunicacion_requisitos": {
+      "negativa": 119,
+      "neutra": 2,
+      "positiva": 19
+     },
+     "sub_informacion_comunicacion_detalle_pago": {
+      "negativa": 228,
+      "neutra": 6,
+      "positiva": 20
+     },
+     "cat_gestion_tramites_documentos": {
+      "negativa": 259,
+      "neutra": 10,
+      "positiva": 72
+     },
+     "cat_calidad_de_atencion": {
+      "negativa": 255,
+      "neutra": 20,
+      "positiva": 472
+     },
+     "sub_calidad_de_atencion_amabilidad_trato": {
+      "negativa": 34,
+      "neutra": 5,
+      "positiva": 184
+     },
+     "sub_calidad_de_atencion_consultas_resolucion": {
+      "negativa": 130,
+      "neutra": 10,
+      "positiva": 140
+     },
+     "sub_calidad_de_atencion_medica_reposo": {
+      "negativa": 96,
+      "neutra": 3,
+      "positiva": 92
+     },
+     "cat_canales_digitales": {
+      "negativa": 96,
+      "neutra": 4,
+      "positiva": 51
+     },
+     "cat_medio_pago_cuenta_destino": {
+      "negativa": 100,
+      "neutra": 30,
+      "positiva": 90
+     },
+     "cat_valoracion_general_servicio": {
+      "negativa": 7,
+      "neutra": 7,
+      "positiva": 197
+     }
+    },
+    "particiones": {
+     "origen": "E2 (DEC-005), sin regenerar",
+     "sha256_asignaciones": "b826527854390ba64a082d9dd65eea603269df37de132c79124ff0aaeb013a6a",
+     "sha256_base_e2": "59b5852b0ce9f06735587bb364a96637ea1081dd4d677ee2abfe7480afc6566e",
+     "unidad": "grupo de texto normalizado de E2 (grupo_id)",
+     "comentarios_por_particion": {
+      "train": 2625,
+      "test": 514,
+      "val": 510
+     }
+    }
+   },
+   "preprocesamiento": null,
+   "parametros_modelo": null,
+   "entorno": null,
+   "resultados": null
+  },
+  "tulio_bert": {
+   "id_experimento": "P2_tulio_bert_plantilla",
+   "fase": "P2",
+   "modelo": "tulio_bert",
+   "descripcion": "Tulio BERT fine-tuning, cabeza de 3 clases (etiqueta + comentario)",
+   "procedencia_datos": {
+    "archivo_fuente": "CX_14167_BASE_COMPLETA_CATEGORIAS_SUBCATEGORIAS_POLARIDADES_v03.csv",
+    "sha256_fuente": "3fd5737f22588a67d3519700fd8f3da24c7f0df6f346ac2b87be48ddde742f3c",
+    "version_dataset": "polaridad_pares_p1_v01",
+    "archivo_pares": "polaridad_pares_p1_v01.csv",
+    "sha256_pares": "1dba06078060dc11a46fbdd5c887e91006509d3b8a1302282acefbb39ef93f75",
+    "comentarios_totales": 14167,
+    "comentarios_supervisados": 3649,
+    "comentarios_con_pares": 3520,
+    "pares": 7728,
+    "clases": [
+     "negativa",
+     "neutra",
+     "positiva"
+    ],
+    "distribucion_clases": {
+     "negativa": 3430,
+     "neutra": 385,
+     "positiva": 3913
+    },
+    "distribucion_por_particion": {
+     "train": {
+      "negativa": 2406,
+      "neutra": 275,
+      "positiva": 2797
+     },
+     "val": {
+      "negativa": 499,
+      "neutra": 49,
+      "positiva": 571
+     },
+     "test": {
+      "negativa": 525,
+      "neutra": 61,
+      "positiva": 545
+     }
+    },
+    "distribucion_por_etiqueta": {
+     "cat_tiempos_general": {
+      "negativa": 462,
+      "neutra": 90,
+      "positiva": 1370
+     },
+     "sub_tiempos_general_recepcion_tiempos_pago": {
+      "negativa": 367,
+      "neutra": 54,
+      "positiva": 676
+     },
+     "sub_tiempos_general_tiempos_atencion": {
+      "negativa": 56,
+      "neutra": 1,
+      "positiva": 82
+     },
+     "cat_monto_calculo_pago": {
+      "negativa": 294,
+      "neutra": 4,
+      "positiva": 54
+     },
+     "cat_periodicidad_fraccionamiento_pago": {
+      "negativa": 151,
+      "neutra": 33,
+      "positiva": 60
+     },
+     "cat_informacion_comunicacion": {
+      "negativa": 572,
+      "neutra": 61,
+      "positiva": 233
+     },
+     "sub_informacion_comunicacion_avisos_estado": {
+      "negativa": 204,
+      "neutra": 45,
+      "positiva": 101
+     },
+     "sub_informacion_comunicacion_requisitos": {
+      "negativa": 119,
+      "neutra": 2,
+      "positiva": 19
+     },
+     "sub_informacion_comunicacion_detalle_pago": {
+      "negativa": 228,
+      "neutra": 6,
+      "positiva": 20
+     },
+     "cat_gestion_tramites_documentos": {
+      "negativa": 259,
+      "neutra": 10,
+      "positiva": 72
+     },
+     "cat_calidad_de_atencion": {
+      "negativa": 255,
+      "neutra": 20,
+      "positiva": 472
+     },
+     "sub_calidad_de_atencion_amabilidad_trato": {
+      "negativa": 34,
+      "neutra": 5,
+      "positiva": 184
+     },
+     "sub_calidad_de_atencion_consultas_resolucion": {
+      "negativa": 130,
+      "neutra": 10,
+      "positiva": 140
+     },
+     "sub_calidad_de_atencion_medica_reposo": {
+      "negativa": 96,
+      "neutra": 3,
+      "positiva": 92
+     },
+     "cat_canales_digitales": {
+      "negativa": 96,
+      "neutra": 4,
+      "positiva": 51
+     },
+     "cat_medio_pago_cuenta_destino": {
+      "negativa": 100,
+      "neutra": 30,
+      "positiva": 90
+     },
+     "cat_valoracion_general_servicio": {
+      "negativa": 7,
+      "neutra": 7,
+      "positiva": 197
+     }
+    },
+    "particiones": {
+     "origen": "E2 (DEC-005), sin regenerar",
+     "sha256_asignaciones": "b826527854390ba64a082d9dd65eea603269df37de132c79124ff0aaeb013a6a",
+     "sha256_base_e2": "59b5852b0ce9f06735587bb364a96637ea1081dd4d677ee2abfe7480afc6566e",
+     "unidad": "grupo de texto normalizado de E2 (grupo_id)",
+     "comentarios_por_particion": {
+      "train": 2625,
+      "test": 514,
+      "val": 510
+     }
+    }
+   },
+   "preprocesamiento": null,
+   "parametros_modelo": null,
+   "entorno": null,
+   "resultados": null
+  }
+ }
+}

@@ -1,0 +1,15 @@
+# Entorno del proyecto: Clasificación de Comentarios CX
+# Conda solo aporta el intérprete y pip; el resto se instala con pip desde
+# requirements-base.txt y requirements-dl.txt (versiones fijadas).
+#
+# Creación (desde la raíz del proyecto):
+#   conda env create -f entorno/environment.yml
+#   conda run -n tesis-cx python -m pip install -r entorno/requirements-base.txt
+#   conda run -n tesis-cx python -m pip install -r entorno/requirements-dl.txt
+name: tesis-cx
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - pip

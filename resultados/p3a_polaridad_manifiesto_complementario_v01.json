@@ -1,0 +1,29 @@
+{
+ "fase": "P3A (complemento)",
+ "titulo": "Vinculación del notebook de evaluación P3B con el manifiesto de congelación",
+ "version": "v01",
+ "fecha_protocolo": "2026-10-29",
+ "manifiesto_original": {
+  "archivo": "p3a_polaridad_manifiesto_test_v01.json",
+  "sha256_archivo": "de7446aa08d3e0bc6a65160cc040f5458e4bca4fe174f3b65012190e95838d0e",
+  "sha256_contenido": "f12cb5499a4171e2f0672d0139f804a43a7b15c29fe7beabdfbc6a22b6f82eec"
+ },
+ "notebook_evaluacion": {
+  "ruta": "notebooks/24_polaridad_evaluacion_final_p3b_v01.ipynb",
+  "n_celdas_codigo": 12,
+  "sha256_celdas_codigo": "3e8254d1ea47a45c6a2b695aebe39dec0060209ce42f62bc2c2c608d9905d9af",
+  "sha256_archivo": "29105a2af63a1102acb4d6b8374613c813685461cd7e920edfb868443a1c2cfd",
+  "estado": "sin ejecutar; congelado en Git",
+  "ejecucion": "sobre la copia notebooks/24_polaridad_evaluacion_final_p3b_v01_ejecutado.ipynb, con celdas de código idénticas (verificado al inicio)"
+ },
+ "modulo_polaridad_sha256": "ae1da1b473a73614f1e3ed292bf0c4dcb8557ebfd93e3551480094bbc1b55d5b",
+ "salidas_oficiales": [
+  "resultados/p3b_polaridad_evaluacion_final_v01.json",
+  "resultados/p3b_polaridad_evaluacion_final_v01.md",
+  "datos/derivados/puntuaciones_test_p3b_polaridad_v01.csv",
+  "datos/derivados/p3b_polaridad_bootstrap_test_v01.csv",
+  "datos/derivados/p3b_polaridad_meta_test_v01.json"
+ ],
+ "proteccion": "el notebook se detiene si alguna salida oficial ya existe; una repetición requiere autorización expresa y se registra como verificación",
+ "sha256_contenido": "b76aecf0cbe91631e98489f2a322d4902a569f614d80e0dd63a3dcca5fd218fd"
+}

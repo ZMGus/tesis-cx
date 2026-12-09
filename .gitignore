@@ -1,0 +1,21 @@
+# Datos confidenciales: nunca se versionan
+datos/
+*.xlsx
+*.xls
+*.xlsm
+/*.csv
+
+# Artefactos de modelos
+*.pt
+*.bin
+*.safetensors
+*.joblib
+*.pkl
+checkpoints/
+artefactos/
+
+# Entorno y temporales
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env

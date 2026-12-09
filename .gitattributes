@@ -1,0 +1,4 @@
+# Los archivos se versionan byte a byte, sin normalizar finales de línea:
+# los manifiestos de resultados verifican el SHA-256 exacto del código y de
+# las tablas de entrada, y cualquier conversión CRLF/LF rompería esa comprobación.
+* -text

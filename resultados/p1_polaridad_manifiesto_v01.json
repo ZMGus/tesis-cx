@@ -1,0 +1,372 @@
+{
+ "fase": "P1",
+ "titulo": "Preparación del modelado de polaridad CX",
+ "version": "v01",
+ "hashes_entradas": {
+  "base_polaridad_v03": "3fd5737f22588a67d3519700fd8f3da24c7f0df6f346ac2b87be48ddde742f3c",
+  "base_tematica_v08_5": "59b5852b0ce9f06735587bb364a96637ea1081dd4d677ee2abfe7480afc6566e",
+  "diccionario_v08_2": "44340eb5e02752213705fff95d4199c1fce8992d61699c4031ba2e5b55d48e7f",
+  "metadatos_respuesta_v01": "da59db5774230a776b12e2409515440a4e9c4d34cdbcea5c82016ab8b87e191a",
+  "asignaciones_e2": "b826527854390ba64a082d9dd65eea603269df37de132c79124ff0aaeb013a6a"
+ },
+ "procedencia": {
+  "archivo_fuente": "CX_14167_BASE_COMPLETA_CATEGORIAS_SUBCATEGORIAS_POLARIDADES_v03.csv",
+  "sha256_fuente": "3fd5737f22588a67d3519700fd8f3da24c7f0df6f346ac2b87be48ddde742f3c",
+  "version_dataset": "polaridad_pares_p1_v01",
+  "archivo_pares": "polaridad_pares_p1_v01.csv",
+  "sha256_pares": "1dba06078060dc11a46fbdd5c887e91006509d3b8a1302282acefbb39ef93f75",
+  "comentarios_totales": 14167,
+  "comentarios_supervisados": 3649,
+  "comentarios_con_pares": 3520,
+  "pares": 7728,
+  "clases": [
+   "negativa",
+   "neutra",
+   "positiva"
+  ],
+  "distribucion_clases": {
+   "negativa": 3430,
+   "neutra": 385,
+   "positiva": 3913
+  },
+  "distribucion_por_particion": {
+   "train": {
+    "negativa": 2406,
+    "neutra": 275,
+    "positiva": 2797
+   },
+   "val": {
+    "negativa": 499,
+    "neutra": 49,
+    "positiva": 571
+   },
+   "test": {
+    "negativa": 525,
+    "neutra": 61,
+    "positiva": 545
+   }
+  },
+  "distribucion_por_etiqueta": {
+   "cat_tiempos_general": {
+    "negativa": 462,
+    "neutra": 90,
+    "positiva": 1370
+   },
+   "sub_tiempos_general_recepcion_tiempos_pago": {
+    "negativa": 367,
+    "neutra": 54,
+    "positiva": 676
+   },
+   "sub_tiempos_general_tiempos_atencion": {
+    "negativa": 56,
+    "neutra": 1,
+    "positiva": 82
+   },
+   "cat_monto_calculo_pago": {
+    "negativa": 294,
+    "neutra": 4,
+    "positiva": 54
+   },
+   "cat_periodicidad_fraccionamiento_pago": {
+    "negativa": 151,
+    "neutra": 33,
+    "positiva": 60
+   },
+   "cat_informacion_comunicacion": {
+    "negativa": 572,
+    "neutra": 61,
+    "positiva": 233
+   },
+   "sub_informacion_comunicacion_avisos_estado": {
+    "negativa": 204,
+    "neutra": 45,
+    "positiva": 101
+   },
+   "sub_informacion_comunicacion_requisitos": {
+    "negativa": 119,
+    "neutra": 2,
+    "positiva": 19
+   },
+   "sub_informacion_comunicacion_detalle_pago": {
+    "negativa": 228,
+    "neutra": 6,
+    "positiva": 20
+   },
+   "cat_gestion_tramites_documentos": {
+    "negativa": 259,
+    "neutra": 10,
+    "positiva": 72
+   },
+   "cat_calidad_de_atencion": {
+    "negativa": 255,
+    "neutra": 20,
+    "positiva": 472
+   },
+   "sub_calidad_de_atencion_amabilidad_trato": {
+    "negativa": 34,
+    "neutra": 5,
+    "positiva": 184
+   },
+   "sub_calidad_de_atencion_consultas_resolucion": {
+    "negativa": 130,
+    "neutra": 10,
+    "positiva": 140
+   },
+   "sub_calidad_de_atencion_medica_reposo": {
+    "negativa": 96,
+    "neutra": 3,
+    "positiva": 92
+   },
+   "cat_canales_digitales": {
+    "negativa": 96,
+    "neutra": 4,
+    "positiva": 51
+   },
+   "cat_medio_pago_cuenta_destino": {
+    "negativa": 100,
+    "neutra": 30,
+    "positiva": 90
+   },
+   "cat_valoracion_general_servicio": {
+    "negativa": 7,
+    "neutra": 7,
+    "positiva": 197
+   }
+  },
+  "particiones": {
+   "origen": "E2 (DEC-005), sin regenerar",
+   "sha256_asignaciones": "b826527854390ba64a082d9dd65eea603269df37de132c79124ff0aaeb013a6a",
+   "sha256_base_e2": "59b5852b0ce9f06735587bb364a96637ea1081dd4d677ee2abfe7480afc6566e",
+   "unidad": "grupo de texto normalizado de E2 (grupo_id)",
+   "comentarios_por_particion": {
+    "train": 2625,
+    "test": 514,
+    "val": 510
+   }
+  }
+ },
+ "controles": {
+  "filas_completas": 3649,
+  "filas_pendientes": 10517,
+  "filas_parciales": 1,
+  "valores_etiqueta": {
+   "''": 178792,
+   "'0'": 54319,
+   "'1'": 7728
+  },
+  "valores_polaridad": {
+   "''": 233111,
+   "'positiva'": 3913,
+   "'negativa'": 3430,
+   "'neutra'": 385
+  },
+  "activas_con_polaridad": 7728,
+  "activas_sin_polaridad": 0,
+  "inactivas_con_polaridad": 0,
+  "violaciones_jerarquia": 0,
+  "polaridad_en_pendientes_o_parcial": 0
+ },
+ "correcciones_vs_v08_5": [
+  {
+   "etiqueta": "cat_gestion_tramites_documentos",
+   "v08_5": "1",
+   "v03": "0",
+   "particion_e2": "train",
+   "polaridad_v03": "(vacía)"
+  }
+ ],
+ "anti_fuga": {
+  "comentarios_en_mas_de_una_particion": 0,
+  "grupos_e2_en_mas_de_una_particion": 0,
+  "comentarios_por_particion": {
+   "train": 2625,
+   "test": 514,
+   "val": 510
+  },
+  "tamanos_e2_registrados": {
+   "train": 2625,
+   "val": 510,
+   "test": 514
+  },
+  "comentarios_sin_pares": 129
+ },
+ "comentarios_mixtos": {
+  "comentarios_con_pares": 3520,
+  "con_mas_de_un_par": 2233,
+  "con_polaridades_distintas": 228,
+  "pares_en_comentarios_mixtos": 905
+ },
+ "duplicados": {
+  "pares_grupo_etiqueta_con_mas_de_una_fila": 85,
+  "con_polaridad_inconsistente": 22
+ },
+ "contexto_pregunta": {
+  "campo_a_rama": {
+   "QID4": "detractor",
+   "Q2": "detractor",
+   "QID39": "neutro",
+   "Q3": "neutro",
+   "QID40": "promotor",
+   "Q4": "promotor"
+  },
+  "texto_rama": {
+   "detractor": "Lamentamos no haber cumplido tus expectativas. Para entregar un mejor servicio, te agradeceríamos que nos comentaras ¿cómo podemos mejorar el Servicio de Pago de Licencias?",
+   "neutro": "Gracias por tu respuesta. Nos gustaría saber, ¿en qué podemos mejorar el Servicio de Pago de Licencias?",
+   "promotor": "¡Excelente! Gracias por tu respuesta. Nos ayudará a mejorar. Te agradeceríamos que nos comentaras ¿qué es lo que más destacas del Servicio de Pago de Licencias?"
+  },
+  "regla_verificacion": "nota 1-4 detractor, 5 neutro, 6-7 promotor",
+  "pares_no_verificados": 465,
+  "polaridad_por_campo": {
+   "Q2": {
+    "negativa": 1480,
+    "neutra": 37,
+    "positiva": 34
+   },
+   "Q3": {
+    "negativa": 341,
+    "neutra": 12,
+    "positiva": 30
+   },
+   "Q4": {
+    "negativa": 304,
+    "neutra": 89,
+    "positiva": 2180
+   },
+   "QID39": {
+    "negativa": 314,
+    "neutra": 8,
+    "positiva": 11
+   },
+   "QID4": {
+    "negativa": 852,
+    "neutra": 190,
+    "positiva": 320
+   },
+   "QID40": {
+    "negativa": 139,
+    "neutra": 49,
+    "positiva": 1338
+   }
+  },
+  "uso_recomendado": "excluida de la configuración principal; ablación opcional decidida con validation"
+ },
+ "codificacion_clases": {
+  "negativa": 0,
+  "neutra": 1,
+  "positiva": 2
+ },
+ "taxonomia": {
+  "cat_tiempos_general": {
+   "codigo": "C01",
+   "nombre": "Tiempos en general",
+   "padre": null
+  },
+  "sub_tiempos_general_recepcion_tiempos_pago": {
+   "codigo": "C01.1",
+   "nombre": "Recepción y tiempos de pago",
+   "padre": "cat_tiempos_general"
+  },
+  "sub_tiempos_general_tiempos_atencion": {
+   "codigo": "C01.2",
+   "nombre": "Tiempos de atención",
+   "padre": "cat_tiempos_general"
+  },
+  "cat_monto_calculo_pago": {
+   "codigo": "C02",
+   "nombre": "Monto y cálculo del pago",
+   "padre": null
+  },
+  "cat_periodicidad_fraccionamiento_pago": {
+   "codigo": "C03",
+   "nombre": "Periodicidad y fraccionamiento del pago",
+   "padre": null
+  },
+  "cat_informacion_comunicacion": {
+   "codigo": "C04",
+   "nombre": "Información y comunicación del proceso",
+   "padre": null
+  },
+  "sub_informacion_comunicacion_avisos_estado": {
+   "codigo": "C04.1",
+   "nombre": "Avisos, fechas y seguimiento",
+   "padre": "cat_informacion_comunicacion"
+  },
+  "sub_informacion_comunicacion_requisitos": {
+   "codigo": "C04.2",
+   "nombre": "Orientación sobre requisitos",
+   "padre": "cat_informacion_comunicacion"
+  },
+  "sub_informacion_comunicacion_detalle_pago": {
+   "codigo": "C04.3",
+   "nombre": "Detalle y explicación del pago",
+   "padre": "cat_informacion_comunicacion"
+  },
+  "cat_gestion_tramites_documentos": {
+   "codigo": "C05",
+   "nombre": "Gestión de trámites y documentos",
+   "padre": null
+  },
+  "cat_calidad_de_atencion": {
+   "codigo": "C06",
+   "nombre": "Calidad de atención",
+   "padre": null
+  },
+  "sub_calidad_de_atencion_amabilidad_trato": {
+   "codigo": "C06.1",
+   "nombre": "Amabilidad y trato en la atención",
+   "padre": "cat_calidad_de_atencion"
+  },
+  "sub_calidad_de_atencion_consultas_resolucion": {
+   "codigo": "C06.2",
+   "nombre": "Respuesta y resolución de consultas",
+   "padre": "cat_calidad_de_atencion"
+  },
+  "sub_calidad_de_atencion_medica_reposo": {
+   "codigo": "C06.3",
+   "nombre": "Atención médica y reposo",
+   "padre": "cat_calidad_de_atencion"
+  },
+  "cat_canales_digitales": {
+   "codigo": "C07",
+   "nombre": "Funcionamiento de canales digitales",
+   "padre": null
+  },
+  "cat_medio_pago_cuenta_destino": {
+   "codigo": "C08",
+   "nombre": "Medio de pago y cuenta de destino",
+   "padre": null
+  },
+  "cat_valoracion_general_servicio": {
+   "codigo": "C10",
+   "nombre": "Valoración general del servicio",
+   "padre": null
+  }
+ },
+ "entorno_p1": {
+  "python": "3.12.15",
+  "sistema": "Windows",
+  "versiones": {
+   "numpy": "2.2.6",
+   "pandas": "2.3.3",
+   "scikit-learn": "1.7.2",
+   "joblib": "1.5.3",
+   "torch": "2.13.0+cu126",
+   "transformers": "4.57.6",
+   "tokenizers": "0.22.2",
+   "iterative-stratification": "0.1.9"
+  },
+  "gpu": {
+   "consultada": false
+  },
+  "semillas": {
+   "p1": 42
+  },
+  "git_commit": "6f9b08d260ec322b935356ff26c8d326d741ec6d"
+ },
+ "restricciones": [
+  "sin entrenamiento ni inferencia en P1",
+  "test cerrado: solo conteos descriptivos",
+  "preprocesamiento y TF-IDF se ajustarán solo con train",
+  "validation para selección y ajuste en P2"
+ ]
+}

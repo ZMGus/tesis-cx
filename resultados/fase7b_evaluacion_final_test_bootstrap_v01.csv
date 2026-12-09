@@ -1,0 +1,10 @@
+modelo,micro_f1,micro IC95,macro_f1,macro IC95,tabla,comparación,métrica,Δ,IC95 inf,IC95 sup,P(Δ>0),conclusión
+Tulio E4,0.8463,"(0.8255, 0.8655)",0.8023,"(0.7724, 0.8252)",ic,,,,,,,
+BETO E4,0.8429,"(0.8215, 0.8631)",0.7985,"(0.7674, 0.8249)",ic,,,,,,,
+SVM 3B,0.7139,"(0.6886, 0.7374)",0.6652,"(0.6267, 0.6925)",ic,,,,,,,
+RL 3A,0.7285,"(0.7034, 0.7536)",0.6738,"(0.6372, 0.7026)",ic,,,,,,,
+NB 3B,0.676,"(0.6497, 0.703)",0.6019,"(0.5648, 0.6314)",ic,,,,,,,
+,,,,,comparaciones,Tulio E4 − BETO E4,macro_f1,0.0038,-0.0133,0.0203,0.656,no concluyente
+,,,,,comparaciones,Tulio E4 − BETO E4,micro_f1,0.0034,-0.0101,0.0164,0.6755,no concluyente
+,,,,,comparaciones,Tulio E4 − SVM 3B,macro_f1,0.1371,0.1071,0.1689,1.0,diferencia a favor de Tulio E4
+,,,,,comparaciones,Tulio E4 − SVM 3B,micro_f1,0.1324,0.1102,0.1554,1.0,diferencia a favor de Tulio E4

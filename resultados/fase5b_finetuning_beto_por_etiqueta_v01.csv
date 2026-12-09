@@ -1,0 +1,154 @@
+etiqueta,soporte,variante,f1,conjunto,grupo,soporte_val,precision,recall,predichos,delta_f1_vs_2b
+cat_tiempos_general,1409.0,Base,0.8588,oof_train,,,,,,
+sub_tiempos_general_recepcion_tiempos_pago,773.0,Base,0.7839,oof_train,,,,,,
+sub_tiempos_general_tiempos_atencion,97.0,Base,0.4622,oof_train,,,,,,
+cat_monto_calculo_pago,246.0,Base,0.6427,oof_train,,,,,,
+cat_periodicidad_fraccionamiento_pago,170.0,Base,0.7374,oof_train,,,,,,
+cat_informacion_comunicacion,606.0,Base,0.8178,oof_train,,,,,,
+sub_informacion_comunicacion_avisos_estado,245.0,Base,0.6125,oof_train,,,,,,
+sub_informacion_comunicacion_requisitos,98.0,Base,0.7328,oof_train,,,,,,
+sub_informacion_comunicacion_detalle_pago,178.0,Base,0.7204,oof_train,,,,,,
+cat_gestion_tramites_documentos,240.0,Base,0.635,oof_train,,,,,,
+cat_calidad_de_atencion,525.0,Base,0.8295,oof_train,,,,,,
+sub_calidad_de_atencion_amabilidad_trato,156.0,Base,0.6282,oof_train,,,,,,
+sub_calidad_de_atencion_consultas_resolucion,196.0,Base,0.6699,oof_train,,,,,,
+sub_calidad_de_atencion_medica_reposo,133.0,Base,0.7159,oof_train,,,,,,
+cat_canales_digitales,105.0,Base,0.6311,oof_train,,,,,,
+cat_medio_pago_cuenta_destino,154.0,Base,0.6667,oof_train,,,,,,
+cat_valoracion_general_servicio,148.0,Base,0.6768,oof_train,,,,,,
+cat_tiempos_general,1409.0,E1,0.8836,oof_train,,,,,,
+sub_tiempos_general_recepcion_tiempos_pago,773.0,E1,0.8271,oof_train,,,,,,
+sub_tiempos_general_tiempos_atencion,97.0,E1,0.4907,oof_train,,,,,,
+cat_monto_calculo_pago,246.0,E1,0.6934,oof_train,,,,,,
+cat_periodicidad_fraccionamiento_pago,170.0,E1,0.7941,oof_train,,,,,,
+cat_informacion_comunicacion,606.0,E1,0.8347,oof_train,,,,,,
+sub_informacion_comunicacion_avisos_estado,245.0,E1,0.6781,oof_train,,,,,,
+sub_informacion_comunicacion_requisitos,98.0,E1,0.7477,oof_train,,,,,,
+sub_informacion_comunicacion_detalle_pago,178.0,E1,0.7688,oof_train,,,,,,
+cat_gestion_tramites_documentos,240.0,E1,0.6825,oof_train,,,,,,
+cat_calidad_de_atencion,525.0,E1,0.8425,oof_train,,,,,,
+sub_calidad_de_atencion_amabilidad_trato,156.0,E1,0.7138,oof_train,,,,,,
+sub_calidad_de_atencion_consultas_resolucion,196.0,E1,0.6633,oof_train,,,,,,
+sub_calidad_de_atencion_medica_reposo,133.0,E1,0.7063,oof_train,,,,,,
+cat_canales_digitales,105.0,E1,0.7249,oof_train,,,,,,
+cat_medio_pago_cuenta_destino,154.0,E1,0.7427,oof_train,,,,,,
+cat_valoracion_general_servicio,148.0,E1,0.7134,oof_train,,,,,,
+cat_tiempos_general,1409.0,E2,0.8964,oof_train,,,,,,
+sub_tiempos_general_recepcion_tiempos_pago,773.0,E2,0.8449,oof_train,,,,,,
+sub_tiempos_general_tiempos_atencion,97.0,E2,0.5116,oof_train,,,,,,
+cat_monto_calculo_pago,246.0,E2,0.7066,oof_train,,,,,,
+cat_periodicidad_fraccionamiento_pago,170.0,E2,0.7965,oof_train,,,,,,
+cat_informacion_comunicacion,606.0,E2,0.8329,oof_train,,,,,,
+sub_informacion_comunicacion_avisos_estado,245.0,E2,0.6834,oof_train,,,,,,
+sub_informacion_comunicacion_requisitos,98.0,E2,0.7593,oof_train,,,,,,
+sub_informacion_comunicacion_detalle_pago,178.0,E2,0.7789,oof_train,,,,,,
+cat_gestion_tramites_documentos,240.0,E2,0.7118,oof_train,,,,,,
+cat_calidad_de_atencion,525.0,E2,0.8471,oof_train,,,,,,
+sub_calidad_de_atencion_amabilidad_trato,156.0,E2,0.7616,oof_train,,,,,,
+sub_calidad_de_atencion_consultas_resolucion,196.0,E2,0.6772,oof_train,,,,,,
+sub_calidad_de_atencion_medica_reposo,133.0,E2,0.7097,oof_train,,,,,,
+cat_canales_digitales,105.0,E2,0.7315,oof_train,,,,,,
+cat_medio_pago_cuenta_destino,154.0,E2,0.7748,oof_train,,,,,,
+cat_valoracion_general_servicio,148.0,E2,0.7161,oof_train,,,,,,
+cat_tiempos_general,1409.0,E3,0.8516,oof_train,,,,,,
+sub_tiempos_general_recepcion_tiempos_pago,773.0,E3,0.766,oof_train,,,,,,
+sub_tiempos_general_tiempos_atencion,97.0,E3,0.4262,oof_train,,,,,,
+cat_monto_calculo_pago,246.0,E3,0.5992,oof_train,,,,,,
+cat_periodicidad_fraccionamiento_pago,170.0,E3,0.6595,oof_train,,,,,,
+cat_informacion_comunicacion,606.0,E3,0.8016,oof_train,,,,,,
+sub_informacion_comunicacion_avisos_estado,245.0,E3,0.5824,oof_train,,,,,,
+sub_informacion_comunicacion_requisitos,98.0,E3,0.7179,oof_train,,,,,,
+sub_informacion_comunicacion_detalle_pago,178.0,E3,0.7018,oof_train,,,,,,
+cat_gestion_tramites_documentos,240.0,E3,0.6034,oof_train,,,,,,
+cat_calidad_de_atencion,525.0,E3,0.8209,oof_train,,,,,,
+sub_calidad_de_atencion_amabilidad_trato,156.0,E3,0.5961,oof_train,,,,,,
+sub_calidad_de_atencion_consultas_resolucion,196.0,E3,0.6383,oof_train,,,,,,
+sub_calidad_de_atencion_medica_reposo,133.0,E3,0.6641,oof_train,,,,,,
+cat_canales_digitales,105.0,E3,0.576,oof_train,,,,,,
+cat_medio_pago_cuenta_destino,154.0,E3,0.6301,oof_train,,,,,,
+cat_valoracion_general_servicio,148.0,E3,0.6527,oof_train,,,,,,
+cat_tiempos_general,1409.0,E4,0.9048,oof_train,,,,,,
+sub_tiempos_general_recepcion_tiempos_pago,773.0,E4,0.8449,oof_train,,,,,,
+sub_tiempos_general_tiempos_atencion,97.0,E4,0.5047,oof_train,,,,,,
+cat_monto_calculo_pago,246.0,E4,0.7319,oof_train,,,,,,
+cat_periodicidad_fraccionamiento_pago,170.0,E4,0.8166,oof_train,,,,,,
+cat_informacion_comunicacion,606.0,E4,0.8472,oof_train,,,,,,
+sub_informacion_comunicacion_avisos_estado,245.0,E4,0.7052,oof_train,,,,,,
+sub_informacion_comunicacion_requisitos,98.0,E4,0.7721,oof_train,,,,,,
+sub_informacion_comunicacion_detalle_pago,178.0,E4,0.7836,oof_train,,,,,,
+cat_gestion_tramites_documentos,240.0,E4,0.7164,oof_train,,,,,,
+cat_calidad_de_atencion,525.0,E4,0.8569,oof_train,,,,,,
+sub_calidad_de_atencion_amabilidad_trato,156.0,E4,0.7723,oof_train,,,,,,
+sub_calidad_de_atencion_consultas_resolucion,196.0,E4,0.6982,oof_train,,,,,,
+sub_calidad_de_atencion_medica_reposo,133.0,E4,0.7184,oof_train,,,,,,
+cat_canales_digitales,105.0,E4,0.7383,oof_train,,,,,,
+cat_medio_pago_cuenta_destino,154.0,E4,0.7987,oof_train,,,,,,
+cat_valoracion_general_servicio,148.0,E4,0.7134,oof_train,,,,,,
+cat_tiempos_general,,"BETO ponderado 0,5 (2B)",0.8638,val,frecuente,250.0,0.8409,0.888,264.0,0.0
+sub_tiempos_general_recepcion_tiempos_pago,,"BETO ponderado 0,5 (2B)",0.7914,val,frecuente,159.0,0.7725,0.8113,167.0,0.0
+sub_tiempos_general_tiempos_atencion,,"BETO ponderado 0,5 (2B)",0.4615,val,minoritaria,21.0,0.3871,0.5714,31.0,0.0
+cat_monto_calculo_pago,,"BETO ponderado 0,5 (2B)",0.6981,val,resto,53.0,0.6981,0.6981,53.0,0.0
+cat_periodicidad_fraccionamiento_pago,,"BETO ponderado 0,5 (2B)",0.7671,val,minoritaria,37.0,0.7778,0.7568,36.0,0.0
+cat_informacion_comunicacion,,"BETO ponderado 0,5 (2B)",0.8165,val,frecuente,130.0,0.7956,0.8385,137.0,0.0
+sub_informacion_comunicacion_avisos_estado,,"BETO ponderado 0,5 (2B)",0.6016,val,resto,52.0,0.5211,0.7115,71.0,0.0
+sub_informacion_comunicacion_requisitos,,"BETO ponderado 0,5 (2B)",0.7556,val,minoritaria,21.0,0.7083,0.8095,24.0,0.0
+sub_informacion_comunicacion_detalle_pago,,"BETO ponderado 0,5 (2B)",0.7407,val,resto,38.0,0.6977,0.7895,43.0,0.0
+cat_gestion_tramites_documentos,,"BETO ponderado 0,5 (2B)",0.6972,val,resto,51.0,0.6552,0.7451,58.0,0.0
+cat_calidad_de_atencion,,"BETO ponderado 0,5 (2B)",0.8727,val,resto,111.0,0.8807,0.8649,109.0,0.0
+sub_calidad_de_atencion_amabilidad_trato,,"BETO ponderado 0,5 (2B)",0.725,val,resto,34.0,0.6304,0.8529,46.0,0.0
+sub_calidad_de_atencion_consultas_resolucion,,"BETO ponderado 0,5 (2B)",0.65,val,resto,42.0,0.6842,0.619,38.0,0.0
+sub_calidad_de_atencion_medica_reposo,,"BETO ponderado 0,5 (2B)",0.7368,val,resto,29.0,0.75,0.7241,28.0,0.0
+cat_canales_digitales,,"BETO ponderado 0,5 (2B)",0.6957,val,minoritaria,23.0,0.6957,0.6957,23.0,0.0
+cat_medio_pago_cuenta_destino,,"BETO ponderado 0,5 (2B)",0.8824,val,minoritaria,33.0,0.8571,0.9091,35.0,0.0
+cat_valoracion_general_servicio,,"BETO ponderado 0,5 (2B)",0.7761,val,resto,35.0,0.8125,0.7429,32.0,0.0
+cat_tiempos_general,,BETO ponderado + umbrales F4 (ref.),0.8697,val,frecuente,250.0,0.8715,0.868,249.0,0.0059
+sub_tiempos_general_recepcion_tiempos_pago,,BETO ponderado + umbrales F4 (ref.),0.7873,val,frecuente,159.0,0.7949,0.7799,156.0,-0.0041
+sub_tiempos_general_tiempos_atencion,,BETO ponderado + umbrales F4 (ref.),0.5,val,minoritaria,21.0,0.4783,0.5238,23.0,0.0385
+cat_monto_calculo_pago,,BETO ponderado + umbrales F4 (ref.),0.7048,val,resto,53.0,0.7115,0.6981,52.0,0.0067
+cat_periodicidad_fraccionamiento_pago,,BETO ponderado + umbrales F4 (ref.),0.7671,val,minoritaria,37.0,0.7778,0.7568,36.0,0.0
+cat_informacion_comunicacion,,BETO ponderado + umbrales F4 (ref.),0.8031,val,frecuente,130.0,0.8062,0.8,129.0,-0.0134
+sub_informacion_comunicacion_avisos_estado,,BETO ponderado + umbrales F4 (ref.),0.5983,val,resto,52.0,0.5385,0.6731,65.0,-0.0033
+sub_informacion_comunicacion_requisitos,,BETO ponderado + umbrales F4 (ref.),0.7619,val,minoritaria,21.0,0.7619,0.7619,21.0,0.0063
+sub_informacion_comunicacion_detalle_pago,,BETO ponderado + umbrales F4 (ref.),0.7368,val,resto,38.0,0.7368,0.7368,38.0,-0.0039
+cat_gestion_tramites_documentos,,BETO ponderado + umbrales F4 (ref.),0.6829,val,resto,51.0,0.5833,0.8235,72.0,-0.0143
+cat_calidad_de_atencion,,BETO ponderado + umbrales F4 (ref.),0.8611,val,resto,111.0,0.8857,0.8378,105.0,-0.0116
+sub_calidad_de_atencion_amabilidad_trato,,BETO ponderado + umbrales F4 (ref.),0.7826,val,resto,34.0,0.7714,0.7941,35.0,0.0576
+sub_calidad_de_atencion_consultas_resolucion,,BETO ponderado + umbrales F4 (ref.),0.641,val,resto,42.0,0.6944,0.5952,36.0,-0.009
+sub_calidad_de_atencion_medica_reposo,,BETO ponderado + umbrales F4 (ref.),0.7636,val,resto,29.0,0.8077,0.7241,26.0,0.0268
+cat_canales_digitales,,BETO ponderado + umbrales F4 (ref.),0.7273,val,minoritaria,23.0,0.7619,0.6957,21.0,0.0316
+cat_medio_pago_cuenta_destino,,BETO ponderado + umbrales F4 (ref.),0.8788,val,minoritaria,33.0,0.8788,0.8788,33.0,-0.0036
+cat_valoracion_general_servicio,,BETO ponderado + umbrales F4 (ref.),0.7576,val,resto,35.0,0.8065,0.7143,31.0,-0.0185
+cat_tiempos_general,,"BETO E4 0,5 (5B)",0.9145,val,frecuente,250.0,0.9091,0.92,253.0,0.0507
+sub_tiempos_general_recepcion_tiempos_pago,,"BETO E4 0,5 (5B)",0.8731,val,frecuente,159.0,0.8598,0.8868,164.0,0.0817
+sub_tiempos_general_tiempos_atencion,,"BETO E4 0,5 (5B)",0.4681,val,minoritaria,21.0,0.4231,0.5238,26.0,0.0066
+cat_monto_calculo_pago,,"BETO E4 0,5 (5B)",0.76,val,resto,53.0,0.8085,0.717,47.0,0.0619
+cat_periodicidad_fraccionamiento_pago,,"BETO E4 0,5 (5B)",0.8267,val,minoritaria,37.0,0.8158,0.8378,38.0,0.0596
+cat_informacion_comunicacion,,"BETO E4 0,5 (5B)",0.8421,val,frecuente,130.0,0.8235,0.8615,136.0,0.0256
+sub_informacion_comunicacion_avisos_estado,,"BETO E4 0,5 (5B)",0.6667,val,resto,52.0,0.6,0.75,65.0,0.0651
+sub_informacion_comunicacion_requisitos,,"BETO E4 0,5 (5B)",0.8372,val,minoritaria,21.0,0.8182,0.8571,22.0,0.0816
+sub_informacion_comunicacion_detalle_pago,,"BETO E4 0,5 (5B)",0.7368,val,resto,38.0,0.7368,0.7368,38.0,-0.0039
+cat_gestion_tramites_documentos,,"BETO E4 0,5 (5B)",0.7379,val,resto,51.0,0.7308,0.7451,52.0,0.0407
+cat_calidad_de_atencion,,"BETO E4 0,5 (5B)",0.8744,val,resto,111.0,0.9038,0.8468,104.0,0.0017
+sub_calidad_de_atencion_amabilidad_trato,,"BETO E4 0,5 (5B)",0.8333,val,resto,34.0,0.7895,0.8824,38.0,0.1083
+sub_calidad_de_atencion_consultas_resolucion,,"BETO E4 0,5 (5B)",0.6582,val,resto,42.0,0.7027,0.619,37.0,0.0082
+sub_calidad_de_atencion_medica_reposo,,"BETO E4 0,5 (5B)",0.7636,val,resto,29.0,0.8077,0.7241,26.0,0.0268
+cat_canales_digitales,,"BETO E4 0,5 (5B)",0.7391,val,minoritaria,23.0,0.7391,0.7391,23.0,0.0434
+cat_medio_pago_cuenta_destino,,"BETO E4 0,5 (5B)",0.9091,val,minoritaria,33.0,0.9091,0.9091,33.0,0.0267
+cat_valoracion_general_servicio,,"BETO E4 0,5 (5B)",0.7879,val,resto,35.0,0.8387,0.7429,31.0,0.0118
+cat_tiempos_general,,"Tulio E4 0,5 (5A, ref. descriptiva)",0.9105,val,frecuente,250.0,0.9051,0.916,253.0,0.0467
+sub_tiempos_general_recepcion_tiempos_pago,,"Tulio E4 0,5 (5A, ref. descriptiva)",0.8902,val,frecuente,159.0,0.8639,0.9182,169.0,0.0988
+sub_tiempos_general_tiempos_atencion,,"Tulio E4 0,5 (5A, ref. descriptiva)",0.6047,val,minoritaria,21.0,0.5909,0.619,22.0,0.1432
+cat_monto_calculo_pago,,"Tulio E4 0,5 (5A, ref. descriptiva)",0.8704,val,resto,53.0,0.8545,0.8868,55.0,0.1723
+cat_periodicidad_fraccionamiento_pago,,"Tulio E4 0,5 (5A, ref. descriptiva)",0.8831,val,minoritaria,37.0,0.85,0.9189,40.0,0.116
+cat_informacion_comunicacion,,"Tulio E4 0,5 (5A, ref. descriptiva)",0.8321,val,frecuente,130.0,0.7917,0.8769,144.0,0.0156
+sub_informacion_comunicacion_avisos_estado,,"Tulio E4 0,5 (5A, ref. descriptiva)",0.6777,val,resto,52.0,0.5942,0.7885,69.0,0.0761
+sub_informacion_comunicacion_requisitos,,"Tulio E4 0,5 (5A, ref. descriptiva)",0.8936,val,minoritaria,21.0,0.8077,1.0,26.0,0.138
+sub_informacion_comunicacion_detalle_pago,,"Tulio E4 0,5 (5A, ref. descriptiva)",0.7692,val,resto,38.0,0.75,0.7895,40.0,0.0285
+cat_gestion_tramites_documentos,,"Tulio E4 0,5 (5A, ref. descriptiva)",0.7523,val,resto,51.0,0.7069,0.8039,58.0,0.0551
+cat_calidad_de_atencion,,"Tulio E4 0,5 (5A, ref. descriptiva)",0.8879,val,resto,111.0,0.9223,0.8559,103.0,0.0152
+sub_calidad_de_atencion_amabilidad_trato,,"Tulio E4 0,5 (5A, ref. descriptiva)",0.8169,val,resto,34.0,0.7838,0.8529,37.0,0.0919
+sub_calidad_de_atencion_consultas_resolucion,,"Tulio E4 0,5 (5A, ref. descriptiva)",0.7,val,resto,42.0,0.7368,0.6667,38.0,0.05
+sub_calidad_de_atencion_medica_reposo,,"Tulio E4 0,5 (5A, ref. descriptiva)",0.807,val,resto,29.0,0.8214,0.7931,28.0,0.0702
+cat_canales_digitales,,"Tulio E4 0,5 (5A, ref. descriptiva)",0.8085,val,minoritaria,23.0,0.7917,0.8261,24.0,0.1128
+cat_medio_pago_cuenta_destino,,"Tulio E4 0,5 (5A, ref. descriptiva)",0.9552,val,minoritaria,33.0,0.9412,0.9697,34.0,0.0728
+cat_valoracion_general_servicio,,"Tulio E4 0,5 (5A, ref. descriptiva)",0.8358,val,resto,35.0,0.875,0.8,32.0,0.0597

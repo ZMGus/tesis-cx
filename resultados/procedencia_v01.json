@@ -1,0 +1,650 @@
+{
+  "fecha": "2026-10-19T12:20:29",
+  "semilla": 42,
+  "versiones": {
+    "python": "3.12.15",
+    "pandas": "2.3.3",
+    "openpyxl": "3.1.5"
+  },
+  "hashes_antes": {
+    "Base_9000_Respuestas_antigua.xlsx": "5a7b7d535a5580f442092217d04a2170cbb03792b1fc674b693fa1f0ab558fbe",
+    "Base_22000_respeustas_nueva.xlsx": "74950a9fb158f619baadc87a36f724f92971c56558357c928482948498208456",
+    "Base_CX_v08_5 (fuente)": "59b5852b0ce9f06735587bb364a96637ea1081dd4d677ee2abfe7480afc6566e",
+    "Diccionario_CX_v08_2": "44340eb5e02752213705fff95d4199c1fce8992d61699c4031ba2e5b55d48e7f",
+    "Tesis (2).pdf": "f2dc881f91c0f68f001904edd7320082b285e402a7a6543ff641af88dcb27ac4",
+    "Base_Antigua.xlsx": "45b5d69fc79f496eecadc66b5b5045458747651400be6e03ef0b2fcdee344975",
+    "Base_Nueva.xlsx": "a302367350140a17e6e4caf10b832413c0d992900c614ef022f01543b1643008",
+    "base_comentarios_CX.csv": "2ce422e17d310b9a9b11577791d191ab6e8b15b6de3d37c5efe52bed4e5127c2",
+    "Preparacion_comentarios_CX.ipynb": "5b670f237c83492532bf3849a724b928e8031437ad5825a2ede24b1efc25de52",
+    "prueba.ipynb": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "hashes_despues": {
+    "Base_9000_Respuestas_antigua.xlsx": "5a7b7d535a5580f442092217d04a2170cbb03792b1fc674b693fa1f0ab558fbe",
+    "Base_22000_respeustas_nueva.xlsx": "74950a9fb158f619baadc87a36f724f92971c56558357c928482948498208456",
+    "Base_CX_v08_5 (fuente)": "59b5852b0ce9f06735587bb364a96637ea1081dd4d677ee2abfe7480afc6566e",
+    "Diccionario_CX_v08_2": "44340eb5e02752213705fff95d4199c1fce8992d61699c4031ba2e5b55d48e7f",
+    "Tesis (2).pdf": "f2dc881f91c0f68f001904edd7320082b285e402a7a6543ff641af88dcb27ac4",
+    "Base_Antigua.xlsx": "45b5d69fc79f496eecadc66b5b5045458747651400be6e03ef0b2fcdee344975",
+    "Base_Nueva.xlsx": "a302367350140a17e6e4caf10b832413c0d992900c614ef022f01543b1643008",
+    "base_comentarios_CX.csv": "2ce422e17d310b9a9b11577791d191ab6e8b15b6de3d37c5efe52bed4e5127c2",
+    "Preparacion_comentarios_CX.ipynb": "5b670f237c83492532bf3849a724b928e8031437ad5825a2ede24b1efc25de52",
+    "prueba.ipynb": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "hashes_derivados": {
+    "resolucion_multicampo_v01.csv": "000fa7f0bb4bae2bad5d0c59501a5c7513507e33344f191eebabdc3b7af8b74a",
+    "base_comentarios_reproducida_v01.csv": "2ce422e17d310b9a9b11577791d191ab6e8b15b6de3d37c5efe52bed4e5127c2",
+    "metadatos_respuesta_v01.csv": "da59db5774230a776b12e2409515440a4e9c4d34cdbcea5c82016ab8b87e191a"
+  },
+  "resumen": {
+    "estructura_columnas": {
+      "9000_vs_Antigua": {
+        "columnas": [
+          79,
+          88
+        ],
+        "solo_en_9000": [],
+        "solo_en_Antigua": [
+          "Status",
+          "IPAddress",
+          "Progress",
+          "Duration (in seconds)",
+          "RecipientLastName",
+          "RecipientFirstName",
+          "RecipientEmail",
+          "LocationLongitude",
+          "DistributionChannel"
+        ]
+      },
+      "22000_vs_Nueva": {
+        "columnas": [
+          227,
+          234
+        ],
+        "solo_en_22000": [],
+        "solo_en_Nueva": [
+          "Status",
+          "IPAddress",
+          "RecipientLastName",
+          "RecipientFirstName",
+          "RecipientEmail",
+          "LocationLatitude",
+          "LocationLongitude"
+        ]
+      }
+    },
+    "estructura_valores": {
+      "9000_vs_Antigua": {
+        "filas": [
+          9831,
+          9831
+        ],
+        "ids_iguales_y_orden": true,
+        "celdas_distintas_por_columna": {
+          "ResponseId": 0,
+          "Q1": 0,
+          "Q2": 0,
+          "Q3": 0,
+          "Q4": 0,
+          "StartDate": 0,
+          "RecordedDate": 0,
+          "Finished": 0
+        }
+      },
+      "22000_vs_Nueva": {
+        "filas": [
+          21438,
+          21438
+        ],
+        "ids_iguales_y_orden": true,
+        "celdas_distintas_por_columna": {
+          "ResponseId": 0,
+          "QID1": 0,
+          "QID4": 5,
+          "QID39": 4,
+          "QID40": 1,
+          "StartDate": 0,
+          "RecordedDate": 0,
+          "Finished": 0
+        }
+      }
+    },
+    "resolucion": {
+      "registros": 9,
+      "celdas_descartadas": 10,
+      "campo_conservado": {
+        "QID40": 8,
+        "QID4": 1
+      },
+      "registros_b": 9,
+      "coinciden_a_b": 9,
+      "coinciden_regla_tesis": 9
+    },
+    "reproduccion": {
+      "filas": 14167,
+      "columnas": 7,
+      "por_base": {
+        "Antigua": 7847,
+        "Nueva": 6320
+      }
+    },
+    "comparacion": {
+      "vs_base_comentarios_CX": {
+        "filas_a": 14167,
+        "filas_b": 14167,
+        "ids_solo_a": 0,
+        "ids_solo_b": 0,
+        "mismo_orden": true,
+        "columnas_solo_a": [],
+        "columnas_solo_b": [],
+        "diferencias_por_columna": {
+          "Promotor": 0,
+          "Detractor": 0,
+          "Neutro": 0,
+          "Comentario": 0,
+          "BaseOrigen": 0,
+          "OrigenComentario": 0
+        }
+      },
+      "vs_v085_7col": {
+        "filas_a": 14167,
+        "filas_b": 14167,
+        "ids_solo_a": 0,
+        "ids_solo_b": 0,
+        "mismo_orden": true,
+        "columnas_solo_a": [],
+        "columnas_solo_b": [],
+        "diferencias_por_columna": {
+          "Promotor": 0,
+          "Detractor": 0,
+          "Neutro": 0,
+          "Comentario": 0,
+          "BaseOrigen": 0,
+          "OrigenComentario": 0
+        }
+      },
+      "bytes_identicos_informativo": true
+    },
+    "desglose": {
+      "antigua": {
+        "registros": 9831,
+        "crudos_por_campo": {
+          "Q2": 1688,
+          "Q3": 670,
+          "Q4": 5617
+        },
+        "crudos_total": 7975,
+        "registros_con_1_o_mas": 7975,
+        "registros_con_mas_de_1": 0,
+        "limpios_por_campo": {
+          "Q2": 1664,
+          "Q3": 645,
+          "Q4": 5538
+        },
+        "limpios_total": 7847,
+        "sin_letras": 128,
+        "registros_con_mas_de_1_tras_limpieza": 0
+      },
+      "nueva_cruda": {
+        "registros": 21438,
+        "crudos_por_campo": {
+          "QID4": 2121,
+          "QID39": 569,
+          "QID40": 3759
+        },
+        "crudos_total": 6449,
+        "registros_con_1_o_mas": 6439,
+        "registros_con_mas_de_1": 9,
+        "limpios_por_campo": {
+          "QID4": 2080,
+          "QID39": 555,
+          "QID40": 3695
+        },
+        "limpios_total": 6330,
+        "sin_letras": 119,
+        "registros_con_mas_de_1_tras_limpieza": 9
+      },
+      "nueva_resuelta": {
+        "registros": 21438,
+        "crudos_por_campo": {
+          "QID4": 2116,
+          "QID39": 565,
+          "QID40": 3758
+        },
+        "crudos_total": 6439,
+        "registros_con_1_o_mas": 6439,
+        "registros_con_mas_de_1": 0,
+        "limpios_por_campo": {
+          "QID4": 2075,
+          "QID39": 551,
+          "QID40": 3694
+        },
+        "limpios_total": 6320,
+        "sin_letras": 119,
+        "registros_con_mas_de_1_tras_limpieza": 0
+      },
+      "descartados_resolucion": 10,
+      "finales": {
+        "Antigua": 7847,
+        "Nueva": 6320
+      },
+      "distribucion_por_pregunta": {
+        "Promotor (Q4+QID40)": 9376,
+        "Detractor (Q2+QID4)": 3809,
+        "Neutro (Q3+QID39)": 1239
+      }
+    },
+    "nota_campo_antigua": {
+      "Q2": {
+        "1": 793,
+        "2": 206,
+        "3": 246,
+        "4": 443,
+        "5": 0,
+        "6": 0,
+        "7": 0
+      },
+      "Q3": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 670,
+        "6": 0,
+        "7": 0
+      },
+      "Q4": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 1103,
+        "7": 4514
+      }
+    },
+    "nota_campo_nueva": {
+      "QID4": {
+        "1": 500,
+        "2": 129,
+        "3": 168,
+        "4": 278,
+        "5": 1,
+        "6": 348,
+        "7": 697
+      },
+      "QID39": {
+        "1": 1,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 565,
+        "6": 1,
+        "7": 2
+      },
+      "QID40": {
+        "1": 1,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 1115,
+        "7": 2643
+      }
+    },
+    "metadatos": {
+      "cobertura": 14167,
+      "vacios_por_columna": {
+        "BaseOrigen": 0,
+        "StartDate": 0,
+        "RecordedDate": 0,
+        "Finished": 0,
+        "nota": 0
+      },
+      "rango_fechas": {
+        "StartDate": [
+          "2023-01-18 17:23:39",
+          "2026-10-10 12:36:50"
+        ],
+        "RecordedDate": [
+          "2023-01-18 17:25:14.610000",
+          "2026-10-10 12:44:39.625000"
+        ]
+      },
+      "por_base": {
+        "Antigua": 7847,
+        "Nueva": 6320
+      }
+    }
+  },
+  "comprobaciones": [
+    {
+      "nombre": "Sin archivos ~$*",
+      "esperado": 0,
+      "obtenido": 0,
+      "ok": true
+    },
+    {
+      "nombre": "Hash Base_9000_Respuestas_antigua.xlsx",
+      "esperado": "5A7B7D535A5580F4",
+      "obtenido": "5A7B7D535A5580F4",
+      "ok": true
+    },
+    {
+      "nombre": "Hash Base_22000_respeustas_nueva.xlsx",
+      "esperado": "74950A9FB158F619",
+      "obtenido": "74950A9FB158F619",
+      "ok": true
+    },
+    {
+      "nombre": "Hash Base_CX_v08_5 (fuente)",
+      "esperado": "079D5A89C2F2BD97",
+      "obtenido": "59B5852B0CE9F067",
+      "ok": false
+    },
+    {
+      "nombre": "Hash Diccionario_CX_v08_2",
+      "esperado": "44340EB5E0275221",
+      "obtenido": "44340EB5E0275221",
+      "ok": true
+    },
+    {
+      "nombre": "Hash Tesis (2).pdf",
+      "esperado": "F2DC881F91C0F68F",
+      "obtenido": "F2DC881F91C0F68F",
+      "ok": true
+    },
+    {
+      "nombre": "Hash Base_Antigua.xlsx",
+      "esperado": "45B5D69FC79F496E",
+      "obtenido": "45B5D69FC79F496E",
+      "ok": true
+    },
+    {
+      "nombre": "Hash Base_Nueva.xlsx",
+      "esperado": "A302367350140A17",
+      "obtenido": "A302367350140A17",
+      "ok": true
+    },
+    {
+      "nombre": "Hash base_comentarios_CX.csv",
+      "esperado": "2CE422E17D310B9A",
+      "obtenido": "2CE422E17D310B9A",
+      "ok": true
+    },
+    {
+      "nombre": "Columnas solo en Antigua",
+      "esperado": 9,
+      "obtenido": 9,
+      "ok": true
+    },
+    {
+      "nombre": "Columnas solo en Nueva",
+      "esperado": 7,
+      "obtenido": 7,
+      "ok": true
+    },
+    {
+      "nombre": "9000 vs Antigua: IDs y orden",
+      "esperado": true,
+      "obtenido": true,
+      "ok": true
+    },
+    {
+      "nombre": "22000 vs Nueva: IDs y orden",
+      "esperado": true,
+      "obtenido": true,
+      "ok": true
+    },
+    {
+      "nombre": "9000 vs Antigua: columnas con diferencias",
+      "esperado": {},
+      "obtenido": {},
+      "ok": true
+    },
+    {
+      "nombre": "22000 vs Nueva: columnas con diferencias",
+      "esperado": {
+        "QID4": 5,
+        "QID39": 4,
+        "QID40": 1
+      },
+      "obtenido": {
+        "QID4": 5,
+        "QID39": 4,
+        "QID40": 1
+      },
+      "ok": true
+    },
+    {
+      "nombre": "Resolución: registros",
+      "esperado": 9,
+      "obtenido": 9,
+      "ok": true
+    },
+    {
+      "nombre": "Resolución: celdas descartadas",
+      "esperado": 10,
+      "obtenido": 10,
+      "ok": true
+    },
+    {
+      "nombre": "Resolución: campo conservado",
+      "esperado": {
+        "QID40": 8,
+        "QID4": 1
+      },
+      "obtenido": {
+        "QID40": 8,
+        "QID4": 1
+      },
+      "ok": true
+    },
+    {
+      "nombre": "Resolución: 1 campo conservado por registro",
+      "esperado": 9,
+      "obtenido": 9,
+      "ok": true
+    },
+    {
+      "nombre": "Resolución: (a)=(b)",
+      "esperado": 9,
+      "obtenido": 9,
+      "ok": true
+    },
+    {
+      "nombre": "Reproducción vs base_comentarios_CX.csv: filas",
+      "esperado": [
+        14167,
+        14167
+      ],
+      "obtenido": [
+        14167,
+        14167
+      ],
+      "ok": true
+    },
+    {
+      "nombre": "Reproducción vs base_comentarios_CX.csv: IDs y orden",
+      "esperado": [
+        0,
+        0,
+        true
+      ],
+      "obtenido": [
+        0,
+        0,
+        true
+      ],
+      "ok": true
+    },
+    {
+      "nombre": "Reproducción vs base_comentarios_CX.csv: celdas distintas",
+      "esperado": 0,
+      "obtenido": 0,
+      "ok": true
+    },
+    {
+      "nombre": "Reproducción vs v08.5[:7]: filas",
+      "esperado": [
+        14167,
+        14167
+      ],
+      "obtenido": [
+        14167,
+        14167
+      ],
+      "ok": true
+    },
+    {
+      "nombre": "Reproducción vs v08.5[:7]: IDs y orden",
+      "esperado": [
+        0,
+        0,
+        true
+      ],
+      "obtenido": [
+        0,
+        0,
+        true
+      ],
+      "ok": true
+    },
+    {
+      "nombre": "Reproducción vs v08.5[:7]: celdas distintas",
+      "esperado": 0,
+      "obtenido": 0,
+      "ok": true
+    },
+    {
+      "nombre": "Antigua: textos crudos",
+      "esperado": 7975,
+      "obtenido": 7975,
+      "ok": true
+    },
+    {
+      "nombre": "Antigua: sin letras",
+      "esperado": 128,
+      "obtenido": 128,
+      "ok": true
+    },
+    {
+      "nombre": "Antigua: registros multicampo",
+      "esperado": 0,
+      "obtenido": 0,
+      "ok": true
+    },
+    {
+      "nombre": "Antigua: registros finales",
+      "esperado": 7847,
+      "obtenido": 7847,
+      "ok": true
+    },
+    {
+      "nombre": "Nueva: textos crudos",
+      "esperado": 6449,
+      "obtenido": 6449,
+      "ok": true
+    },
+    {
+      "nombre": "Nueva: registros con texto",
+      "esperado": 6439,
+      "obtenido": 6439,
+      "ok": true
+    },
+    {
+      "nombre": "Nueva: registros multicampo",
+      "esperado": 9,
+      "obtenido": 9,
+      "ok": true
+    },
+    {
+      "nombre": "Nueva: textos descartados",
+      "esperado": 10,
+      "obtenido": 10,
+      "ok": true
+    },
+    {
+      "nombre": "Nueva: sin letras",
+      "esperado": 119,
+      "obtenido": 119,
+      "ok": true
+    },
+    {
+      "nombre": "Nueva: registros finales",
+      "esperado": 6320,
+      "obtenido": 6320,
+      "ok": true
+    },
+    {
+      "nombre": "Total crudos",
+      "esperado": 14424,
+      "obtenido": 14424,
+      "ok": true
+    },
+    {
+      "nombre": "Total finales",
+      "esperado": 14167,
+      "obtenido": 14167,
+      "ok": true
+    },
+    {
+      "nombre": "Distribución por pregunta (tesis)",
+      "esperado": [
+        9376,
+        3809,
+        1239
+      ],
+      "obtenido": [
+        9376,
+        3809,
+        1239
+      ],
+      "ok": true
+    },
+    {
+      "nombre": "Antigua: textos incoherentes",
+      "esperado": 0,
+      "obtenido": 0,
+      "ok": true
+    },
+    {
+      "nombre": "Nueva: QID4 con nota 6-7",
+      "esperado": 1045,
+      "obtenido": 1045,
+      "ok": true
+    },
+    {
+      "nombre": "Nueva: QID4 con nota 5",
+      "esperado": 1,
+      "obtenido": 1,
+      "ok": true
+    },
+    {
+      "nombre": "Nueva: QID39 con nota distinta de 5",
+      "esperado": 4,
+      "obtenido": 4,
+      "ok": true
+    },
+    {
+      "nombre": "Nueva: QID40 con nota < 6",
+      "esperado": 1,
+      "obtenido": 1,
+      "ok": true
+    },
+    {
+      "nombre": "Metadatos: cobertura",
+      "esperado": 14167,
+      "obtenido": 14167,
+      "ok": true
+    },
+    {
+      "nombre": "Entradas y notebooks sin cambios",
+      "esperado": [],
+      "obtenido": [],
+      "ok": true
+    }
+  ],
+  "discrepancias": [
+    "Hash Base_CX_v08_5 (fuente): esperado=079D5A89C2F2BD97; obtenido=59B5852B0CE9F067"
+  ]
+}

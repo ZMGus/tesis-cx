@@ -1,0 +1,743 @@
+{
+ "fase": "P3B",
+ "titulo": "Evaluación final de polaridad",
+ "version": "v01",
+ "particion": "test",
+ "commit_congelacion": "5ddf5a7ee702f935ee5223a539663e522c490fb7",
+ "manifiesto": {
+  "archivo": "p3a_polaridad_manifiesto_test_v01.json",
+  "sha256_contenido": "f12cb5499a4171e2f0672d0139f804a43a7b15c29fe7beabdfbc6a22b6f82eec"
+ },
+ "complemento": {
+  "archivo": "p3a_polaridad_manifiesto_complementario_v01.json",
+  "sha256_contenido": "b76aecf0cbe91631e98489f2a322d4902a569f614d80e0dd63a3dcca5fd218fd"
+ },
+ "codigo_notebook_sha256": "3e8254d1ea47a45c6a2b695aebe39dec0060209ce42f62bc2c2c608d9905d9af",
+ "n": {
+  "pares": 1131,
+  "comentarios": 506,
+  "grupos_e2": 489
+ },
+ "metricas": {
+  "RL R1": {
+   "macro_f1": 0.579,
+   "weighted_f1": 0.8216,
+   "accuracy": 0.8435,
+   "por_clase": {
+    "negativa": {
+     "precision": 0.8491,
+     "recall": 0.8895,
+     "f1": 0.8688,
+     "soporte": 525
+    },
+    "neutra": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "soporte": 61
+    },
+    "positiva": {
+     "precision": 0.844,
+     "recall": 0.8936,
+     "f1": 0.8681,
+     "soporte": 545
+    }
+   },
+   "matriz_confusion": {
+    "filas_real_columnas_pred": [
+     "negativa",
+     "neutra",
+     "positiva"
+    ],
+    "valores": [
+     [
+      467,
+      2,
+      56
+     ],
+     [
+      27,
+      0,
+      34
+     ],
+     [
+      56,
+      2,
+      487
+     ]
+    ]
+   },
+   "distribucion_predicciones": {
+    "negativa": 550,
+    "neutra": 4,
+    "positiva": 577
+   }
+  },
+  "Tulio T1": {
+   "macro_f1": 0.7291,
+   "weighted_f1": 0.9077,
+   "accuracy": 0.9142,
+   "por_clase": {
+    "negativa": {
+     "precision": 0.9462,
+     "recall": 0.9371,
+     "f1": 0.9416,
+     "soporte": 525
+    },
+    "neutra": {
+     "precision": 0.3947,
+     "recall": 0.2459,
+     "f1": 0.303,
+     "soporte": 61
+    },
+    "positiva": {
+     "precision": 0.9197,
+     "recall": 0.967,
+     "f1": 0.9428,
+     "soporte": 545
+    }
+   },
+   "matriz_confusion": {
+    "filas_real_columnas_pred": [
+     "negativa",
+     "neutra",
+     "positiva"
+    ],
+    "valores": [
+     [
+      492,
+      17,
+      16
+     ],
+     [
+      16,
+      15,
+      30
+     ],
+     [
+      12,
+      6,
+      527
+     ]
+    ]
+   },
+   "distribucion_predicciones": {
+    "negativa": 520,
+    "neutra": 38,
+    "positiva": 573
+   }
+  }
+ },
+ "neutra": {
+  "RL R1": {
+   "neutras_reales": 61,
+   "correctas": 0,
+   "como_negativa": 27,
+   "como_positiva": 34,
+   "falsos_positivos": 4,
+   "fp_desde_negativa": 2,
+   "fp_desde_positiva": 2,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  "Tulio T1": {
+   "neutras_reales": 61,
+   "correctas": 15,
+   "como_negativa": 16,
+   "como_positiva": 30,
+   "falsos_positivos": 23,
+   "fp_desde_negativa": 17,
+   "fp_desde_positiva": 6,
+   "precision": 0.3947,
+   "recall": 0.2459,
+   "f1": 0.303
+  }
+ },
+ "bootstrap": {
+  "replicas": 2000,
+  "semilla": 2029,
+  "unidad": "grupo_id_e2 (todos los pares del grupo juntos)",
+  "emparejado": "mismos pesos para ambos modelos",
+  "convencion_sin_clase": "si una clase no tiene ejemplos ni predicciones en una réplica, su F1 = 0 (zero_division=0); se informa el número de réplicas sin neutra",
+  "funcion": "cx_tesis.polaridad.bootstrap_agrupado(devolver_soporte=True)",
+  "ic95_por_modelo": {
+   "RL R1": {
+    "macro_f1": [
+     0.5594,
+     0.5964
+    ],
+    "f1_neutra": [
+     0.0,
+     0.0
+    ]
+   },
+   "Tulio T1": {
+    "macro_f1": [
+     0.6761,
+     0.7811
+    ],
+    "f1_neutra": [
+     0.1555,
+     0.4486
+    ]
+   }
+  },
+  "comparacion_tulio_menos_rl": {
+   "macro_f1": {
+    "delta_observado_tulio_menos_rl": 0.1501,
+    "ic95": [
+     0.0967,
+     0.2032
+    ],
+    "p_delta_positivo": 1.0,
+    "conclusion": "favorable a Tulio T1"
+   },
+   "f1_neutra": {
+    "delta_observado_tulio_menos_rl": 0.303,
+    "ic95": [
+     0.1555,
+     0.4486
+    ],
+    "p_delta_positivo": 1.0,
+    "conclusion": "favorable a Tulio T1"
+   }
+  },
+  "replicas_sin_soporte": {
+   "negativa": 0,
+   "neutra": 0,
+   "positiva": 0
+  }
+ },
+ "por_aspecto": {
+  "RL R1": [
+   {
+    "etiqueta": "cat_tiempos_general",
+    "codigo": "C01",
+    "pares": 263,
+    "comentarios": 263,
+    "soporte_negativa": 68,
+    "soporte_neutra": 13,
+    "soporte_positiva": 182,
+    "accuracy": 0.8403,
+    "macro_f1_clases_presentes": 0.5525,
+    "suficiente": true
+   },
+   {
+    "etiqueta": "sub_tiempos_general_recepcion_tiempos_pago",
+    "codigo": "C01.1",
+    "pares": 165,
+    "comentarios": 165,
+    "soporte_negativa": 47,
+    "soporte_neutra": 10,
+    "soporte_positiva": 108,
+    "accuracy": 0.8364,
+    "macro_f1_clases_presentes": 0.5626,
+    "suficiente": true
+   },
+   {
+    "etiqueta": "sub_tiempos_general_tiempos_atencion",
+    "codigo": "C01.2",
+    "pares": 21,
+    "comentarios": 21,
+    "soporte_negativa": 9,
+    "soporte_neutra": 0,
+    "soporte_positiva": 12,
+    "accuracy": 0.8095,
+    "macro_f1_clases_presentes": 0.7981,
+    "suficiente": true
+   },
+   {
+    "etiqueta": "cat_monto_calculo_pago",
+    "codigo": "C02",
+    "pares": 53,
+    "comentarios": 53,
+    "soporte_negativa": 43,
+    "soporte_neutra": 1,
+    "soporte_positiva": 9,
+    "accuracy": 0.9057,
+    "macro_f1_clases_presentes": 0.5646,
+    "suficiente": false
+   },
+   {
+    "etiqueta": "cat_periodicidad_fraccionamiento_pago",
+    "codigo": "C03",
+    "pares": 37,
+    "comentarios": 37,
+    "soporte_negativa": 24,
+    "soporte_neutra": 8,
+    "soporte_positiva": 5,
+    "accuracy": 0.6216,
+    "macro_f1_clases_presentes": 0.3854,
+    "suficiente": true
+   },
+   {
+    "etiqueta": "cat_informacion_comunicacion",
+    "codigo": "C04",
+    "pares": 130,
+    "comentarios": 130,
+    "soporte_negativa": 92,
+    "soporte_neutra": 8,
+    "soporte_positiva": 30,
+    "accuracy": 0.8538,
+    "macro_f1_clases_presentes": 0.5585,
+    "suficiente": true
+   },
+   {
+    "etiqueta": "sub_informacion_comunicacion_avisos_estado",
+    "codigo": "C04.1",
+    "pares": 53,
+    "comentarios": 53,
+    "soporte_negativa": 36,
+    "soporte_neutra": 7,
+    "soporte_positiva": 10,
+    "accuracy": 0.8113,
+    "macro_f1_clases_presentes": 0.5455,
+    "suficiente": true
+   },
+   {
+    "etiqueta": "sub_informacion_comunicacion_requisitos",
+    "codigo": "C04.2",
+    "pares": 21,
+    "comentarios": 21,
+    "soporte_negativa": 18,
+    "soporte_neutra": 0,
+    "soporte_positiva": 3,
+    "accuracy": 0.8571,
+    "macro_f1_clases_presentes": 0.4616,
+    "suficiente": false
+   },
+   {
+    "etiqueta": "sub_informacion_comunicacion_detalle_pago",
+    "codigo": "C04.3",
+    "pares": 38,
+    "comentarios": 38,
+    "soporte_negativa": 35,
+    "soporte_neutra": 0,
+    "soporte_positiva": 3,
+    "accuracy": 0.9737,
+    "macro_f1_clases_presentes": 0.893,
+    "suficiente": false
+   },
+   {
+    "etiqueta": "cat_gestion_tramites_documentos",
+    "codigo": "C05",
+    "pares": 51,
+    "comentarios": 51,
+    "soporte_negativa": 35,
+    "soporte_neutra": 2,
+    "soporte_positiva": 14,
+    "accuracy": 0.8039,
+    "macro_f1_clases_presentes": 0.5027,
+    "suficiente": false
+   },
+   {
+    "etiqueta": "cat_calidad_de_atencion",
+    "codigo": "C06",
+    "pares": 111,
+    "comentarios": 111,
+    "soporte_negativa": 45,
+    "soporte_neutra": 1,
+    "soporte_positiva": 65,
+    "accuracy": 0.8739,
+    "macro_f1_clases_presentes": 0.5807,
+    "suficiente": false
+   },
+   {
+    "etiqueta": "sub_calidad_de_atencion_amabilidad_trato",
+    "codigo": "C06.1",
+    "pares": 33,
+    "comentarios": 33,
+    "soporte_negativa": 7,
+    "soporte_neutra": 0,
+    "soporte_positiva": 26,
+    "accuracy": 0.9394,
+    "macro_f1_clases_presentes": 0.8982,
+    "suficiente": true
+   },
+   {
+    "etiqueta": "sub_calidad_de_atencion_consultas_resolucion",
+    "codigo": "C06.2",
+    "pares": 42,
+    "comentarios": 42,
+    "soporte_negativa": 19,
+    "soporte_neutra": 1,
+    "soporte_positiva": 22,
+    "accuracy": 0.8571,
+    "macro_f1_clases_presentes": 0.5782,
+    "suficiente": false
+   },
+   {
+    "etiqueta": "sub_calidad_de_atencion_medica_reposo",
+    "codigo": "C06.3",
+    "pares": 29,
+    "comentarios": 29,
+    "soporte_negativa": 15,
+    "soporte_neutra": 0,
+    "soporte_positiva": 14,
+    "accuracy": 0.931,
+    "macro_f1_clases_presentes": 0.9309,
+    "suficiente": true
+   },
+   {
+    "etiqueta": "cat_canales_digitales",
+    "codigo": "C07",
+    "pares": 23,
+    "comentarios": 23,
+    "soporte_negativa": 17,
+    "soporte_neutra": 0,
+    "soporte_positiva": 6,
+    "accuracy": 0.8696,
+    "macro_f1_clases_presentes": 0.8392,
+    "suficiente": true
+   },
+   {
+    "etiqueta": "cat_medio_pago_cuenta_destino",
+    "codigo": "C08",
+    "pares": 33,
+    "comentarios": 33,
+    "soporte_negativa": 15,
+    "soporte_neutra": 7,
+    "soporte_positiva": 11,
+    "accuracy": 0.6667,
+    "macro_f1_clases_presentes": 0.4986,
+    "suficiente": true
+   },
+   {
+    "etiqueta": "cat_valoracion_general_servicio",
+    "codigo": "C10",
+    "pares": 28,
+    "comentarios": 28,
+    "soporte_negativa": 0,
+    "soporte_neutra": 3,
+    "soporte_positiva": 25,
+    "accuracy": 0.8571,
+    "macro_f1_clases_presentes": 0.4616,
+    "suficiente": false
+   }
+  ],
+  "Tulio T1": [
+   {
+    "etiqueta": "cat_tiempos_general",
+    "codigo": "C01",
+    "pares": 263,
+    "comentarios": 263,
+    "soporte_negativa": 68,
+    "soporte_neutra": 13,
+    "soporte_positiva": 182,
+    "accuracy": 0.9011,
+    "macro_f1_clases_presentes": 0.6095,
+    "suficiente": true
+   },
+   {
+    "etiqueta": "sub_tiempos_general_recepcion_tiempos_pago",
+    "codigo": "C01.1",
+    "pares": 165,
+    "comentarios": 165,
+    "soporte_negativa": 47,
+    "soporte_neutra": 10,
+    "soporte_positiva": 108,
+    "accuracy": 0.8727,
+    "macro_f1_clases_presentes": 0.5976,
+    "suficiente": true
+   },
+   {
+    "etiqueta": "sub_tiempos_general_tiempos_atencion",
+    "codigo": "C01.2",
+    "pares": 21,
+    "comentarios": 21,
+    "soporte_negativa": 9,
+    "soporte_neutra": 0,
+    "soporte_positiva": 12,
+    "accuracy": 1.0,
+    "macro_f1_clases_presentes": 1.0,
+    "suficiente": true
+   },
+   {
+    "etiqueta": "cat_monto_calculo_pago",
+    "codigo": "C02",
+    "pares": 53,
+    "comentarios": 53,
+    "soporte_negativa": 43,
+    "soporte_neutra": 1,
+    "soporte_positiva": 9,
+    "accuracy": 0.9811,
+    "macro_f1_clases_presentes": 0.6628,
+    "suficiente": false
+   },
+   {
+    "etiqueta": "cat_periodicidad_fraccionamiento_pago",
+    "codigo": "C03",
+    "pares": 37,
+    "comentarios": 37,
+    "soporte_negativa": 24,
+    "soporte_neutra": 8,
+    "soporte_positiva": 5,
+    "accuracy": 0.7027,
+    "macro_f1_clases_presentes": 0.6602,
+    "suficiente": true
+   },
+   {
+    "etiqueta": "cat_informacion_comunicacion",
+    "codigo": "C04",
+    "pares": 130,
+    "comentarios": 130,
+    "soporte_negativa": 92,
+    "soporte_neutra": 8,
+    "soporte_positiva": 30,
+    "accuracy": 0.9538,
+    "macro_f1_clases_presentes": 0.854,
+    "suficiente": true
+   },
+   {
+    "etiqueta": "sub_informacion_comunicacion_avisos_estado",
+    "codigo": "C04.1",
+    "pares": 53,
+    "comentarios": 53,
+    "soporte_negativa": 36,
+    "soporte_neutra": 7,
+    "soporte_positiva": 10,
+    "accuracy": 0.9057,
+    "macro_f1_clases_presentes": 0.8188,
+    "suficiente": true
+   },
+   {
+    "etiqueta": "sub_informacion_comunicacion_requisitos",
+    "codigo": "C04.2",
+    "pares": 21,
+    "comentarios": 21,
+    "soporte_negativa": 18,
+    "soporte_neutra": 0,
+    "soporte_positiva": 3,
+    "accuracy": 1.0,
+    "macro_f1_clases_presentes": 1.0,
+    "suficiente": false
+   },
+   {
+    "etiqueta": "sub_informacion_comunicacion_detalle_pago",
+    "codigo": "C04.3",
+    "pares": 38,
+    "comentarios": 38,
+    "soporte_negativa": 35,
+    "soporte_neutra": 0,
+    "soporte_positiva": 3,
+    "accuracy": 1.0,
+    "macro_f1_clases_presentes": 1.0,
+    "suficiente": false
+   },
+   {
+    "etiqueta": "cat_gestion_tramites_documentos",
+    "codigo": "C05",
+    "pares": 51,
+    "comentarios": 51,
+    "soporte_negativa": 35,
+    "soporte_neutra": 2,
+    "soporte_positiva": 14,
+    "accuracy": 0.9216,
+    "macro_f1_clases_presentes": 0.623,
+    "suficiente": false
+   },
+   {
+    "etiqueta": "cat_calidad_de_atencion",
+    "codigo": "C06",
+    "pares": 111,
+    "comentarios": 111,
+    "soporte_negativa": 45,
+    "soporte_neutra": 1,
+    "soporte_positiva": 65,
+    "accuracy": 0.9369,
+    "macro_f1_clases_presentes": 0.636,
+    "suficiente": false
+   },
+   {
+    "etiqueta": "sub_calidad_de_atencion_amabilidad_trato",
+    "codigo": "C06.1",
+    "pares": 33,
+    "comentarios": 33,
+    "soporte_negativa": 7,
+    "soporte_neutra": 0,
+    "soporte_positiva": 26,
+    "accuracy": 0.9697,
+    "macro_f1_clases_presentes": 0.9902,
+    "suficiente": true
+   },
+   {
+    "etiqueta": "sub_calidad_de_atencion_consultas_resolucion",
+    "codigo": "C06.2",
+    "pares": 42,
+    "comentarios": 42,
+    "soporte_negativa": 19,
+    "soporte_neutra": 1,
+    "soporte_positiva": 22,
+    "accuracy": 0.9286,
+    "macro_f1_clases_presentes": 0.6336,
+    "suficiente": false
+   },
+   {
+    "etiqueta": "sub_calidad_de_atencion_medica_reposo",
+    "codigo": "C06.3",
+    "pares": 29,
+    "comentarios": 29,
+    "soporte_negativa": 15,
+    "soporte_neutra": 0,
+    "soporte_positiva": 14,
+    "accuracy": 1.0,
+    "macro_f1_clases_presentes": 1.0,
+    "suficiente": true
+   },
+   {
+    "etiqueta": "cat_canales_digitales",
+    "codigo": "C07",
+    "pares": 23,
+    "comentarios": 23,
+    "soporte_negativa": 17,
+    "soporte_neutra": 0,
+    "soporte_positiva": 6,
+    "accuracy": 1.0,
+    "macro_f1_clases_presentes": 1.0,
+    "suficiente": true
+   },
+   {
+    "etiqueta": "cat_medio_pago_cuenta_destino",
+    "codigo": "C08",
+    "pares": 33,
+    "comentarios": 33,
+    "soporte_negativa": 15,
+    "soporte_neutra": 7,
+    "soporte_positiva": 11,
+    "accuracy": 0.7576,
+    "macro_f1_clases_presentes": 0.7033,
+    "suficiente": true
+   },
+   {
+    "etiqueta": "cat_valoracion_general_servicio",
+    "codigo": "C10",
+    "pares": 28,
+    "comentarios": 28,
+    "soporte_negativa": 0,
+    "soporte_neutra": 3,
+    "soporte_positiva": 25,
+    "accuracy": 0.8571,
+    "macro_f1_clases_presentes": 0.4706,
+    "suficiente": false
+   }
+  ]
+ },
+ "validation_frente_a_evaluacion": [
+  {
+   "modelo": "RL R1",
+   "conjunto": "validation",
+   "macro_f1": 0.5838,
+   "weighted_f1": 0.8228,
+   "accuracy": 0.8374,
+   "f1_neutra": 0.0345,
+   "recall_neutra": 0.0204
+  },
+  {
+   "modelo": "RL R1",
+   "conjunto": "test",
+   "macro_f1": 0.579,
+   "weighted_f1": 0.8216,
+   "accuracy": 0.8435,
+   "f1_neutra": 0.0,
+   "recall_neutra": 0.0
+  },
+  {
+   "modelo": "Tulio T1",
+   "conjunto": "validation",
+   "macro_f1": 0.7148,
+   "weighted_f1": 0.9013,
+   "accuracy": 0.9053,
+   "f1_neutra": 0.2857,
+   "recall_neutra": 0.2449
+  },
+  {
+   "modelo": "Tulio T1",
+   "conjunto": "test",
+   "macro_f1": 0.7291,
+   "weighted_f1": 0.9077,
+   "accuracy": 0.9142,
+   "f1_neutra": 0.303,
+   "recall_neutra": 0.2459
+  }
+ ],
+ "estabilidad_tulio_p2": {
+  "macro_f1": {
+   "valores": [
+    0.7148,
+    0.6873,
+    0.7104
+   ],
+   "media": 0.7042,
+   "de": 0.0148,
+   "rango": 0.0275
+  },
+  "weighted_f1": {
+   "valores": [
+    0.9013,
+    0.8963,
+    0.9012
+   ],
+   "media": 0.8996,
+   "de": 0.0029,
+   "rango": 0.005
+  },
+  "accuracy": {
+   "valores": [
+    0.9053,
+    0.8999,
+    0.9062
+   ],
+   "media": 0.9038,
+   "de": 0.0034,
+   "rango": 0.0063
+  },
+  "f1_neutra": {
+   "valores": [
+    0.2857,
+    0.2069,
+    0.2716
+   ],
+   "media": 0.2547,
+   "de": 0.042,
+   "rango": 0.0788
+  }
+ },
+ "sha256_predicciones": "08b5410144520b6ca89853f1c6af343752d602c28cd066cf67f5091a4ed764ff",
+ "sha256_bootstrap": "12313145dff0d24b90bd2b1d1f0a245e7662289f55da8d1a883707acfc8645b8",
+ "artefactos": {
+  "Tulio T1": {
+   "artefacto": "p2_tulio_polaridad_T1_s42_v01",
+   "sha256_archivos": {
+    "config.json": "6003fec7bbbc03faa7c94d81d6ffd5f201c24002f4043fff53e53886d4dd1fd0",
+    "model.safetensors": "46788b6040e2b788ee7beb074d18822d1b71ebc0758ddb60ce1b5a193b92b00b",
+    "special_tokens_map.json": "5aa43c2f985a25296d5a5ce621c2f77376ca8091a47993c492fd5460b895b140",
+    "tokenizer.json": "0a75e70d2d695f9492744b62cd62af1146bac4f235fdd5a92d6bbd74e2328932",
+    "tokenizer_config.json": "da90051f8523f328d02115345df697e4e56a2c23e9e25124d204d7fc705af4a3",
+    "vocab.txt": "b8f1c939e21273bd19cd885d0b6d7eb11244240ef81f62e30dcf84b4c970ce36"
+   }
+  },
+  "RL R1": {
+   "artefacto": "p2_rl_polaridad_r1_v01",
+   "sha256_pipeline": "5b34acf806b0229a3eda33b80282254fae6e739573f7c8181dfda9ba66d6abfa"
+  }
+ },
+ "versiones": {
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "scikit-learn": "1.7.2",
+  "joblib": "1.5.3",
+  "torch": "2.13.0+cu126",
+  "transformers": "4.57.6",
+  "tokenizers": "0.22.2",
+  "iterative-stratification": "0.1.9"
+ },
+ "gpu": {
+  "consultada": true,
+  "cuda": true,
+  "dispositivo": "NVIDIA GeForce RTX 4060 Ti",
+  "bf16": true
+ },
+ "git_commit_ejecucion": "5ddf5a7ee702f935ee5223a539663e522c490fb7",
+ "modelo_oficial": "Tulio T1 (semilla 42), fijado antes de test; los resultados no modifican la selección"
+}

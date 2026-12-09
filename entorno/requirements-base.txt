@@ -1,0 +1,25 @@
+# Núcleo: datos, ML clásico, visualización y notebooks.
+# Versiones fijadas a las ya probadas en esta máquina (entorno de referencia).
+
+# Datos y cálculo
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.15.3
+openpyxl==3.1.5
+joblib==1.5.3
+tqdm==4.67.3
+
+# Machine Learning clásico
+scikit-learn==1.7.2
+
+# Visualización
+matplotlib==3.10.8
+seaborn==0.13.2
+
+# Procesamiento de texto clásico
+nltk==3.9.4
+unidecode==1.4.0
+
+# Notebooks (kernel para VS Code)
+ipykernel==7.2.0
+ipywidgets==8.1.8

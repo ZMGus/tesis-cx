@@ -1,0 +1,90 @@
+{
+  "fase": "P5B",
+  "version": "v01",
+  "estado": "configuracion_aprobada_sin_resultados",
+  "entradas": {
+    "p4b_manifiesto": "resultados/p4b_inferencia_manifiesto_v01.json",
+    "p4b_manifiesto_sha256": "c4ca6e35b252c22452cd7c34887510e91414be11f2d45cbfe72eea501657a850",
+    "p4b_salidas_sha256": {
+      "largo": "7f709b02b0b8f99f278190967901585564b546c2275a89c2c191919fde7fe0ae",
+      "ancho": "38ff42091811a8eefca1a97f9fd576c4fc4418337a1e12cafabc30329860309a",
+      "cobertura": "d10ef3c1cdef7396404a2b8dbceceb92049931b079c293f28669cd7fce1e49ff",
+      "punt_pares": "c8856b549495230da46edf98446a472ad2ac310e7ca4e24c54f88d30fa9da5fa",
+      "punt_tema": "edcd4a24f63d8bd744ef3a9834bf04a76aeafd7c1b1c4f881e0978e5ccd86b73"
+    },
+    "metadatos": "datos/derivados/metadatos_respuesta_v01.csv",
+    "metadatos_sha256": "da59db5774230a776b12e2409515440a4e9c4d34cdbcea5c82016ab8b87e191a"
+  },
+  "lineas": {
+    "oportunidades_mejora": "negativa",
+    "fortalezas": "positiva"
+  },
+  "estratos": [
+    "encuesta",
+    "intencion"
+  ],
+  "intencion_pregunta": {
+    "Q2": "mejora",
+    "Q3": "mejora",
+    "QID4": "mejora",
+    "QID39": "mejora",
+    "Q4": "destacados",
+    "QID40": "destacados"
+  },
+  "niveles": {
+    "1": "categorias padre",
+    "2": "subcategorias + residual padre sin subcategoria + categorias sin subcategorias"
+  },
+  "sufijo_residual": "__sin_subcategoria",
+  "criterios_pareto": [
+    "n_objetivo",
+    "concentracion"
+  ],
+  "desempate": [
+    "n_dominados desc",
+    "orden taxonomia (tecnico)"
+  ],
+  "wilson_z": 1.959963984540054,
+  "soporte_minimo": {
+    "regla": "n_aspecto >= n_min(h), semiamplitud Wilson peor caso",
+    "principal": {
+      "h": 0.1,
+      "n_min": 93,
+      "columna": "soporte_suficiente"
+    },
+    "sensibilidad": {
+      "h": 0.15,
+      "n_min": 39,
+      "columna": "soporte_sensibilidad"
+    },
+    "unidades_sin_soporte": "visibles, marcadas como evidencia insuficiente",
+    "referencia": {
+      "0.05": 381,
+      "0.075": 167,
+      "0.1": 93,
+      "0.15": 39
+    }
+  },
+  "temporal": {
+    "encuesta": "Nueva",
+    "frecuencia": "Q",
+    "tolerancia_dias": 7,
+    "solo_periodos_completos": true
+  },
+  "suavizado": {
+    "implementado": false,
+    "estado": "decidido: no implementar por ahora (DEC-031)"
+  },
+  "puntuaciones_modelo_como_probabilidad": false,
+  "etiquetas_humanas_test": false,
+  "codigo_sha256": {
+    "src/cx_tesis/priorizacion.py": "701e6a8fb0d2ce830e966bc7456ac8085c5de00391d9729db0d828786820810d",
+    "tests/test_priorizacion.py": "fa012bb8efc85bded3065c764de9a73a7d81df0c99f455424c7267ca8fe17a39",
+    "docs/especificacion_priorizacion_p5b.md": "80db858e1101533be3f4ab13913bd6d40ed4f668966e3f1b028068e478735c55"
+  },
+  "frentes": {
+    "principal": "frente (solo unidades con soporte)",
+    "exploratorio": "frente_exploratorio (n_aspecto > 0)",
+    "nota_desempate": "el orden dentro de un frente es de presentacion; no demuestra mayor prioridad"
+  }
+}

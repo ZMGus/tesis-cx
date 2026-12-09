@@ -1,0 +1,550 @@
+{
+  "fase": "7A",
+  "titulo": "Manifiesto de evaluación final en test",
+  "version": "v01",
+  "etiquetas": [
+    "cat_tiempos_general",
+    "sub_tiempos_general_recepcion_tiempos_pago",
+    "sub_tiempos_general_tiempos_atencion",
+    "cat_monto_calculo_pago",
+    "cat_periodicidad_fraccionamiento_pago",
+    "cat_informacion_comunicacion",
+    "sub_informacion_comunicacion_avisos_estado",
+    "sub_informacion_comunicacion_requisitos",
+    "sub_informacion_comunicacion_detalle_pago",
+    "cat_gestion_tramites_documentos",
+    "cat_calidad_de_atencion",
+    "sub_calidad_de_atencion_amabilidad_trato",
+    "sub_calidad_de_atencion_consultas_resolucion",
+    "sub_calidad_de_atencion_medica_reposo",
+    "cat_canales_digitales",
+    "cat_medio_pago_cuenta_destino",
+    "cat_valoracion_general_servicio"
+  ],
+  "jerarquia": {
+    "sub_tiempos_general_recepcion_tiempos_pago": "cat_tiempos_general",
+    "sub_tiempos_general_tiempos_atencion": "cat_tiempos_general",
+    "sub_informacion_comunicacion_avisos_estado": "cat_informacion_comunicacion",
+    "sub_informacion_comunicacion_requisitos": "cat_informacion_comunicacion",
+    "sub_informacion_comunicacion_detalle_pago": "cat_informacion_comunicacion",
+    "sub_calidad_de_atencion_amabilidad_trato": "cat_calidad_de_atencion",
+    "sub_calidad_de_atencion_consultas_resolucion": "cat_calidad_de_atencion",
+    "sub_calidad_de_atencion_medica_reposo": "cat_calidad_de_atencion"
+  },
+  "orden_operaciones": [
+    "puntuar las 17 etiquetas",
+    "redondear a 6 decimales",
+    "binarizar: puntuación > umbral de la etiqueta (estricto)",
+    "corrección jerárquica: una subcategoría positiva activa su categoría",
+    "métricas"
+  ],
+  "preprocesamiento": {
+    "texto": "columna Comentario de la base v08.5, sin transformaciones previas",
+    "max_len_transformers": 56,
+    "truncation": true,
+    "padding": "dinámico por lote (tokenizer.pad)",
+    "batch_inferencia": 32,
+    "precision_transformers": "bf16 autocast; logits a fp32; sigmoide",
+    "redondeo_puntuaciones": 6,
+    "tfidf_base": {
+      "lowercase": true,
+      "strip_accents": "unicode",
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2,
+      "max_df": 0.95,
+      "sublinear_tf": true
+    },
+    "variantes_tfidf": {
+      "T0 (1,2) min_df=2": {},
+      "T2 (1,2) min_df=1": {
+        "min_df": 1
+      }
+    }
+  },
+  "particiones": {
+    "fuente": "E2 (DEC-005)",
+    "archivo_asignaciones": "particiones_v01.csv",
+    "sha256_asignaciones": "b826527854390ba64a082d9dd65eea603269df37de132c79124ff0aaeb013a6a",
+    "sha256_base_fuente": "59b5852b0ce9f06735587bb364a96637ea1081dd4d677ee2abfe7480afc6566e",
+    "tamanos": {
+      "train": 2625,
+      "val": 510,
+      "test": 514
+    },
+    "semilla": 42
+  },
+  "modelos": {
+    "Tulio E4": {
+      "tipo": "transformer",
+      "carpeta": "fase5a_tulio_finetuning_v01",
+      "fuente": "Fase 5A (DEC-019)",
+      "modelo_base": "dccuchile/tulio-chilean-spanish-bert",
+      "revision_base": "f3d2aba7f1bd3b3c36db5b5e61166954b39603b9",
+      "max_len": 56,
+      "config_entrenamiento": {
+        "batch_fisico": 4,
+        "acumulacion_gradiente": 4,
+        "batch_efectivo": 16,
+        "weight_decay": 0.01,
+        "proporcion_warmup": 0.1,
+        "max_grad_norm": 1.0,
+        "batch_inferencia": 32,
+        "optimizador": "AdamW",
+        "planificador": "lineal con warmup",
+        "precision": "bf16 autocast",
+        "pos_weight": "clip(sqrt(N_neg/N_pos), 1, 5) por etiqueta, calculado en train",
+        "seleccion_epoca": "ninguna (época final)",
+        "epocas": 6,
+        "learning_rate": 3e-05
+      },
+      "semilla": 42,
+      "pos_weight": {
+        "cat_tiempos_general": 1.0,
+        "sub_tiempos_general_recepcion_tiempos_pago": 1.547857,
+        "sub_tiempos_general_tiempos_atencion": 5.0,
+        "cat_monto_calculo_pago": 3.10978,
+        "cat_periodicidad_fraccionamiento_pago": 3.800155,
+        "cat_informacion_comunicacion": 1.82529,
+        "sub_informacion_comunicacion_avisos_estado": 3.116775,
+        "sub_informacion_comunicacion_requisitos": 5.0,
+        "sub_informacion_comunicacion_detalle_pago": 3.70772,
+        "cat_gestion_tramites_documentos": 3.15238,
+        "cat_calidad_de_atencion": 2.0,
+        "sub_calidad_de_atencion_amabilidad_trato": 3.978307,
+        "sub_calidad_de_atencion_consultas_resolucion": 3.520349,
+        "sub_calidad_de_atencion_medica_reposo": 4.328607,
+        "cat_canales_digitales": 4.898979,
+        "cat_medio_pago_cuenta_destino": 4.005678,
+        "cat_valoracion_general_servicio": 4.091025
+      },
+      "escala": "probabilidad (sigmoide)",
+      "umbrales": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "sha256_archivos": {
+        "config.json": "35cb556b76c7fcaa091c0b329e764ff2a2c1745de66b44f88e91e1ffc6dff507",
+        "metadatos_fase5a.json": "beffefd2408abed28e6eb49b7a12b49e3241c3ab53b323cc0838c4499f48ffb6",
+        "model.safetensors": "305e47e326f2856063c89ac93801c310630b3f85554d30f2c4593663af2ad0b1",
+        "special_tokens_map.json": "5aa43c2f985a25296d5a5ce621c2f77376ca8091a47993c492fd5460b895b140",
+        "tokenizer.json": "e1091ebf4e6f16aeed02a6391b8b84648b8b81236dd49fecf019e41b5e36431e",
+        "tokenizer_config.json": "da90051f8523f328d02115345df697e4e56a2c23e9e25124d204d7fc705af4a3",
+        "vocab.txt": "b8f1c939e21273bd19cd885d0b6d7eb11244240ef81f62e30dcf84b4c970ce36"
+      },
+      "val_oficial": {
+        "micro_f1": 0.8468,
+        "macro_f1": 0.8174,
+        "micro_precision": 0.8276,
+        "micro_recall": 0.8668,
+        "macro_precision": 0.7992,
+        "macro_recall": 0.8401,
+        "samples_f1": 0.831,
+        "hamming_loss": 0.0405,
+        "exact_match": 0.6353,
+        "ap_macro": 0.8686
+      },
+      "archivo_puntuaciones_val": "datos/derivados/puntuaciones_val_fase7a_tulio_e4_v01.csv",
+      "sha256_puntuaciones_val": "e5656d81fdfe2dc7d8190f6132585063b85fe6c5ad16cfffbe870f622cde8e2b"
+    },
+    "BETO E4": {
+      "tipo": "transformer",
+      "carpeta": "fase5b_beto_finetuning_v01",
+      "fuente": "Fase 5B (DEC-020)",
+      "modelo_base": "dccuchile/bert-base-spanish-wwm-cased",
+      "revision_base": "c4d86612f51b4f46759c8390d1798c2febe71b93",
+      "max_len": 56,
+      "config_entrenamiento": {
+        "batch_fisico": 4,
+        "acumulacion_gradiente": 4,
+        "batch_efectivo": 16,
+        "weight_decay": 0.01,
+        "proporcion_warmup": 0.1,
+        "max_grad_norm": 1.0,
+        "batch_inferencia": 32,
+        "optimizador": "AdamW",
+        "planificador": "lineal con warmup",
+        "precision": "bf16 autocast",
+        "pos_weight": "clip(sqrt(N_neg/N_pos), 1, 5) por etiqueta, calculado en train",
+        "seleccion_epoca": "ninguna (época final)",
+        "epocas": 6,
+        "learning_rate": 3e-05
+      },
+      "semilla": 42,
+      "pos_weight": {
+        "cat_tiempos_general": 1.0,
+        "sub_tiempos_general_recepcion_tiempos_pago": 1.547857,
+        "sub_tiempos_general_tiempos_atencion": 5.0,
+        "cat_monto_calculo_pago": 3.10978,
+        "cat_periodicidad_fraccionamiento_pago": 3.800155,
+        "cat_informacion_comunicacion": 1.82529,
+        "sub_informacion_comunicacion_avisos_estado": 3.116775,
+        "sub_informacion_comunicacion_requisitos": 5.0,
+        "sub_informacion_comunicacion_detalle_pago": 3.70772,
+        "cat_gestion_tramites_documentos": 3.15238,
+        "cat_calidad_de_atencion": 2.0,
+        "sub_calidad_de_atencion_amabilidad_trato": 3.978307,
+        "sub_calidad_de_atencion_consultas_resolucion": 3.520349,
+        "sub_calidad_de_atencion_medica_reposo": 4.328607,
+        "cat_canales_digitales": 4.898979,
+        "cat_medio_pago_cuenta_destino": 4.005678,
+        "cat_valoracion_general_servicio": 4.091025
+      },
+      "escala": "probabilidad (sigmoide)",
+      "umbrales": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "sha256_archivos": {
+        "config.json": "35cb556b76c7fcaa091c0b329e764ff2a2c1745de66b44f88e91e1ffc6dff507",
+        "metadatos_fase5b.json": "48baaaf2038483b5970dffa1176ed8104bfb862b190f5c112ffa5e852f003ca4",
+        "model.safetensors": "32ffd3188e22ffffd8a878761cd3ba1cf4eb165fdaf4cab5773d8069815f4ed8",
+        "special_tokens_map.json": "5aa43c2f985a25296d5a5ce621c2f77376ca8091a47993c492fd5460b895b140",
+        "tokenizer.json": "e1091ebf4e6f16aeed02a6391b8b84648b8b81236dd49fecf019e41b5e36431e",
+        "tokenizer_config.json": "92ac3907ac39a7060fb421e6c2bd90b84e077e8391b5d881a14ab9e6b26c1673",
+        "vocab.txt": "b8f1c939e21273bd19cd885d0b6d7eb11244240ef81f62e30dcf84b4c970ce36"
+      },
+      "val_oficial": {
+        "micro_f1": 0.8259,
+        "macro_f1": 0.7782,
+        "micro_precision": 0.8208,
+        "micro_recall": 0.8311,
+        "macro_precision": 0.7774,
+        "macro_recall": 0.7823,
+        "samples_f1": 0.8104,
+        "hamming_loss": 0.0452,
+        "exact_match": 0.6098,
+        "ap_macro": 0.8477
+      },
+      "archivo_puntuaciones_val": "datos/derivados/puntuaciones_val_fase7a_beto_e4_v01.csv",
+      "sha256_puntuaciones_val": "99b85fac88bb10a4ce5610583515cb0430c9d2a148312a8dd75b02000434544e"
+    },
+    "SVM 3B": {
+      "tipo": "clásico",
+      "carpeta": "fase7a_svm_3b_v01",
+      "fuente": "Fase 3B (DEC-017)",
+      "estimador": "LinearSVC",
+      "parametros": {
+        "C": 3.0,
+        "loss": "squared_hinge",
+        "class_weight": "balanced",
+        "dual": "auto",
+        "max_iter": 10000,
+        "random_state": 42
+      },
+      "tfidf": {
+        "lowercase": true,
+        "strip_accents": "unicode",
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 1,
+        "max_df": 0.95,
+        "sublinear_tf": true
+      },
+      "variante_tfidf": "T2 (1,2) min_df=1",
+      "entrenado_con": "train (2 625); sin validation",
+      "escala": "decision_function",
+      "umbrales": [
+        -0.2,
+        -0.2,
+        -0.2,
+        -0.2,
+        -0.2,
+        0.1,
+        -0.2,
+        -0.2,
+        -0.2,
+        -0.2,
+        -0.2,
+        -0.2,
+        -0.2,
+        -0.4,
+        -0.3,
+        -0.2,
+        0.1
+      ],
+      "sha256_archivos": {
+        "pipeline.joblib": "30728833ff828262995b68bd54dea9af682a2560e3cdf5038e18431de7f0c2e8",
+        "metadatos.json": "21861402291fc0dadbd9e2645bf4f26bb0cf12b7c188168692df2494f615f1e8"
+      },
+      "val_oficial": {
+        "micro_f1": 0.7082,
+        "macro_f1": 0.6744,
+        "micro_precision": 0.6509,
+        "micro_recall": 0.7766,
+        "macro_precision": 0.6681,
+        "macro_recall": 0.7022,
+        "samples_f1": 0.6684,
+        "hamming_loss": 0.0826,
+        "exact_match": 0.3647,
+        "ap_macro": 0.7429
+      },
+      "archivo_puntuaciones_val": "datos/derivados/puntuaciones_val_fase7a_svm_3b_v01.csv",
+      "sha256_puntuaciones_val": "8b9eeb88954334e18fb66f64511a9e73767686904d9117ea091dd08ebbdd21c1"
+    },
+    "RL 3A": {
+      "tipo": "clásico",
+      "carpeta": "fase7a_rl_3a_v01",
+      "fuente": "Fase 3A (DEC-016); elegida por el responsable (DEC-021)",
+      "estimador": "LogisticRegression",
+      "parametros": {
+        "C": 16.0,
+        "class_weight": "balanced",
+        "solver": "liblinear",
+        "max_iter": 1000,
+        "random_state": 42
+      },
+      "tfidf": {
+        "lowercase": true,
+        "strip_accents": "unicode",
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_df": 0.95,
+        "sublinear_tf": true
+      },
+      "variante_tfidf": "T0 (1,2) min_df=2",
+      "entrenado_con": "train (2 625); sin validation",
+      "escala": "predict_proba",
+      "umbrales": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "sha256_archivos": {
+        "pipeline.joblib": "d5bc3228ed2d07b543f4a282dac8944f891598d8915c43388a1ace2bcea5e69f",
+        "metadatos.json": "a2f8784225026fee78745bbfb3a116422c1b336ddaab4cd40141db39d79e428b"
+      },
+      "val_oficial": {
+        "micro_f1": 0.7003,
+        "macro_f1": 0.671,
+        "micro_precision": 0.6831,
+        "micro_recall": 0.7185,
+        "macro_precision": 0.6806,
+        "macro_recall": 0.6678,
+        "samples_f1": 0.6658,
+        "hamming_loss": 0.0794,
+        "exact_match": 0.3843,
+        "ap_macro": 0.7332
+      },
+      "archivo_puntuaciones_val": "datos/derivados/puntuaciones_val_fase7a_rl_3a_v01.csv",
+      "sha256_puntuaciones_val": "21636c3d6e981848231bc32eb28fcf5acf0ed28612cbb0b6e6b9d4ac349e1c81"
+    },
+    "NB 3B": {
+      "tipo": "clásico",
+      "carpeta": "fase7a_nb_3b_v01",
+      "fuente": "Fase 3B (DEC-017)",
+      "estimador": "MultinomialNB",
+      "parametros": {
+        "alpha": 0.1,
+        "fit_prior": true
+      },
+      "tfidf": {
+        "lowercase": true,
+        "strip_accents": "unicode",
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_df": 0.95,
+        "sublinear_tf": true
+      },
+      "variante_tfidf": "T0 (1,2) min_df=2",
+      "entrenado_con": "train (2 625); sin validation",
+      "escala": "predict_proba",
+      "umbrales": [
+        0.6,
+        0.35,
+        0.1,
+        0.25,
+        0.15,
+        0.35,
+        0.15,
+        0.15,
+        0.15,
+        0.25,
+        0.35,
+        0.15,
+        0.15,
+        0.15,
+        0.1,
+        0.25,
+        0.15
+      ],
+      "sha256_archivos": {
+        "pipeline.joblib": "4589d9587e10cea4c42663e936af16a40e8122f628f32a7c56dba1cbf6c780c3",
+        "metadatos.json": "fb74105a93fb3b353e20b4681845ba869282d645a5aa22a0d68cd51025c1ed45"
+      },
+      "val_oficial": {
+        "micro_f1": 0.6621,
+        "macro_f1": 0.6165,
+        "micro_precision": 0.6357,
+        "micro_recall": 0.6908,
+        "macro_precision": 0.6182,
+        "macro_recall": 0.632,
+        "samples_f1": 0.6396,
+        "hamming_loss": 0.091,
+        "exact_match": 0.3235,
+        "ap_macro": 0.6668
+      },
+      "archivo_puntuaciones_val": "datos/derivados/puntuaciones_val_fase7a_nb_3b_v01.csv",
+      "sha256_puntuaciones_val": "19489dfefec593e06403ea192761bfdde08dbb60569bb607a3ae9cf9e30589cf"
+    }
+  },
+  "modelo_oficial": "Tulio E4",
+  "sha256_candidatos_fase6": "978e8d493fb9b37d287ae874efaaec200276291c07e6fcea476903aa2b94cee9",
+  "protocolo_test": {
+    "particion": "test de E2 (514 registros); sin otros registros",
+    "evaluaciones": "una única evaluación; solo se permite una reejecución idéntica para verificar reproducibilidad",
+    "control_previo": "los 5 modelos deben reproducir exactamente sus puntuaciones de validation congeladas antes de cargar test",
+    "metricas_globales": [
+      "micro_f1",
+      "macro_f1",
+      "micro_precision",
+      "micro_recall",
+      "macro_precision",
+      "macro_recall",
+      "samples_f1",
+      "hamming_loss",
+      "exact_match",
+      "ap_macro"
+    ],
+    "metricas_por_etiqueta": [
+      "precision",
+      "recall",
+      "f1",
+      "soporte",
+      "predichos",
+      "ap"
+    ],
+    "ap": "average_precision_score por etiqueta sobre la puntuación jerárquica (máx. de la categoría y sus subcategorías); probabilidades (Tulio, BETO, RL, NB) y decision_function (SVM); macro = media de 17",
+    "criterio_principal": "macro_f1",
+    "orden_tabla": "macro_f1 descendente",
+    "comparacion_val_test": [
+      "micro_f1",
+      "macro_f1",
+      "hamming_loss"
+    ],
+    "umbral_etiqueta_dificil_f1": 0.7,
+    "mejor_por_etiqueta": "mayor F1; empates listados",
+    "analisis_errores": [
+      "TP/FP/FN por etiqueta (Tulio E4) y errores por etiqueta de cada modelo",
+      "distribución de etiquetas erróneas por comentario",
+      "efecto de la corrección jerárquica (violaciones crudas, celdas activadas, ΔMicro/ΔMacro)"
+    ],
+    "bootstrap": {
+      "replicas": 2000,
+      "semilla": 2027,
+      "unidad": "grupos de textos normalizados de test (asignar_grupos), remuestreo con reemplazo",
+      "emparejado": "mismos pesos para los 5 modelos en cada réplica",
+      "intervalo": "percentil 2,5-97,5",
+      "zero_division": 0
+    },
+    "ic_por_modelo": [
+      "micro_f1",
+      "macro_f1"
+    ],
+    "comparaciones": [
+      [
+        "Tulio E4",
+        "BETO E4"
+      ],
+      [
+        "Tulio E4",
+        "SVM 3B"
+      ]
+    ],
+    "metricas_comparacion": [
+      "macro_f1",
+      "micro_f1"
+    ],
+    "regla_comparacion": "se afirma una diferencia solo si el IC 95 % de Δ excluye 0; en otro caso, no concluyente; 4 contrastes predefinidos sin corrección por multiplicidad",
+    "interpretacion": "los IC miden incertidumbre de muestreo de test para los checkpoints congelados; no incluyen la variabilidad entre entrenamientos (Fase 6)",
+    "modelo_oficial": "Tulio E4; no cambia según los resultados de test",
+    "prohibido": [
+      "elegir o modificar modelos, umbrales, semillas, épocas o hiperparámetros con test",
+      "añadir comparaciones o métricas tras ver test",
+      "reentrenar con train + validation",
+      "repetir la evaluación para buscar mejoras"
+    ]
+  },
+  "codigo": {
+    "notebook_evaluacion": "notebooks/18_evaluacion_final_test_v01.ipynb",
+    "n_celdas_codigo_evaluacion": 20,
+    "sha256_celdas_codigo_evaluacion": "2c5e8ece1e6663809c0be93237243f9eb59542be15996a676d92557c933d4d89",
+    "sha256_src": {
+      "src/cx_tesis/__init__.py": "cf55e701293bb7ae183ea5b98cc206cae3b8cf5d21927a51694ee49f05a27c51",
+      "src/cx_tesis/modelado.py": "bc2442b23d1c719ee126cf087b503a0a25437da51e93fa526866bd1bf3ac8c51",
+      "src/cx_tesis/particiones.py": "25c3b45beb69c9ec0083a46902239b61b61b6e84fb8988ae8e10f97d32f974f8",
+      "src/cx_tesis/preparacion.py": "de963292a1a271da7674180e93f0dd96c4c80b55c788ff6c45d9411456819958",
+      "src/cx_tesis/procedencia.py": "561e85900aaec37b4f8efc354b44328418924ad8adf057c1262400caf334ec63",
+      "src/cx_tesis/rutas.py": "bba389edae439086f9939ebe19cfc6b671de98bb5c4095726947f937ed131b25"
+    },
+    "notebook_congelacion": "notebooks/18a_congelacion_previa_test_v01.ipynb",
+    "commit_base": "ec6836fc0fcb1dbc1e3d4f8717922887b96c5dcd"
+  },
+  "versiones": {
+    "python": "3.12.15",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "joblib": "1.5.3",
+    "torch": "2.13.0+cu126",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "gpu": "NVIDIA GeForce RTX 4060 Ti",
+    "bf16": true
+  },
+  "sha256_contenido": "39b847546f3b29d42395c6d178e417861c5c9c2984779b9d2e171d1ed0387972"
+}

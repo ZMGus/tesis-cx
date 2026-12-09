@@ -1,0 +1,265 @@
+{
+ "fase": "P4B",
+ "id_ejecucion": "P4B_v01",
+ "naturaleza": "predicciones operativas; no es evaluación",
+ "controles": {
+  "comentarios_procesados": true,
+  "pares_sin_duplicados": true,
+  "pares_igual_activas": true,
+  "jerarquia": true,
+  "polaridad_valida": true,
+  "sin_polaridad_en_inactivas": true,
+  "orden_preservado": true,
+  "largo_ancho_coinciden": true,
+  "identificadores_preservados": true,
+  "puntuaciones_finitas": true
+ },
+ "resumen": {
+  "comentarios": 14167,
+  "con_aspectos": 13557,
+  "sin_aspectos": 610,
+  "pares": 24575,
+  "aspectos_por_comentario": {
+   "0": 610,
+   "1": 6656,
+   "2": 4598,
+   "3": 1148,
+   "4": 764,
+   "5": 237,
+   "6": 91,
+   "7": 33,
+   "8": 21,
+   "9": 1,
+   "10": 6,
+   "12": 2
+  },
+  "media_aspectos": 1.735,
+  "polaridad_pares": {
+   "negativa": 8112,
+   "neutra": 994,
+   "positiva": 15469
+  },
+  "polaridad_pares_pct": {
+   "negativa": 33.01,
+   "neutra": 4.04,
+   "positiva": 62.95
+  }
+ },
+ "frecuencias_por_etiqueta": [
+  {
+   "etiqueta": "cat_tiempos_general",
+   "codigo": "C01",
+   "nivel": "categoria",
+   "comentarios": 8795,
+   "pct_comentarios": 62.08,
+   "negativa": 1418,
+   "neutra": 218,
+   "positiva": 7159
+  },
+  {
+   "etiqueta": "sub_tiempos_general_recepcion_tiempos_pago",
+   "codigo": "C01.1",
+   "nivel": "subcategoria",
+   "comentarios": 4625,
+   "pct_comentarios": 32.65,
+   "negativa": 1182,
+   "neutra": 158,
+   "positiva": 3285
+  },
+  {
+   "etiqueta": "sub_tiempos_general_tiempos_atencion",
+   "codigo": "C01.2",
+   "nivel": "subcategoria",
+   "comentarios": 254,
+   "pct_comentarios": 1.79,
+   "negativa": 104,
+   "neutra": 6,
+   "positiva": 144
+  },
+  {
+   "etiqueta": "cat_monto_calculo_pago",
+   "codigo": "C02",
+   "nivel": "categoria",
+   "comentarios": 1219,
+   "pct_comentarios": 8.6,
+   "negativa": 980,
+   "neutra": 9,
+   "positiva": 230
+  },
+  {
+   "etiqueta": "cat_periodicidad_fraccionamiento_pago",
+   "codigo": "C03",
+   "nivel": "categoria",
+   "comentarios": 542,
+   "pct_comentarios": 3.83,
+   "negativa": 323,
+   "neutra": 70,
+   "positiva": 149
+  },
+  {
+   "etiqueta": "cat_informacion_comunicacion",
+   "codigo": "C04",
+   "nivel": "categoria",
+   "comentarios": 2369,
+   "pct_comentarios": 16.72,
+   "negativa": 1340,
+   "neutra": 211,
+   "positiva": 818
+  },
+  {
+   "etiqueta": "sub_informacion_comunicacion_avisos_estado",
+   "codigo": "C04.1",
+   "nivel": "subcategoria",
+   "comentarios": 1199,
+   "pct_comentarios": 8.46,
+   "negativa": 573,
+   "neutra": 172,
+   "positiva": 454
+  },
+  {
+   "etiqueta": "sub_informacion_comunicacion_requisitos",
+   "codigo": "C04.2",
+   "nivel": "subcategoria",
+   "comentarios": 207,
+   "pct_comentarios": 1.46,
+   "negativa": 181,
+   "neutra": 0,
+   "positiva": 26
+  },
+  {
+   "etiqueta": "sub_informacion_comunicacion_detalle_pago",
+   "codigo": "C04.3",
+   "nivel": "subcategoria",
+   "comentarios": 643,
+   "pct_comentarios": 4.54,
+   "negativa": 573,
+   "neutra": 24,
+   "positiva": 46
+  },
+  {
+   "etiqueta": "cat_gestion_tramites_documentos",
+   "codigo": "C05",
+   "nivel": "categoria",
+   "comentarios": 694,
+   "pct_comentarios": 4.9,
+   "negativa": 464,
+   "neutra": 16,
+   "positiva": 214
+  },
+  {
+   "etiqueta": "cat_calidad_de_atencion",
+   "codigo": "C06",
+   "nivel": "categoria",
+   "comentarios": 1309,
+   "pct_comentarios": 9.24,
+   "negativa": 322,
+   "neutra": 26,
+   "positiva": 961
+  },
+  {
+   "etiqueta": "sub_calidad_de_atencion_amabilidad_trato",
+   "codigo": "C06.1",
+   "nivel": "subcategoria",
+   "comentarios": 326,
+   "pct_comentarios": 2.3,
+   "negativa": 42,
+   "neutra": 5,
+   "positiva": 279
+  },
+  {
+   "etiqueta": "sub_calidad_de_atencion_consultas_resolucion",
+   "codigo": "C06.2",
+   "nivel": "subcategoria",
+   "comentarios": 377,
+   "pct_comentarios": 2.66,
+   "negativa": 162,
+   "neutra": 9,
+   "positiva": 206
+  },
+  {
+   "etiqueta": "sub_calidad_de_atencion_medica_reposo",
+   "codigo": "C06.3",
+   "nivel": "subcategoria",
+   "comentarios": 263,
+   "pct_comentarios": 1.86,
+   "negativa": 129,
+   "neutra": 10,
+   "positiva": 124
+  },
+  {
+   "etiqueta": "cat_canales_digitales",
+   "codigo": "C07",
+   "nivel": "categoria",
+   "comentarios": 173,
+   "pct_comentarios": 1.22,
+   "negativa": 111,
+   "neutra": 4,
+   "positiva": 58
+  },
+  {
+   "etiqueta": "cat_medio_pago_cuenta_destino",
+   "codigo": "C08",
+   "nivel": "categoria",
+   "comentarios": 390,
+   "pct_comentarios": 2.75,
+   "negativa": 147,
+   "neutra": 52,
+   "positiva": 191
+  },
+  {
+   "etiqueta": "cat_valoracion_general_servicio",
+   "codigo": "C10",
+   "nivel": "categoria",
+   "comentarios": 1190,
+   "pct_comentarios": 8.4,
+   "negativa": 61,
+   "neutra": 4,
+   "positiva": 1125
+  }
+ ],
+ "por_procedencia": [
+  {
+   "particion_origen": "no_supervisado",
+   "comentarios": 10518,
+   "sin_aspectos": 476,
+   "pares": 16549,
+   "negativa": 4465,
+   "neutra": 666,
+   "positiva": 11418
+  },
+  {
+   "particion_origen": "test",
+   "comentarios": 514,
+   "sin_aspectos": 14,
+   "pares": 1181,
+   "negativa": 562,
+   "neutra": 42,
+   "positiva": 577
+  },
+  {
+   "particion_origen": "train",
+   "comentarios": 2625,
+   "sin_aspectos": 103,
+   "pares": 5673,
+   "negativa": 2538,
+   "neutra": 237,
+   "positiva": 2898
+  },
+  {
+   "particion_origen": "val",
+   "comentarios": 510,
+   "sin_aspectos": 17,
+   "pares": 1172,
+   "negativa": 547,
+   "neutra": 49,
+   "positiva": 576
+  }
+ ],
+ "advertencias": [
+  "frecuencias de predicciones, no métricas de desempeño",
+  "padre e hijas no deben sumarse (la jerarquía incluye a los hijos en el padre)",
+  "la clase neutra tiene bajo recall (P3B 0,25): su proporción predicha está probablemente infraestimada",
+  "puntuaciones no calibradas, en archivos técnicos separados",
+  "predicciones individuales no invariantes a la composición de lotes (P4A); la ejecución completa es reproducible con el mismo orden y lote"
+ ]
+}

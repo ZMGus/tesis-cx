@@ -1,0 +1,322 @@
+{
+ "fase": "P5C",
+ "version": "v01",
+ "commit_p5b": "791414cff87447f86c539ec2f3c31ca6f0129fce",
+ "naturaleza": "indicadores descriptivos de predicciones; sin rankings",
+ "entradas_sha256": {
+  "largo": "7f709b02b0b8f99f278190967901585564b546c2275a89c2c191919fde7fe0ae",
+  "cobertura": "d10ef3c1cdef7396404a2b8dbceceb92049931b079c293f28669cd7fce1e49ff",
+  "metadatos": "da59db5774230a776b12e2409515440a4e9c4d34cdbcea5c82016ab8b87e191a"
+ },
+ "soporte": {
+  "h010_n_min": 93,
+  "h015_n_min": 39
+ },
+ "estratos": [
+  {
+   "encuesta": "Antigua",
+   "intencion": "destacados",
+   "comentarios": 5538,
+   "sin_aspectos": 181
+  },
+  {
+   "encuesta": "Antigua",
+   "intencion": "mejora",
+   "comentarios": 2309,
+   "sin_aspectos": 139
+  },
+  {
+   "encuesta": "Nueva",
+   "intencion": "destacados",
+   "comentarios": 3694,
+   "sin_aspectos": 154
+  },
+  {
+   "encuesta": "Nueva",
+   "intencion": "mejora",
+   "comentarios": 2626,
+   "sin_aspectos": 136
+  }
+ ],
+ "pares": {
+  "nivel_1": 16681,
+  "nivel_2": 17104
+ },
+ "soporte_por_nivel_estrato": [
+  {
+   "nivel": 1,
+   "encuesta": "Antigua",
+   "intencion": "destacados",
+   "unidades": 9,
+   "con_comentarios": 9,
+   "soporte_h010": 8,
+   "soporte_h015": 9
+  },
+  {
+   "nivel": 1,
+   "encuesta": "Antigua",
+   "intencion": "mejora",
+   "unidades": 9,
+   "con_comentarios": 9,
+   "soporte_h010": 7,
+   "soporte_h015": 9
+  },
+  {
+   "nivel": 1,
+   "encuesta": "Nueva",
+   "intencion": "destacados",
+   "unidades": 9,
+   "con_comentarios": 9,
+   "soporte_h010": 5,
+   "soporte_h015": 9
+  },
+  {
+   "nivel": 1,
+   "encuesta": "Nueva",
+   "intencion": "mejora",
+   "unidades": 9,
+   "con_comentarios": 9,
+   "soporte_h010": 7,
+   "soporte_h015": 9
+  },
+  {
+   "nivel": 2,
+   "encuesta": "Antigua",
+   "intencion": "destacados",
+   "unidades": 17,
+   "con_comentarios": 17,
+   "soporte_h010": 13,
+   "soporte_h015": 16
+  },
+  {
+   "nivel": 2,
+   "encuesta": "Antigua",
+   "intencion": "mejora",
+   "unidades": 17,
+   "con_comentarios": 17,
+   "soporte_h010": 9,
+   "soporte_h015": 15
+  },
+  {
+   "nivel": 2,
+   "encuesta": "Nueva",
+   "intencion": "destacados",
+   "unidades": 17,
+   "con_comentarios": 17,
+   "soporte_h010": 7,
+   "soporte_h015": 16
+  },
+  {
+   "nivel": 2,
+   "encuesta": "Nueva",
+   "intencion": "mejora",
+   "unidades": 17,
+   "con_comentarios": 17,
+   "soporte_h010": 9,
+   "soporte_h015": 17
+  }
+ ],
+ "polaridad_nivel1_por_estrato": [
+  {
+   "encuesta": "Antigua",
+   "intencion": "destacados",
+   "negativa": 473,
+   "neutra": 179,
+   "positiva": 5761
+  },
+  {
+   "encuesta": "Antigua",
+   "intencion": "mejora",
+   "negativa": 2668,
+   "neutra": 131,
+   "positiva": 183
+  },
+  {
+   "encuesta": "Nueva",
+   "intencion": "destacados",
+   "negativa": 222,
+   "neutra": 123,
+   "positiva": 3758
+  },
+  {
+   "encuesta": "Nueva",
+   "intencion": "mejora",
+   "negativa": 1803,
+   "neutra": 177,
+   "positiva": 1203
+  }
+ ],
+ "temporal": {
+  "encuesta": "Nueva",
+  "periodos_completos": [
+   "2025Q2",
+   "2025Q3",
+   "2025Q4",
+   "2026Q1",
+   "2026Q2",
+   "2026Q3"
+  ],
+  "disponibilidad": [
+   {
+    "encuesta": "Antigua",
+    "periodo": "2023Q1",
+    "comentarios": 109,
+    "completo": false
+   },
+   {
+    "encuesta": "Antigua",
+    "periodo": "2023Q2",
+    "comentarios": 108,
+    "completo": true
+   },
+   {
+    "encuesta": "Antigua",
+    "periodo": "2023Q3",
+    "comentarios": 232,
+    "completo": true
+   },
+   {
+    "encuesta": "Antigua",
+    "periodo": "2023Q4",
+    "comentarios": 201,
+    "completo": true
+   },
+   {
+    "encuesta": "Antigua",
+    "periodo": "2024Q2",
+    "comentarios": 441,
+    "completo": true
+   },
+   {
+    "encuesta": "Antigua",
+    "periodo": "2024Q3",
+    "comentarios": 2211,
+    "completo": true
+   },
+   {
+    "encuesta": "Antigua",
+    "periodo": "2024Q4",
+    "comentarios": 2432,
+    "completo": true
+   },
+   {
+    "encuesta": "Antigua",
+    "periodo": "2025Q1",
+    "comentarios": 2107,
+    "completo": true
+   },
+   {
+    "encuesta": "Antigua",
+    "periodo": "2025Q2",
+    "comentarios": 6,
+    "completo": false
+   },
+   {
+    "encuesta": "Nueva",
+    "periodo": "2025Q2",
+    "comentarios": 1546,
+    "completo": true
+   },
+   {
+    "encuesta": "Nueva",
+    "periodo": "2025Q3",
+    "comentarios": 958,
+    "completo": true
+   },
+   {
+    "encuesta": "Nueva",
+    "periodo": "2025Q4",
+    "comentarios": 1024,
+    "completo": true
+   },
+   {
+    "encuesta": "Nueva",
+    "periodo": "2026Q1",
+    "comentarios": 915,
+    "completo": true
+   },
+   {
+    "encuesta": "Nueva",
+    "periodo": "2026Q2",
+    "comentarios": 951,
+    "completo": true
+   },
+   {
+    "encuesta": "Nueva",
+    "periodo": "2026Q3",
+    "comentarios": 871,
+    "completo": true
+   },
+   {
+    "encuesta": "Nueva",
+    "periodo": "2026Q4",
+    "comentarios": 55,
+    "completo": false
+   }
+  ],
+  "unidades_con_soporte_en_todos": [
+   {
+    "nivel": 1,
+    "encuesta": "Nueva",
+    "intencion": "destacados",
+    "soporte_h010": "1/9",
+    "soporte_h015": "1/9"
+   },
+   {
+    "nivel": 1,
+    "encuesta": "Nueva",
+    "intencion": "mejora",
+    "soporte_h010": "0/9",
+    "soporte_h015": "3/9"
+   },
+   {
+    "nivel": 2,
+    "encuesta": "Nueva",
+    "intencion": "destacados",
+    "soporte_h010": "2/17",
+    "soporte_h015": "2/17"
+   },
+   {
+    "nivel": 2,
+    "encuesta": "Nueva",
+    "intencion": "mejora",
+    "soporte_h010": "0/17",
+    "soporte_h015": "2/17"
+   }
+  ]
+ },
+ "controles": {
+  "identificadores": true,
+  "jerarquia": true,
+  "totales_p4b": true,
+  "denominadores": true,
+  "todas_las_unidades": true
+ },
+ "advertencias": [
+  "predicciones, no métricas de desempeño",
+  "padre e hijas no se suman; los estratos no se agregan",
+  "la neutra predicha no estima la prevalencia real (DEC-030)",
+  "sin frentes de Pareto ni rankings (P5D)"
+ ],
+ "entorno": {
+  "python": "3.12.15",
+  "sistema": "Windows",
+  "versiones": {
+   "numpy": "2.2.6",
+   "pandas": "2.3.3",
+   "scikit-learn": "1.7.2",
+   "joblib": "1.5.3",
+   "torch": "2.13.0+cu126",
+   "transformers": "4.57.6",
+   "tokenizers": "0.22.2",
+   "iterative-stratification": "0.1.9"
+  },
+  "gpu": {
+   "consultada": false
+  },
+  "semillas": {},
+  "git_commit": "791414cff87447f86c539ec2f3c31ca6f0129fce",
+  "git_cambios_sin_commit": false,
+  "fecha": "2026-11-02T00:52:59"
+ }
+}

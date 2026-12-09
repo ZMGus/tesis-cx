@@ -1,0 +1,365 @@
+{
+ "fase": "P3A",
+ "titulo": "Congelación de los modelos de polaridad y del protocolo de evaluación final",
+ "version": "v01",
+ "commit_base": "adfbf63e178fc2c4e23964c85964491d4994a4de",
+ "commits_referencia": {
+  "P1": "a59ad4c",
+  "P2": "adfbf63"
+ },
+ "datos": {
+  "archivo_pares": "polaridad_pares_p1_v01.csv",
+  "sha256_pares": "1dba06078060dc11a46fbdd5c887e91006509d3b8a1302282acefbb39ef93f75",
+  "manifiesto_p1": "p1_polaridad_manifiesto_v01.json",
+  "sha256_manifiesto_p1": "d3dc3d30ba0c7d553de5fb97e03654ab45c695ed9c23ab92e20c940c5b166f2d",
+  "fuente_original": "CX_14167_BASE_COMPLETA_CATEGORIAS_SUBCATEGORIAS_POLARIDADES_v03.csv",
+  "sha256_fuente_original": "3fd5737f22588a67d3519700fd8f3da24c7f0df6f346ac2b87be48ddde742f3c",
+  "particiones_cargadas": [
+   "train",
+   "val"
+  ],
+  "sha256_particiones_e2": "b826527854390ba64a082d9dd65eea603269df37de132c79124ff0aaeb013a6a",
+  "sha256_base_e2": "59b5852b0ce9f06735587bb364a96637ea1081dd4d677ee2abfe7480afc6566e",
+  "pares_por_particion": {
+   "train": 5478,
+   "val": 1119,
+   "test": 1131
+  }
+ },
+ "clases": {
+  "orden": [
+   "negativa",
+   "neutra",
+   "positiva"
+  ],
+  "codificacion": {
+   "negativa": 0,
+   "neutra": 1,
+   "positiva": 2
+  }
+ },
+ "entrada": {
+  "comun": "comentario original + aspecto; sin pregunta, rama, nota, BaseOrigen, estados administrativos ni otras polaridades",
+  "aspecto": "nombre de la categoría o 'Nombre padre > Nombre subcategoría' (descripciones_aspecto, taxonomía del manifiesto P1)",
+  "rl": {
+   "columnas": [
+    "Comentario",
+    "etiqueta",
+    "etiqueta_padre"
+   ],
+   "representacion": "TF-IDF(comentario) + one-hot(etiqueta)"
+  },
+  "tulio": {
+   "par": "(aspecto, comentario) con el tokenizador guardado",
+   "truncamiento": "only_second",
+   "max_len": 80,
+   "batch_inferencia": 32,
+   "precision": "bf16 autocast; logits fp32; softmax"
+  }
+ },
+ "modelos": {
+  "Tulio T1": {
+   "rol": "principal",
+   "artefacto": "p2_tulio_polaridad_T1_s42_v01",
+   "sha256_archivos": {
+    "config.json": "6003fec7bbbc03faa7c94d81d6ffd5f201c24002f4043fff53e53886d4dd1fd0",
+    "model.safetensors": "46788b6040e2b788ee7beb074d18822d1b71ebc0758ddb60ce1b5a193b92b00b",
+    "special_tokens_map.json": "5aa43c2f985a25296d5a5ce621c2f77376ca8091a47993c492fd5460b895b140",
+    "tokenizer.json": "0a75e70d2d695f9492744b62cd62af1146bac4f235fdd5a92d6bbd74e2328932",
+    "tokenizer_config.json": "da90051f8523f328d02115345df697e4e56a2c23e9e25124d204d7fc705af4a3",
+    "vocab.txt": "b8f1c939e21273bd19cd885d0b6d7eb11244240ef81f62e30dcf84b4c970ce36"
+   },
+   "modelo_base": "dccuchile/tulio-chilean-spanish-bert",
+   "revision_base": "f3d2aba7f1bd3b3c36db5b5e61166954b39603b9",
+   "semilla": 42,
+   "config_entrenamiento": {
+    "epocas": 6,
+    "learning_rate": 3e-05,
+    "batch_fisico": 4,
+    "acumulacion_gradiente": 4,
+    "batch_efectivo": 16,
+    "weight_decay": 0.01,
+    "sin_decaimiento": [
+     "bias",
+     "LayerNorm.weight"
+    ],
+    "proporcion_warmup": 0.1,
+    "max_grad_norm": 1.0,
+    "batch_inferencia": 32,
+    "optimizador": "AdamW",
+    "planificador": "lineal con warmup (get_linear_schedule_with_warmup)",
+    "precision": "bf16 autocast",
+    "early_stopping": false,
+    "seleccion_epoca": "ninguna (época final)",
+    "truncamiento": "only_second",
+    "max_len_regla": "percentil 95 de la longitud del par en train, tope 128",
+    "checkpoints_intermedios": false
+   },
+   "max_len": 80,
+   "pesos_clase": null,
+   "val_p2": {
+    "macro_f1": 0.7148,
+    "weighted_f1": 0.9013,
+    "accuracy": 0.9053,
+    "por_clase": {
+     "negativa": {
+      "precision": 0.9096,
+      "recall": 0.9479,
+      "f1": 0.9284,
+      "soporte": 499
+     },
+     "neutra": {
+      "precision": 0.3429,
+      "recall": 0.2449,
+      "f1": 0.2857,
+      "soporte": 49
+     },
+     "positiva": {
+      "precision": 0.9362,
+      "recall": 0.9247,
+      "f1": 0.9304,
+      "soporte": 571
+     }
+    },
+    "matriz_confusion": {
+     "filas_real_columnas_pred": [
+      "negativa",
+      "neutra",
+      "positiva"
+     ],
+     "valores": [
+      [
+       473,
+       6,
+       20
+      ],
+      [
+       21,
+       12,
+       16
+      ],
+      [
+       26,
+       17,
+       528
+      ]
+     ]
+    },
+    "distribucion_predicciones": {
+     "negativa": 520,
+     "neutra": 35,
+     "positiva": 564
+    }
+   }
+  },
+  "RL R1": {
+   "rol": "comparacion",
+   "artefacto": "p2_rl_polaridad_r1_v01",
+   "sha256_pipeline": "5b34acf806b0229a3eda33b80282254fae6e739573f7c8181dfda9ba66d6abfa",
+   "parametros_efectivos": {
+    "memory": null,
+    "transform_input": null,
+    "verbose": false,
+    "rep__interaccion": false,
+    "rep__tfidf_params": {
+     "lowercase": true,
+     "strip_accents": "unicode",
+     "ngram_range": [
+      1,
+      2
+     ],
+     "min_df": 2,
+     "max_df": 0.95,
+     "sublinear_tf": true
+    },
+    "rl__C": 16.0,
+    "rl__class_weight": null,
+    "rl__dual": false,
+    "rl__fit_intercept": true,
+    "rl__intercept_scaling": 1,
+    "rl__l1_ratio": null,
+    "rl__max_iter": 5000,
+    "rl__multi_class": "deprecated",
+    "rl__n_jobs": null,
+    "rl__penalty": "l2",
+    "rl__random_state": 42,
+    "rl__solver": "lbfgs",
+    "rl__tol": 0.0001,
+    "rl__verbose": 0,
+    "rl__warm_start": false
+   },
+   "info": {
+    "C": 16.0,
+    "class_weight": null,
+    "solver": "lbfgs",
+    "caracteristicas": {
+     "tfidf": 17692,
+     "one_hot_etiqueta": 17,
+     "interaccion_padre": 0
+    },
+    "etiquetas_vistas": 17
+   },
+   "val_p2": {
+    "macro_f1": 0.5838,
+    "weighted_f1": 0.8228,
+    "accuracy": 0.8374,
+    "por_clase": {
+     "negativa": {
+      "precision": 0.8105,
+      "recall": 0.8998,
+      "f1": 0.8528,
+      "soporte": 499
+     },
+     "neutra": {
+      "precision": 0.1111,
+      "recall": 0.0204,
+      "f1": 0.0345,
+      "soporte": 49
+     },
+     "positiva": {
+      "precision": 0.8759,
+      "recall": 0.8529,
+      "f1": 0.8642,
+      "soporte": 571
+     }
+    },
+    "matriz_confusion": {
+     "filas_real_columnas_pred": [
+      "negativa",
+      "neutra",
+      "positiva"
+     ],
+     "valores": [
+      [
+       449,
+       2,
+       48
+      ],
+      [
+       27,
+       1,
+       21
+      ],
+      [
+       78,
+       6,
+       487
+      ]
+     ]
+    },
+    "distribucion_predicciones": {
+     "negativa": 554,
+     "neutra": 9,
+     "positiva": 556
+    }
+   }
+  }
+ },
+ "reproduccion_validation": {
+  "rl_celdas_distintas_6dec": 0,
+  "rl_metricas_iguales": true,
+  "tulio_max_abs_dif": 5.269203185997995e-07,
+  "tulio_argmax_distintos": 0,
+  "tulio_metricas_iguales": true,
+  "tulio_id2label": {
+   "0": "negativa",
+   "1": "neutra",
+   "2": "positiva"
+  },
+  "pares_val": 1119
+ },
+ "protocolo": {
+  "particion": "test de E2 (514 comentarios), solo pares de etiquetas activas del conjunto P1",
+  "evaluaciones": "una única evaluación; solo se permite una reejecución idéntica para verificar reproducibilidad",
+  "control_previo": "antes de cargar test: artefactos con hash del manifiesto, módulo src igual al congelado y reproducción exacta de validation (mismos criterios de P3A)",
+  "carga_test": "solo en el notebook de evaluación final (P3B), autorizado por el responsable, con el manifiesto versionado en Git",
+  "modelos": {
+   "principal": "Tulio T1 (semilla 42)",
+   "comparacion": "RL R1"
+  },
+  "decision": "argmax de las probabilidades; sin umbrales, pesos nuevos, label smoothing, calibración ni reglas manuales",
+  "metrica_principal": "macro_f1 (3 clases)",
+  "metricas_complementarias": [
+   "precision/recall/f1 por clase (negativa, neutra, positiva)",
+   "weighted_f1",
+   "accuracy",
+   "matriz de confusión 3x3",
+   "distribución de predicciones",
+   "métricas descriptivas por aspecto (suficiente: >= 20 pares y >= 5 por clase presente)"
+  ],
+  "foco_neutra": [
+   "soporte real",
+   "precision/recall/f1",
+   "falsos negativos (confundidas con negativa y con positiva)",
+   "falsos positivos (por clase real)",
+   "diferencias Tulio − RL"
+  ],
+  "comparacion": {
+   "diferencias": [
+    "Macro-F1(Tulio) − Macro-F1(RL)",
+    "F1 neutra(Tulio) − F1 neutra(RL)"
+   ],
+   "ic": "percentil 2,5–97,5"
+  },
+  "bootstrap": {
+   "replicas": 2000,
+   "semilla": 2029,
+   "unidad": "grupo_id_e2 (todos los pares del grupo juntos)",
+   "emparejado": "mismos pesos para ambos modelos",
+   "convencion_sin_clase": "si una clase no tiene ejemplos ni predicciones en una réplica, su F1 = 0 (zero_division=0); se informa el número de réplicas sin neutra",
+   "funcion": "cx_tesis.polaridad.bootstrap_agrupado(devolver_soporte=True)"
+  },
+  "interpretacion": [
+   "una diferencia se describe como favorable solo si su IC 95 % excluye 0; un IC que incluye 0 es no concluyente y NO implica equivalencia",
+   "distinguir rendimiento agregado, por polaridad, incertidumbre de muestreo (bootstrap) y estabilidad entre semillas (P2: Macro-F1 media 0,704, rango 0,028; F1 neutra media 0,255, rango 0,079)",
+   "los IC no incluyen la variabilidad entre entrenamientos"
+  ],
+  "modelo_oficial": "Tulio T1 (semilla 42) según la regla de P2; los resultados de test no modifican la selección",
+  "prohibido": [
+   "elegir o modificar modelos, umbrales, pesos, épocas o semillas con test",
+   "añadir métricas o comparaciones tras ver test",
+   "reentrenar con train + validation",
+   "repetir la evaluación para buscar mejoras",
+   "inspeccionar ejemplos de test para ajustar nada"
+  ]
+ },
+ "codigo": {
+  "modulos_sha256": {
+   "src/cx_tesis/polaridad.py": "ae1da1b473a73614f1e3ed292bf0c4dcb8557ebfd93e3551480094bbc1b55d5b",
+   "src/cx_tesis/registro_experimentos.py": "f8e05cf5ba552fff7a7fd52aa1b7f8b259c8c65bc48a5fbb88380fbf9a07e0df",
+   "src/cx_tesis/modelado.py": "bc2442b23d1c719ee126cf087b503a0a25437da51e93fa526866bd1bf3ac8c51",
+   "src/cx_tesis/particiones.py": "25c3b45beb69c9ec0083a46902239b61b61b6e84fb8988ae8e10f97d32f974f8",
+   "src/cx_tesis/rutas.py": "bba389edae439086f9939ebe19cfc6b671de98bb5c4095726947f937ed131b25"
+  },
+  "funciones": [
+   "cargar_pares_desarrollo",
+   "descripciones_aspecto",
+   "inferir_rl",
+   "inferir_tulio",
+   "metricas_polaridad",
+   "metricas_por_aspecto",
+   "bootstrap_agrupado",
+   "replicas_sin_soporte"
+  ]
+ },
+ "versiones": {
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "scikit-learn": "1.7.2",
+  "joblib": "1.5.3",
+  "torch": "2.13.0+cu126",
+  "transformers": "4.57.6",
+  "tokenizers": "0.22.2",
+  "iterative-stratification": "0.1.9"
+ },
+ "gpu": {
+  "consultada": true,
+  "cuda": true,
+  "dispositivo": "NVIDIA GeForce RTX 4060 Ti",
+  "bf16": true
+ },
+ "fecha_protocolo": "2026-10-29",
+ "version_protocolo": "v01",
+ "decision_cierre_desarrollo": "Sin P2B ni nuevos entrenamientos (decisión del responsable tras el diagnóstico de P2): T1 mejora hasta la época 6, la ponderación no ayudó, los errores de neutra persisten entre semillas y no hay evidencia para reducir épocas ni para label smoothing.",
+ "sha256_contenido": "f12cb5499a4171e2f0672d0139f804a43a7b15c29fe7beabdfbc6a22b6f82eec"
+}

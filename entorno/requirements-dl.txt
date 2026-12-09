@@ -1,0 +1,14 @@
+# Deep Learning: PyTorch con CUDA 12.6 y ecosistema Hugging Face.
+# Requiere requirements-base.txt instalado previamente.
+# La rueda +cu126 incluye el runtime CUDA; no se necesita CUDA Toolkit.
+--extra-index-url https://download.pytorch.org/whl/cu126
+
+torch==2.13.0+cu126
+
+transformers==4.57.6
+tokenizers==0.22.2
+huggingface-hub==0.36.2
+safetensors==0.7.0
+datasets==4.8.5
+accelerate==1.14.0
+evaluate==0.4.6

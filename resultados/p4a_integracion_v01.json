@@ -1,0 +1,369 @@
+{
+ "fase": "P4A",
+ "titulo": "Integración tema → polaridad",
+ "version": "v01",
+ "procedencia": {
+  "commit_tematico_7a": "71a0a56",
+  "commit_polaridad_p3a": "5ddf5a7",
+  "manifiesto_7a_sha256": "d0a40d0ce2e9621ce29de3a75f17eaff4854ac4ae96b6a1eae40f8264fd27352",
+  "manifiesto_p3a_sha256_contenido": "f12cb5499a4171e2f0672d0139f804a43a7b15c29fe7beabdfbc6a22b6f82eec",
+  "tulio_e4": {
+   "carpeta": "fase5a_tulio_finetuning_v01",
+   "sha256_archivos": {
+    "config.json": "35cb556b76c7fcaa091c0b329e764ff2a2c1745de66b44f88e91e1ffc6dff507",
+    "metadatos_fase5a.json": "beffefd2408abed28e6eb49b7a12b49e3241c3ab53b323cc0838c4499f48ffb6",
+    "model.safetensors": "305e47e326f2856063c89ac93801c310630b3f85554d30f2c4593663af2ad0b1",
+    "special_tokens_map.json": "5aa43c2f985a25296d5a5ce621c2f77376ca8091a47993c492fd5460b895b140",
+    "tokenizer.json": "e1091ebf4e6f16aeed02a6391b8b84648b8b81236dd49fecf019e41b5e36431e",
+    "tokenizer_config.json": "da90051f8523f328d02115345df697e4e56a2c23e9e25124d204d7fc705af4a3",
+    "vocab.txt": "b8f1c939e21273bd19cd885d0b6d7eb11244240ef81f62e30dcf84b4c970ce36"
+   }
+  },
+  "tulio_t1": {
+   "artefacto": "p2_tulio_polaridad_T1_s42_v01",
+   "sha256_archivos": {
+    "config.json": "6003fec7bbbc03faa7c94d81d6ffd5f201c24002f4043fff53e53886d4dd1fd0",
+    "model.safetensors": "46788b6040e2b788ee7beb074d18822d1b71ebc0758ddb60ce1b5a193b92b00b",
+    "special_tokens_map.json": "5aa43c2f985a25296d5a5ce621c2f77376ca8091a47993c492fd5460b895b140",
+    "tokenizer.json": "0a75e70d2d695f9492744b62cd62af1146bac4f235fdd5a92d6bbd74e2328932",
+    "tokenizer_config.json": "da90051f8523f328d02115345df697e4e56a2c23e9e25124d204d7fc705af4a3",
+    "vocab.txt": "b8f1c939e21273bd19cd885d0b6d7eb11244240ef81f62e30dcf84b4c970ce36"
+   }
+  },
+  "modulos_sha256": {
+   "src/cx_tesis/integracion.py": "b5c196bc7f876f44a326deb517a7ae6d64e894453f49f7aa8aafaac3c545d902",
+   "src/cx_tesis/polaridad.py": "ae1da1b473a73614f1e3ed292bf0c4dcb8557ebfd93e3551480094bbc1b55d5b",
+   "src/cx_tesis/modelado.py": "bc2442b23d1c719ee126cf087b503a0a25437da51e93fa526866bd1bf3ac8c51"
+  }
+ },
+ "orden_operaciones": [
+  "puntuar 17 etiquetas con Tulio E4 (max_len 56, sigmoide, redondeo a 6 decimales)",
+  "binarizar puntuación > 0,5 (estricto)",
+  "corrección jerárquica (sub activa su padre)",
+  "un par por etiqueta predicha activa (sin pares si no hay ninguna)",
+  "polaridad con Tulio T1 sobre (aspecto, comentario), max_len 80, only_second, argmax"
+ ],
+ "formato_largo_columnas": [
+  "ResponseID",
+  "orden_aspecto",
+  "etiqueta",
+  "codigo",
+  "nombre_etiqueta",
+  "nivel",
+  "etiqueta_padre",
+  "aspecto",
+  "puntuacion_tematica",
+  "polaridad_pred",
+  "clase_id_pred",
+  "p_negativa",
+  "p_neutra",
+  "p_positiva",
+  "modelo_tematico",
+  "modelo_polaridad"
+ ],
+ "formato_ancho": "tema_<etiqueta> (0/1), pol_<etiqueta>, n_aspectos; derivado del largo",
+ "equivalencia_tematica_7a": true,
+ "control_a_polaridad": {
+  "pares": 1119,
+  "max_abs_dif": 5.269203185997995e-07,
+  "etiquetas_distintas": 0,
+  "tolerancia": 0.001
+ },
+ "sensibilidad_polaridad": {
+  "pares_comunes": 970,
+  "max_abs_dif": 0.01707997919845583,
+  "pares_dif_mayor_1e3": 10,
+  "etiquetas_cambiadas": 0,
+  "proporcion_cambiadas": 0.0,
+  "margen_mediano_todos": 0.9993,
+  "margen_mediano_dif_mayor_1e3": 0.3242,
+  "margen_maximo_cambiadas": null
+ },
+ "sensibilidad_tematica": {
+  "celdas": 8670,
+  "max_abs_dif": 0.007323026657104492,
+  "celdas_dif_mayor_1e3": 171,
+  "decisiones_cambiadas": 0,
+  "decisiones_activas_originales": 1172,
+  "proporcion_sobre_activas": 0.0,
+  "max_distancia_a_0_5_cambiadas": null,
+  "puntuaciones_a_menos_de_0_01_de_0_5": 17
+ },
+ "procedimiento_canonico": {
+  "tematico": {
+   "modelo": "fase5a_tulio_finetuning_v01",
+   "orden": "orden de entrada de los comentarios",
+   "lote": 32,
+   "relleno": "dinámico por lote (tokenizer.pad)",
+   "truncamiento": "truncation=True, max_length=56",
+   "precision": "bf16 autocast; logits fp32; sigmoide",
+   "post": "redondeo a 6 decimales; > 0,5 estricto; aplicar_jerarquia",
+   "funcion": "integracion.puntuar_tematico + predecir_tematico",
+   "sha256_tokenizador": {
+    "tokenizer.json": "e1091ebf4e6f16aeed02a6391b8b84648b8b81236dd49fecf019e41b5e36431e",
+    "tokenizer_config.json": "da90051f8523f328d02115345df697e4e56a2c23e9e25124d204d7fc705af4a3",
+    "vocab.txt": "b8f1c939e21273bd19cd885d0b6d7eb11244240ef81f62e30dcf84b4c970ce36",
+    "special_tokens_map.json": "5aa43c2f985a25296d5a5ce621c2f77376ca8091a47993c492fd5460b895b140"
+   }
+  },
+  "polaridad": {
+   "modelo": "p2_tulio_polaridad_T1_s42_v01",
+   "orden": "comentarios en orden de entrada; dentro de cada uno, etiquetas en el orden oficial (orden_aspecto)",
+   "lote": 32,
+   "relleno": "dinámico por lote",
+   "truncamiento": "only_second, max_length=80",
+   "precision": "bf16 autocast; logits fp32; softmax; argmax",
+   "funcion": "polaridad.inferir_tulio (vía integracion.polaridad_de_pares)",
+   "sha256_tokenizador": {
+    "tokenizer.json": "0a75e70d2d695f9492744b62cd62af1146bac4f235fdd5a92d6bbd74e2328932",
+    "tokenizer_config.json": "da90051f8523f328d02115345df697e4e56a2c23e9e25124d204d7fc705af4a3",
+    "vocab.txt": "b8f1c939e21273bd19cd885d0b6d7eb11244240ef81f62e30dcf84b4c970ce36",
+    "special_tokens_map.json": "5aa43c2f985a25296d5a5ce621c2f77376ca8091a47993c492fd5460b895b140"
+   }
+  },
+  "reproducibilidad": "una ejecución completa con las mismas entradas, orden y lotes se reproduce (control A)",
+  "invariancia_individual": "no garantizada: la puntuación de una entrada depende de la composición del lote (control B y sección 4b)"
+ },
+ "casos_sinteticos": {
+  "una_categoria": 0,
+  "varias": 5,
+  "ninguna": 1,
+  "con_padre_e_hija": 5,
+  "con_polaridades_distintas": 1
+ },
+ "ejemplo_sintetico": [
+  {
+   "ResponseID": "SINT_1",
+   "codigo": "C01",
+   "nombre_etiqueta": "Tiempos en general",
+   "etiqueta_padre": "",
+   "aspecto": "Tiempos en general",
+   "puntuacion_tematica": 0.9796680212020874,
+   "polaridad_pred": "positiva",
+   "p_negativa": 0.0001849999971454963,
+   "p_neutra": 0.00020300000323913991,
+   "p_positiva": 0.9996110200881958
+  },
+  {
+   "ResponseID": "SINT_1",
+   "codigo": "C01.1",
+   "nombre_etiqueta": "Recepción y tiempos de pago",
+   "etiqueta_padre": "cat_tiempos_general",
+   "aspecto": "Tiempos en general > Recepción y tiempos de pago",
+   "puntuacion_tematica": 0.9263039827346802,
+   "polaridad_pred": "positiva",
+   "p_negativa": 0.00020700000459328294,
+   "p_neutra": 0.00019700000120792538,
+   "p_positiva": 0.9995959997177124
+  },
+  {
+   "ResponseID": "SINT_2",
+   "codigo": "C01",
+   "nombre_etiqueta": "Tiempos en general",
+   "etiqueta_padre": "",
+   "aspecto": "Tiempos en general",
+   "puntuacion_tematica": 0.944176971912384,
+   "polaridad_pred": "positiva",
+   "p_negativa": 0.00020300000323913991,
+   "p_neutra": 0.00020300000323913991,
+   "p_positiva": 0.9995930194854736
+  },
+  {
+   "ResponseID": "SINT_2",
+   "codigo": "C01.1",
+   "nombre_etiqueta": "Recepción y tiempos de pago",
+   "etiqueta_padre": "cat_tiempos_general",
+   "aspecto": "Tiempos en general > Recepción y tiempos de pago",
+   "puntuacion_tematica": 0.8104789853096008,
+   "polaridad_pred": "positiva",
+   "p_negativa": 0.0002099999983329326,
+   "p_neutra": 0.0001939999929163605,
+   "p_positiva": 0.9995959997177124
+  },
+  {
+   "ResponseID": "SINT_2",
+   "codigo": "C06",
+   "nombre_etiqueta": "Calidad de atención",
+   "etiqueta_padre": "",
+   "aspecto": "Calidad de atención",
+   "puntuacion_tematica": 0.9241420030593872,
+   "polaridad_pred": "positiva",
+   "p_negativa": 0.00017899999511428177,
+   "p_neutra": 0.00023400000645779073,
+   "p_positiva": 0.9995859861373901
+  },
+  {
+   "ResponseID": "SINT_2",
+   "codigo": "C06.1",
+   "nombre_etiqueta": "Amabilidad y trato en la atención",
+   "etiqueta_padre": "cat_calidad_de_atencion",
+   "aspecto": "Calidad de atención > Amabilidad y trato en la atención",
+   "puntuacion_tematica": 0.8577679991722107,
+   "polaridad_pred": "positiva",
+   "p_negativa": 0.0001539999939268455,
+   "p_neutra": 0.00024900000425986946,
+   "p_positiva": 0.9995970129966736
+  },
+  {
+   "ResponseID": "SINT_3",
+   "codigo": "C04",
+   "nombre_etiqueta": "Información y comunicación del proceso",
+   "etiqueta_padre": "",
+   "aspecto": "Información y comunicación del proceso",
+   "puntuacion_tematica": 0.957912027835846,
+   "polaridad_pred": "negativa",
+   "p_negativa": 0.9997289776802063,
+   "p_neutra": 0.00011999999696854502,
+   "p_positiva": 0.00015100000018719584
+  },
+  {
+   "ResponseID": "SINT_3",
+   "codigo": "C04.1",
+   "nombre_etiqueta": "Avisos, fechas y seguimiento",
+   "etiqueta_padre": "cat_informacion_comunicacion",
+   "aspecto": "Información y comunicación del proceso > Avisos, fechas y seguimiento",
+   "puntuacion_tematica": 0.9184799790382385,
+   "polaridad_pred": "negativa",
+   "p_negativa": 0.9997379779815674,
+   "p_neutra": 0.00011999999696854502,
+   "p_positiva": 0.00014200000441633165
+  },
+  {
+   "ResponseID": "SINT_5",
+   "codigo": "C01",
+   "nombre_etiqueta": "Tiempos en general",
+   "etiqueta_padre": "",
+   "aspecto": "Tiempos en general",
+   "puntuacion_tematica": 0.6859490275382996,
+   "polaridad_pred": "positiva",
+   "p_negativa": 0.00013299999409355223,
+   "p_neutra": 0.00028199999360367656,
+   "p_positiva": 0.9995840191841125
+  },
+  {
+   "ResponseID": "SINT_5",
+   "codigo": "C01.1",
+   "nombre_etiqueta": "Recepción y tiempos de pago",
+   "etiqueta_padre": "cat_tiempos_general",
+   "aspecto": "Tiempos en general > Recepción y tiempos de pago",
+   "puntuacion_tematica": 0.5042420029640198,
+   "polaridad_pred": "positiva",
+   "p_negativa": 0.000155999994603917,
+   "p_neutra": 0.00023400000645779073,
+   "p_positiva": 0.9996100068092346
+  },
+  {
+   "ResponseID": "SINT_5",
+   "codigo": "C07",
+   "nombre_etiqueta": "Funcionamiento de canales digitales",
+   "etiqueta_padre": "",
+   "aspecto": "Funcionamiento de canales digitales",
+   "puntuacion_tematica": 0.9496690034866333,
+   "polaridad_pred": "negativa",
+   "p_negativa": 0.9994930028915405,
+   "p_neutra": 0.00023799999326001853,
+   "p_positiva": 0.0002690000110305846
+  },
+  {
+   "ResponseID": "SINT_6",
+   "codigo": "C02",
+   "nombre_etiqueta": "Monto y cálculo del pago",
+   "etiqueta_padre": "",
+   "aspecto": "Monto y cálculo del pago",
+   "puntuacion_tematica": 0.8840389847755432,
+   "polaridad_pred": "negativa",
+   "p_negativa": 0.9996209740638733,
+   "p_neutra": 0.00010099999781232327,
+   "p_positiva": 0.00027799999224953353
+  },
+  {
+   "ResponseID": "SINT_6",
+   "codigo": "C04",
+   "nombre_etiqueta": "Información y comunicación del proceso",
+   "etiqueta_padre": "",
+   "aspecto": "Información y comunicación del proceso",
+   "puntuacion_tematica": 0.903294026851654,
+   "polaridad_pred": "negativa",
+   "p_negativa": 0.9996880292892456,
+   "p_neutra": 0.00010599999950500205,
+   "p_positiva": 0.00020700000459328294
+  },
+  {
+   "ResponseID": "SINT_6",
+   "codigo": "C04.3",
+   "nombre_etiqueta": "Detalle y explicación del pago",
+   "etiqueta_padre": "cat_informacion_comunicacion",
+   "aspecto": "Información y comunicación del proceso > Detalle y explicación del pago",
+   "puntuacion_tematica": 0.9449949860572815,
+   "polaridad_pred": "negativa",
+   "p_negativa": 0.9996880292892456,
+   "p_neutra": 0.00010599999950500205,
+   "p_positiva": 0.00020700000459328294
+  }
+ ],
+ "validation": {
+  "comentarios": 510,
+  "pares_predichos": 1172,
+  "sin_aspectos": 17,
+  "propagacion": {
+   "deteccion": {
+    "referencia": 1119,
+    "predichos": 1172,
+    "vp": 970,
+    "fp": 202,
+    "fn": 149,
+    "precision": 0.8276,
+    "recall": 0.8668,
+    "f1": 0.8468
+   },
+   "polaridad_condicionada_vp": {
+    "n": 970,
+    "macro_f1": 0.6943,
+    "accuracy": 0.9113,
+    "f1_neutra": 0.2121,
+    "soporte": {
+     "negativa": 410,
+     "neutra": 38,
+     "positiva": 522
+    }
+   },
+   "conjunta": {
+    "correctos": 884,
+    "precision": 0.7543,
+    "recall": 0.79,
+    "f1": 0.7717
+   },
+   "neutras_referencia_perdidas_por_tema": 11,
+   "polaridad_en_fp": {
+    "negativa": 115,
+    "neutra": 21,
+    "positiva": 66
+   }
+  }
+ },
+ "sha256_largo_val": "7e6745b330e14620c45c705a2703a082d2b1474c17b2eec561a25984c7d8ccc9",
+ "versiones": {
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "scikit-learn": "1.7.2",
+  "joblib": "1.5.3",
+  "torch": "2.13.0+cu126",
+  "transformers": "4.57.6",
+  "tokenizers": "0.22.2",
+  "iterative-stratification": "0.1.9"
+ },
+ "gpu": {
+  "consultada": true,
+  "cuda": true,
+  "dispositivo": "NVIDIA GeForce RTX 4060 Ti",
+  "bf16": true
+ },
+ "git_commit": "90d4363ea822e6a1560f2a1d988db03720cb2495",
+ "advertencias": [
+  "las puntuaciones individuales dependen de la composición del lote (bf16 + relleno dinámico); pueden cambiar decisiones cercanas al umbral temático (0,5) o al empate de polaridad, y un cambio temático se propaga a la polaridad (aparece o desaparece un par)",
+  "validation se usó en el desarrollo: estas cifras son diagnóstico de integración, no evaluación independiente",
+  "test no se usó en P4A",
+  "las puntuaciones no son probabilidades calibradas",
+  "la clase neutra tiene menor rendimiento que positiva y negativa"
+ ]
+}

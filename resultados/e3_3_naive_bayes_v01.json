@@ -1,0 +1,584 @@
+{
+  "etapa": "E3.3",
+  "modelo": "TF-IDF + Naive Bayes multinomial (MultinomialNB, one-vs-rest)",
+  "version": "v01",
+  "semilla": 42,
+  "umbral_probabilidad": 0.5,
+  "criterio_umbral": "P(y=1|x) > 0,5 (sin calibración ni ajuste por etiqueta)",
+  "config_tfidf": {
+    "lowercase": true,
+    "strip_accents": "unicode",
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "max_df": 0.95,
+    "sublinear_tf": true
+  },
+  "variantes": {
+    "alpha_1": {
+      "alpha": 1.0,
+      "fit_prior": true
+    },
+    "alpha_regla": {
+      "alpha": 0.01,
+      "fit_prior": true
+    }
+  },
+  "variante_oficial": "alpha_regla",
+  "regla_alpha": {
+    "criterio": "mayor potencia de 10 candidata con alpha·n < min N_y (solo train)",
+    "candidatos": [
+      1.0,
+      0.1,
+      0.01,
+      0.001
+    ],
+    "n_terminos": 5169,
+    "N_y_min": 279.27,
+    "etiqueta_N_y_min": "cat_valoracion_general_servicio",
+    "alpha_resultante": 0.01
+  },
+  "tratamiento_jerarquico": "propagación hacia arriba: sub=1 ⇒ categoría padre=1 (solo predicciones; etiquetas sin modificar)",
+  "jerarquia": {
+    "sub_tiempos_general_recepcion_tiempos_pago": "cat_tiempos_general",
+    "sub_tiempos_general_tiempos_atencion": "cat_tiempos_general",
+    "sub_informacion_comunicacion_avisos_estado": "cat_informacion_comunicacion",
+    "sub_informacion_comunicacion_requisitos": "cat_informacion_comunicacion",
+    "sub_informacion_comunicacion_detalle_pago": "cat_informacion_comunicacion",
+    "sub_calidad_de_atencion_amabilidad_trato": "cat_calidad_de_atencion",
+    "sub_calidad_de_atencion_consultas_resolucion": "cat_calidad_de_atencion",
+    "sub_calidad_de_atencion_medica_reposo": "cat_calidad_de_atencion"
+  },
+  "versiones": {
+    "python": "3.12.15",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "matplotlib": "3.10.8"
+  },
+  "control_datos": {
+    "sha256_base_fuente": "59b5852b0ce9f06735587bb364a96637ea1081dd4d677ee2abfe7480afc6566e",
+    "sha256_asignaciones": "b826527854390ba64a082d9dd65eea603269df37de132c79124ff0aaeb013a6a",
+    "archivo_asignaciones": "particiones_v01.csv",
+    "tamanos": {
+      "train": 2625,
+      "val": 510
+    },
+    "particiones_cargadas": [
+      "train",
+      "val"
+    ]
+  },
+  "vocabulario": 5169,
+  "priori_train": {
+    "cat_tiempos_general": 0.5368,
+    "sub_tiempos_general_recepcion_tiempos_pago": 0.2945,
+    "sub_tiempos_general_tiempos_atencion": 0.037,
+    "cat_monto_calculo_pago": 0.0937,
+    "cat_periodicidad_fraccionamiento_pago": 0.0648,
+    "cat_informacion_comunicacion": 0.2309,
+    "sub_informacion_comunicacion_avisos_estado": 0.0933,
+    "sub_informacion_comunicacion_requisitos": 0.0373,
+    "sub_informacion_comunicacion_detalle_pago": 0.0678,
+    "cat_gestion_tramites_documentos": 0.0914,
+    "cat_calidad_de_atencion": 0.2,
+    "sub_calidad_de_atencion_amabilidad_trato": 0.0594,
+    "sub_calidad_de_atencion_consultas_resolucion": 0.0747,
+    "sub_calidad_de_atencion_medica_reposo": 0.0507,
+    "cat_canales_digitales": 0.04,
+    "cat_medio_pago_cuenta_destino": 0.0587,
+    "cat_valoracion_general_servicio": 0.0564
+  },
+  "ajuste_jerarquico": {
+    "alpha_1_train": {
+      "violaciones_crudas": 5,
+      "celdas_activadas": 5,
+      "violaciones_tras_ajuste": 0
+    },
+    "alpha_1_val": {
+      "violaciones_crudas": 0,
+      "celdas_activadas": 0,
+      "violaciones_tras_ajuste": 0
+    },
+    "alpha_regla_train": {
+      "violaciones_crudas": 37,
+      "celdas_activadas": 37,
+      "violaciones_tras_ajuste": 0
+    },
+    "alpha_regla_val": {
+      "violaciones_crudas": 6,
+      "celdas_activadas": 6,
+      "violaciones_tras_ajuste": 0
+    }
+  },
+  "metricas": {
+    "train_cruda": {
+      "micro_f1": 0.9606,
+      "macro_f1": 0.962,
+      "micro_precision": 0.9657,
+      "macro_precision": 0.975,
+      "micro_recall": 0.9556,
+      "macro_recall": 0.9501,
+      "samples_f1": 0.9128,
+      "hamming_loss": 0.0096,
+      "exact_match": 0.872
+    },
+    "train_jerarquica": {
+      "micro_f1": 0.9616,
+      "macro_f1": 0.9626,
+      "micro_precision": 0.9634,
+      "macro_precision": 0.9743,
+      "micro_recall": 0.9598,
+      "macro_recall": 0.952,
+      "samples_f1": 0.9132,
+      "hamming_loss": 0.0094,
+      "exact_match": 0.8804
+    },
+    "val_cruda": {
+      "micro_f1": 0.6308,
+      "macro_f1": 0.5247,
+      "micro_precision": 0.7386,
+      "macro_precision": 0.776,
+      "micro_recall": 0.5505,
+      "macro_recall": 0.4239,
+      "samples_f1": 0.5969,
+      "hamming_loss": 0.0832,
+      "exact_match": 0.3137
+    },
+    "val_jerarquica": {
+      "micro_f1": 0.6309,
+      "macro_f1": 0.5244,
+      "micro_precision": 0.7357,
+      "macro_precision": 0.7749,
+      "micro_recall": 0.5523,
+      "macro_recall": 0.4244,
+      "samples_f1": 0.5972,
+      "hamming_loss": 0.0834,
+      "exact_match": 0.3137
+    }
+  },
+  "metricas_por_variante": {
+    "alpha_1": {
+      "train_cruda": {
+        "micro_f1": 0.5918,
+        "macro_f1": 0.2104,
+        "micro_precision": 0.9489,
+        "macro_precision": 0.6983,
+        "micro_recall": 0.43,
+        "macro_recall": 0.1639,
+        "samples_f1": 0.5178,
+        "hamming_loss": 0.0728,
+        "exact_match": 0.3143
+      },
+      "train_jerarquica": {
+        "micro_f1": 0.5927,
+        "macro_f1": 0.2105,
+        "micro_precision": 0.949,
+        "macro_precision": 0.6983,
+        "micro_recall": 0.4309,
+        "macro_recall": 0.1641,
+        "samples_f1": 0.518,
+        "hamming_loss": 0.0727,
+        "exact_match": 0.3143
+      },
+      "val_cruda": {
+        "micro_f1": 0.4165,
+        "macro_f1": 0.1219,
+        "micro_precision": 0.8151,
+        "macro_precision": 0.2744,
+        "micro_recall": 0.2797,
+        "macro_recall": 0.0974,
+        "samples_f1": 0.3543,
+        "hamming_loss": 0.1012,
+        "exact_match": 0.1588
+      },
+      "val_jerarquica": {
+        "micro_f1": 0.4165,
+        "macro_f1": 0.1219,
+        "micro_precision": 0.8151,
+        "macro_precision": 0.2744,
+        "micro_recall": 0.2797,
+        "macro_recall": 0.0974,
+        "samples_f1": 0.3543,
+        "hamming_loss": 0.1012,
+        "exact_match": 0.1588
+      }
+    },
+    "alpha_regla": {
+      "train_cruda": {
+        "micro_f1": 0.9606,
+        "macro_f1": 0.962,
+        "micro_precision": 0.9657,
+        "macro_precision": 0.975,
+        "micro_recall": 0.9556,
+        "macro_recall": 0.9501,
+        "samples_f1": 0.9128,
+        "hamming_loss": 0.0096,
+        "exact_match": 0.872
+      },
+      "train_jerarquica": {
+        "micro_f1": 0.9616,
+        "macro_f1": 0.9626,
+        "micro_precision": 0.9634,
+        "macro_precision": 0.9743,
+        "micro_recall": 0.9598,
+        "macro_recall": 0.952,
+        "samples_f1": 0.9132,
+        "hamming_loss": 0.0094,
+        "exact_match": 0.8804
+      },
+      "val_cruda": {
+        "micro_f1": 0.6308,
+        "macro_f1": 0.5247,
+        "micro_precision": 0.7386,
+        "macro_precision": 0.776,
+        "micro_recall": 0.5505,
+        "macro_recall": 0.4239,
+        "samples_f1": 0.5969,
+        "hamming_loss": 0.0832,
+        "exact_match": 0.3137
+      },
+      "val_jerarquica": {
+        "micro_f1": 0.6309,
+        "macro_f1": 0.5244,
+        "micro_precision": 0.7357,
+        "macro_precision": 0.7749,
+        "micro_recall": 0.5523,
+        "macro_recall": 0.4244,
+        "samples_f1": 0.5972,
+        "hamming_loss": 0.0834,
+        "exact_match": 0.3137
+      }
+    }
+  },
+  "etiquetas_nunca_predichas_val": {
+    "alpha_1": 12,
+    "alpha_regla": 0
+  },
+  "comparacion_e3_1_e3_2_val_jerarquica": {
+    "micro_f1": {
+      "RL (E3.1)": 0.6801,
+      "SVM (E3.2)": 0.6976,
+      "NB α=1": 0.4165,
+      "NB α=0.01": 0.6309,
+      "Δ vs RL": -0.0492,
+      "Δ vs SVM": -0.0667
+    },
+    "macro_f1": {
+      "RL (E3.1)": 0.646,
+      "SVM (E3.2)": 0.6626,
+      "NB α=1": 0.1219,
+      "NB α=0.01": 0.5244,
+      "Δ vs RL": -0.1216,
+      "Δ vs SVM": -0.1382
+    },
+    "micro_precision": {
+      "RL (E3.1)": 0.5931,
+      "SVM (E3.2)": 0.6844,
+      "NB α=1": 0.8151,
+      "NB α=0.01": 0.7357,
+      "Δ vs RL": 0.1426,
+      "Δ vs SVM": 0.0513
+    },
+    "micro_recall": {
+      "RL (E3.1)": 0.7971,
+      "SVM (E3.2)": 0.7113,
+      "NB α=1": 0.2797,
+      "NB α=0.01": 0.5523,
+      "Δ vs RL": -0.2448,
+      "Δ vs SVM": -0.159
+    },
+    "macro_precision": {
+      "RL (E3.1)": 0.5688,
+      "SVM (E3.2)": 0.6845,
+      "NB α=1": 0.2744,
+      "NB α=0.01": 0.7749,
+      "Δ vs RL": 0.2061,
+      "Δ vs SVM": 0.0904
+    },
+    "macro_recall": {
+      "RL (E3.1)": 0.7631,
+      "SVM (E3.2)": 0.6498,
+      "NB α=1": 0.0974,
+      "NB α=0.01": 0.4244,
+      "Δ vs RL": -0.3387,
+      "Δ vs SVM": -0.2254
+    },
+    "samples_f1": {
+      "RL (E3.1)": 0.6605,
+      "SVM (E3.2)": 0.6641,
+      "NB α=1": 0.3543,
+      "NB α=0.01": 0.5972,
+      "Δ vs RL": -0.0633,
+      "Δ vs SVM": -0.0669
+    },
+    "hamming_loss": {
+      "RL (E3.1)": 0.0968,
+      "SVM (E3.2)": 0.0796,
+      "NB α=1": 0.1012,
+      "NB α=0.01": 0.0834,
+      "Δ vs RL": -0.0134,
+      "Δ vs SVM": 0.0038
+    },
+    "exact_match": {
+      "RL (E3.1)": 0.3157,
+      "SVM (E3.2)": 0.3863,
+      "NB α=1": 0.1588,
+      "NB α=0.01": 0.3137,
+      "Δ vs RL": -0.002,
+      "Δ vs SVM": -0.0726
+    }
+  },
+  "brecha_micro_f1_train_val": {
+    "RL (E3.1)": 0.1894,
+    "SVM (E3.2)": 0.2866,
+    "NB α=1": 0.1762,
+    "NB α=0.01": 0.3307
+  },
+  "por_etiqueta": {
+    "train_jerarquica": {
+      "cat_tiempos_general": {
+        "precision": 0.9555,
+        "recall": 0.9915,
+        "f1": 0.9732,
+        "soporte": 1409,
+        "predichos": 1462
+      },
+      "sub_tiempos_general_recepcion_tiempos_pago": {
+        "precision": 0.9176,
+        "recall": 0.9224,
+        "f1": 0.92,
+        "soporte": 773,
+        "predichos": 777
+      },
+      "sub_tiempos_general_tiempos_atencion": {
+        "precision": 0.967,
+        "recall": 0.9072,
+        "f1": 0.9362,
+        "soporte": 97,
+        "predichos": 91
+      },
+      "cat_monto_calculo_pago": {
+        "precision": 0.9865,
+        "recall": 0.8943,
+        "f1": 0.9382,
+        "soporte": 246,
+        "predichos": 223
+      },
+      "cat_periodicidad_fraccionamiento_pago": {
+        "precision": 0.988,
+        "recall": 0.9706,
+        "f1": 0.9792,
+        "soporte": 170,
+        "predichos": 167
+      },
+      "cat_informacion_comunicacion": {
+        "precision": 0.9782,
+        "recall": 0.9637,
+        "f1": 0.9709,
+        "soporte": 606,
+        "predichos": 597
+      },
+      "sub_informacion_comunicacion_avisos_estado": {
+        "precision": 0.9828,
+        "recall": 0.9306,
+        "f1": 0.956,
+        "soporte": 245,
+        "predichos": 232
+      },
+      "sub_informacion_comunicacion_requisitos": {
+        "precision": 0.9899,
+        "recall": 1.0,
+        "f1": 0.9949,
+        "soporte": 98,
+        "predichos": 99
+      },
+      "sub_informacion_comunicacion_detalle_pago": {
+        "precision": 0.9827,
+        "recall": 0.9551,
+        "f1": 0.9687,
+        "soporte": 178,
+        "predichos": 173
+      },
+      "cat_gestion_tramites_documentos": {
+        "precision": 0.9661,
+        "recall": 0.95,
+        "f1": 0.958,
+        "soporte": 240,
+        "predichos": 236
+      },
+      "cat_calidad_de_atencion": {
+        "precision": 0.972,
+        "recall": 0.9905,
+        "f1": 0.9811,
+        "soporte": 525,
+        "predichos": 535
+      },
+      "sub_calidad_de_atencion_amabilidad_trato": {
+        "precision": 0.9333,
+        "recall": 0.9872,
+        "f1": 0.9595,
+        "soporte": 156,
+        "predichos": 165
+      },
+      "sub_calidad_de_atencion_consultas_resolucion": {
+        "precision": 0.9895,
+        "recall": 0.9643,
+        "f1": 0.9767,
+        "soporte": 196,
+        "predichos": 191
+      },
+      "sub_calidad_de_atencion_medica_reposo": {
+        "precision": 0.9924,
+        "recall": 0.9774,
+        "f1": 0.9848,
+        "soporte": 133,
+        "predichos": 131
+      },
+      "cat_canales_digitales": {
+        "precision": 1.0,
+        "recall": 0.981,
+        "f1": 0.9904,
+        "soporte": 105,
+        "predichos": 103
+      },
+      "cat_medio_pago_cuenta_destino": {
+        "precision": 0.9932,
+        "recall": 0.9545,
+        "f1": 0.9735,
+        "soporte": 154,
+        "predichos": 148
+      },
+      "cat_valoracion_general_servicio": {
+        "precision": 0.969,
+        "recall": 0.8446,
+        "f1": 0.9025,
+        "soporte": 148,
+        "predichos": 129
+      }
+    },
+    "val_jerarquica": {
+      "cat_tiempos_general": {
+        "precision": 0.7463,
+        "recall": 0.8,
+        "f1": 0.7722,
+        "soporte": 250,
+        "predichos": 268
+      },
+      "sub_tiempos_general_recepcion_tiempos_pago": {
+        "precision": 0.6641,
+        "recall": 0.5346,
+        "f1": 0.5923,
+        "soporte": 159,
+        "predichos": 128
+      },
+      "sub_tiempos_general_tiempos_atencion": {
+        "precision": 1.0,
+        "recall": 0.1905,
+        "f1": 0.32,
+        "soporte": 21,
+        "predichos": 4
+      },
+      "cat_monto_calculo_pago": {
+        "precision": 0.8462,
+        "recall": 0.4151,
+        "f1": 0.557,
+        "soporte": 53,
+        "predichos": 26
+      },
+      "cat_periodicidad_fraccionamiento_pago": {
+        "precision": 0.7895,
+        "recall": 0.4054,
+        "f1": 0.5357,
+        "soporte": 37,
+        "predichos": 19
+      },
+      "cat_informacion_comunicacion": {
+        "precision": 0.6935,
+        "recall": 0.6615,
+        "f1": 0.6772,
+        "soporte": 130,
+        "predichos": 124
+      },
+      "sub_informacion_comunicacion_avisos_estado": {
+        "precision": 0.6,
+        "recall": 0.2308,
+        "f1": 0.3333,
+        "soporte": 52,
+        "predichos": 20
+      },
+      "sub_informacion_comunicacion_requisitos": {
+        "precision": 1.0,
+        "recall": 0.5238,
+        "f1": 0.6875,
+        "soporte": 21,
+        "predichos": 11
+      },
+      "sub_informacion_comunicacion_detalle_pago": {
+        "precision": 0.6875,
+        "recall": 0.2895,
+        "f1": 0.4074,
+        "soporte": 38,
+        "predichos": 16
+      },
+      "cat_gestion_tramites_documentos": {
+        "precision": 0.6667,
+        "recall": 0.3922,
+        "f1": 0.4938,
+        "soporte": 51,
+        "predichos": 30
+      },
+      "cat_calidad_de_atencion": {
+        "precision": 0.7963,
+        "recall": 0.7748,
+        "f1": 0.7854,
+        "soporte": 111,
+        "predichos": 108
+      },
+      "sub_calidad_de_atencion_amabilidad_trato": {
+        "precision": 0.64,
+        "recall": 0.4706,
+        "f1": 0.5424,
+        "soporte": 34,
+        "predichos": 25
+      },
+      "sub_calidad_de_atencion_consultas_resolucion": {
+        "precision": 0.625,
+        "recall": 0.2381,
+        "f1": 0.3448,
+        "soporte": 42,
+        "predichos": 16
+      },
+      "sub_calidad_de_atencion_medica_reposo": {
+        "precision": 0.8462,
+        "recall": 0.3793,
+        "f1": 0.5238,
+        "soporte": 29,
+        "predichos": 13
+      },
+      "cat_canales_digitales": {
+        "precision": 0.5714,
+        "recall": 0.1739,
+        "f1": 0.2667,
+        "soporte": 23,
+        "predichos": 7
+      },
+      "cat_medio_pago_cuenta_destino": {
+        "precision": 1.0,
+        "recall": 0.3636,
+        "f1": 0.5333,
+        "soporte": 33,
+        "predichos": 12
+      },
+      "cat_valoracion_general_servicio": {
+        "precision": 1.0,
+        "recall": 0.3714,
+        "f1": 0.5417,
+        "soporte": 35,
+        "predichos": 13
+      }
+    }
+  }
+}
